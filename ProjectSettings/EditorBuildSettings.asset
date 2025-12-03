@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/eye tracking ball scene/practiceSaccade.unity
+    guid: b925d9953f7b7904e9a69435e4d97d23
+  - enabled: 1
+    path: Assets/Scenes/eye tracking ball scene/antiSaccade.unity
+    guid: f5c2f32d1f14f4c4e86501234a397e44
+  m_configObjects:
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 87625766d0bf84b47a85a9629c8b2259, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 664cda1552ed4f74e8d759108e8d49bd, type: 2}

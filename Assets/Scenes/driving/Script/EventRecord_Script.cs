@@ -1,0 +1,147 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using Unity.VisualScripting;
+using System.IO;
+
+public class EventRecord_Script : MonoBehaviour
+{
+    [SerializeField] private LayerMask layersToInclude;
+
+    public Collider nonTriggerCollider;
+
+    [Header("車頭與車尾")]
+    public Transform front; // 車頭位置
+    public Transform back;  // 車尾位置
+
+    public int afterMemorizingTime = 20; // 記憶任務結束後追蹤時間(秒)
+
+    string eventName;
+    float exittime;
+    List<(float time, string objectName)> StartEntries = new();
+    private List<(string objectName, string layer, float entrytime, float exittime)> DurationEntries = new();
+    Dictionary<Collider, float> entrytimes = new Dictionary<Collider, float>();
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && !entrytimes.ContainsKey(other) && other.tag != "Memorize")
+        {
+            //if (IsColliderHit(front, other))
+            if(nonTriggerCollider.bounds.Intersects(other.bounds))
+            {
+                float starttime = Time.time;
+                entrytimes[other] = starttime;
+                //StartEntries.Add((starttime, other.gameObject.name));
+                Debug.Log("Enter Event: " + other.gameObject.name + ",time:" + starttime);
+            }
+        }
+        else if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && !entrytimes.ContainsKey(other) && other.CompareTag("Memorize"))
+        {
+            //if (IsColliderHit(front, other))
+            {
+                Debug.Log("Enter Audio Event: " + other.gameObject.name);
+                float starttime = Time.time;
+                StartCoroutine(TrackAudioEvent(starttime, other));
+            }
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && entrytimes.ContainsKey(other) && other.tag!= "Memorize")
+        {
+            //if (IsColliderHit(back, other))
+
+
+            exittime = Time.time;
+            DurationEntries.Add((other.gameObject.name, LayerMask.LayerToName(other.gameObject.layer), entrytimes[other], exittime));
+            entrytimes.Remove(other);
+            Debug.Log("Exit Event: " + other.gameObject.name + ",time:" + exittime);
+
+        }
+    }
+
+    IEnumerator TrackAudioEvent(float starttime, Collider audio)
+    {
+        // 等待直到音訊播放結束
+        AudioSource audioSource = audio.GetComponent<AudioSource>();
+        if (audioSource != null)
+        {
+            while (audioSource.isPlaying)
+            {
+                yield return null;
+            }
+        }
+        float exittime = Time.time;
+        DurationEntries.Add((audio.gameObject.name, LayerMask.LayerToName(audio.gameObject.layer), starttime, exittime));
+        Debug.Log("Exit Audio Event: " + audio.gameObject.name + ",time:" + exittime);
+        StartCoroutine(AfterMemorizeTask(exittime));
+    }
+
+    IEnumerator AfterMemorizeTask(float starttime)
+    {
+        yield return new WaitForSeconds(afterMemorizingTime);
+        float exittime = Time.time;
+        DurationEntries.Add(("記憶任務後追蹤", "Memorize", starttime, exittime));
+        Debug.Log("Exit Event: 記憶任務追蹤結束 ,time:" + exittime);
+    }
+
+
+
+    private bool IsColliderHit(Transform pos, Collider col)
+    {
+        return Vector3.Distance(col.ClosestPoint(pos.position), pos.position) < 0.01f;
+    }
+
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+ 
+    }
+
+    void OnDisable()
+    {
+        ExportToFile(); // �C�������ɦ۰ʶץX
+    }
+
+    void ExportToFile()
+    {
+        //string folderPath = Application.persistentDataPath;
+        string folderPath = @"G:\我的雲端硬碟\研究所\WTMH\eyeTrack\drive_scene";
+        string filePath = Path.Combine(folderPath, "Event_drive.csv");
+
+        try
+        {
+            //�T�O��Ƨ��s�b
+            if (!Directory.Exists(folderPath))
+            {
+                Debug.Log("該資料夾不存在!");
+            }
+
+            //using (StreamWriter writer = new StreamWriter(filePath))
+            using (StreamWriter writer = new StreamWriter(filePath, false, System.Text.Encoding.UTF8))
+            {
+                //1 �}�l�`�����D��
+                writer.WriteLine("Event,Layer,Entry_time,Exit_Time");
+
+                //2 �g�J�}�l�`������
+                foreach (var entry in DurationEntries)
+                {
+                    writer.WriteLine($"{entry.objectName},{entry.layer},{entry.entrytime},{entry.exittime}");
+                }
+            }
+            Debug.Log($"已存至: {filePath}");
+        }
+        catch (IOException e)
+        {
+            Debug.LogError($"無法存檔: {e.Message}");
+        }
+    }
+}

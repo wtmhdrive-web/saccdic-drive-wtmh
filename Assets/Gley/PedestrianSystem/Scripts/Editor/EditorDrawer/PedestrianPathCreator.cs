@@ -1,0 +1,34 @@
+﻿using Gley.PedestrianSystem.Internal;
+using UnityEditor;
+using UnityEngine;
+
+using GleyUtilities = Gley.UrbanSystem.Editor.GleyUtilities;
+
+using MonoBehaviourUtilities = Gley.UrbanSystem.Internal.MonoBehaviourUtilities;
+
+namespace Gley.PedestrianSystem.Editor
+{
+    internal class PedestrianPathCreator : UrbanSystem.Editor.RoadCreator<PedestrianPath, PedestrianConnectionPool, PedestrianConnectionCurve>
+    {
+        public PedestrianPathCreator(UrbanSystem.Editor.RoadEditorData<PedestrianPath> data) : base(data)
+        {
+        }
+
+
+        internal PedestrianPath Create(int nrOfLanes, float laneWidth, float waypointDistance, string prefix, Vector3 firstClick, Vector3 secondClick, int globalMaxSpeed, int nrOfAgents, bool leftSideTraffic)
+        {
+            Transform roadParent = MonoBehaviourUtilities.GetOrCreateSceneInstance<PedestrianConnectionPool>(PedestrianSystemConstants.EditorWaypointsHolder,true).transform;
+            int roadNumber = GleyUtilities.GetFreeRoadNumber(roadParent);
+            GameObject roadHolder = MonoBehaviourUtilities.CreateGameObject(prefix + "_" + roadNumber, roadParent, firstClick, true);
+            roadHolder.transform.SetSiblingIndex(roadNumber-1);
+            var road = roadHolder.AddComponent<PedestrianPath>();
+            road.SetDefaults(nrOfLanes, laneWidth, waypointDistance);
+            road.CreatePath(firstClick, secondClick);
+            road.justCreated = true;
+            EditorUtility.SetDirty(road);
+            AssetDatabase.SaveAssets();
+            _data.TriggerOnModifiedEvent();
+            return road;
+        }
+    }
+}

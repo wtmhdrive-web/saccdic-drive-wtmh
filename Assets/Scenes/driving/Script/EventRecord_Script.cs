@@ -67,11 +67,13 @@ public class EventRecord_Script : MonoBehaviour
         AudioSource audioSource = audio.GetComponent<AudioSource>();
         if (audioSource != null)
         {
+            yield return new WaitForSeconds(0.5f);
             while (audioSource.isPlaying)
             {
                 yield return null;
             }
         }
+        
         float exittime = Time.time;
         DurationEntries.Add((audio.gameObject.name, LayerMask.LayerToName(audio.gameObject.layer), starttime, exittime));
         Debug.Log("Exit Audio Event: " + audio.gameObject.name + ",time:" + exittime);

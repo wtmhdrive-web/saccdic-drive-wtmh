@@ -1902,7 +1902,7 @@ GameObject:
   - component: {fileID: 2903908083761271541}
   - component: {fileID: 7758578833820918847}
   m_Layer: 22
-  m_Name: Lights in taiwain
+  m_Name: "\u7D05\u7DA0\u71C8"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -14,7 +14,7 @@ public class ReadyRunthroughRedlight: MonoBehaviour
     public bool triggeronce = true;
     public bool hastriggered = false;
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerStay(Collider other)
     {
         //Debug.Log($"碰撞物件: {other.name}, Layer: {LayerMask.LayerToName(other.gameObject.layer)}");
         if (other.CompareTag("Player") && hastriggered == false && Greenlighton.activeSelf == true)

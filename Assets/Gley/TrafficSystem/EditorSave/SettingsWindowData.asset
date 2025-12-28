@@ -69,7 +69,7 @@ MonoBehaviour:
   showSpeed: 0
   viewRoadLaneChanges: 1
   leftSideTraffic: 0
-  maxSpeed: 50
+  maxSpeed: 35
   nrOfLanes: 4
   otherLaneLinkDistance: 1
   globalCarList: 000000000100000002000000

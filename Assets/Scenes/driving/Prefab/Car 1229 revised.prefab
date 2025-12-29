@@ -41402,7 +41402,7 @@ GameObject:
   - component: {fileID: 1313625598208392204}
   - component: {fileID: 3356335668504140529}
   m_Layer: 17
-  m_Name: Test VR Car
+  m_Name: Car 1229 revised
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

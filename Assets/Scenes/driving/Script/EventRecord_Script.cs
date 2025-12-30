@@ -22,12 +22,19 @@ public class EventRecord_Script : MonoBehaviour
     private List<(string objectName, string layer, float entrytime, float exittime)> DurationEntries = new();
     Dictionary<Collider, float> entrytimes = new Dictionary<Collider, float>();
 
+    WaitForRedlight waitForRedlightScript;
+
+    void Start()
+    {
+        waitForRedlightScript = FindObjectOfType<WaitForRedlight>();
+    }
+
     private void OnTriggerEnter(Collider other)
     {
-        if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && !entrytimes.ContainsKey(other) && other.tag != "Memorize")
+        if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && !entrytimes.ContainsKey(other) && other.tag != "Memorize" && other.tag != "waitRed")
         {
             //if (IsColliderHit(front, other))
-            if(nonTriggerCollider.bounds.Intersects(other.bounds))
+            if (nonTriggerCollider.bounds.Intersects(other.bounds))
             {
                 float starttime = Time.time;
                 entrytimes[other] = starttime;
@@ -44,7 +51,46 @@ public class EventRecord_Script : MonoBehaviour
                 StartCoroutine(TrackAudioEvent(starttime, other));
             }
         }
+        //else if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && !entrytimes.ContainsKey(other) && other.CompareTag("waitRed"))
+        //{
+        //    if (waitForRedlightScript.redlighton.activeSelf == true)
+        //    {
+        //        //if (IsColliderHit(front, other))
+        //        if (nonTriggerCollider.bounds.Intersects(other.bounds))
+        //        {
+        //            float starttime = Time.time;
+        //            entrytimes[other] = starttime;
+        //            //StartEntries.Add((starttime, other.gameObject.name));
+        //            Debug.Log("Enter Event: " + other.gameObject.name + ",time:" + starttime);
+        //        }
+        //    }
+        //}
     }
+    private void OnTriggerStay(Collider other)
+    {
+        //if (!other.CompareTag("waitRed")) return;
+
+        //if (!waitForRedlightScript.isRedlight) return;
+
+        if (other.CompareTag("waitRed") && !entrytimes.ContainsKey(other) && waitForRedlightScript.isRedlight)
+        {
+            if (nonTriggerCollider.bounds.Intersects(other.bounds))
+            {
+
+                float starttime = Time.time;
+                entrytimes[other] = starttime;
+                Debug.Log("Enter Wait Red Event: " + other.name + ", time:" + starttime);
+            }
+        }
+        if (other.CompareTag("waitRed") && entrytimes.ContainsKey(other) && waitForRedlightScript.isRedlight==false)
+        {
+            exittime = Time.time;
+            DurationEntries.Add((other.gameObject.name, LayerMask.LayerToName(other.gameObject.layer), entrytimes[other], exittime));
+            entrytimes.Remove(other);
+            Debug.Log("Exit Event: " + other.gameObject.name + ",time:" + exittime);
+        }
+    }
+
 
     private void OnTriggerExit(Collider other)
     {
@@ -97,10 +143,7 @@ public class EventRecord_Script : MonoBehaviour
 
 
     // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+
 
     // Update is called once per frame
     void Update()

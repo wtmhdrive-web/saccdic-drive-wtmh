@@ -65969,6 +65969,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 443360062}
     m_Modifications:
+    - target: {fileID: 956390087037089598, guid: c04cc4fe9809f7b42aee73f5b0543101, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.1414
+      objectReference: {fileID: 0}
+    - target: {fileID: 956390087037089598, guid: c04cc4fe9809f7b42aee73f5b0543101, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.1414
+      objectReference: {fileID: 0}
+    - target: {fileID: 956390087037089598, guid: c04cc4fe9809f7b42aee73f5b0543101, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.229
+      objectReference: {fileID: 0}
     - target: {fileID: 2371446787270337272, guid: c04cc4fe9809f7b42aee73f5b0543101, type: 3}
       propertyPath: m_LocalPosition.x
       value: -32.679996
@@ -410259,7 +410271,7 @@ ConfigurableJoint:
   m_Anchor: {x: -0.5, y: 0.05, z: 0}
   m_Axis: {x: 1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: -0.5000007, y: -0.28678095, z: 2.1484373}
+  m_ConnectedAnchor: {x: -0.49999425, y: -0.28678095, z: 2.1480117}
   serializedVersion: 3
   m_SecondaryAxis: {x: 0, y: 1, z: 0}
   m_XMotion: 0
@@ -440744,7 +440756,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &326797820
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -717820,7 +717832,7 @@ ConfigurableJoint:
   m_Anchor: {x: 0.5, y: 0.05, z: 0}
   m_Axis: {x: 1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 0.5000007, y: -0.26462638, z: -1.9736326}
+  m_ConnectedAnchor: {x: 0.4999947, y: -0.26462638, z: -1.9735273}
   serializedVersion: 3
   m_SecondaryAxis: {x: 0, y: 1, z: 0}
   m_XMotion: 0
@@ -822531,7 +822543,7 @@ ConfigurableJoint:
   m_Anchor: {x: 0, y: 0.15, z: -0.65}
   m_Axis: {x: 1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 0.00060999393, y: 0.21504462, z: 0.9638672}
+  m_ConnectedAnchor: {x: 0.0009791469, y: 0.21504462, z: 0.9635315}
   serializedVersion: 3
   m_SecondaryAxis: {x: 0, y: 1, z: 0}
   m_XMotion: 0
@@ -892454,7 +892466,7 @@ ConfigurableJoint:
   m_Anchor: {x: 0, y: 0, z: 0.7}
   m_Axis: {x: 0, y: 1, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 0.78601044, y: 0.12201798, z: 0.83691436}
+  m_ConnectedAnchor: {x: 0.7861351, y: 0.12201798, z: 0.8369883}
   serializedVersion: 3
   m_SecondaryAxis: {x: 0, y: 1, z: 0}
   m_XMotion: 0
@@ -943983,7 +943995,7 @@ ConfigurableJoint:
   m_Anchor: {x: 0, y: 0.18, z: 0.2}
   m_Axis: {x: 1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 0.00000059604645, y: 0.32773387, z: -1.8261719}
+  m_ConnectedAnchor: {x: -0.0000048980105, y: 0.32773387, z: -1.8261108}
   serializedVersion: 3
   m_SecondaryAxis: {x: 0, y: 1, z: 0}
   m_XMotion: 0
@@ -995385,7 +995397,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &967550534
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -995922,7 +995934,7 @@ Transform:
   m_GameObject: {fileID: 967550533}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -1, z: -0, w: -0.0000013411044}
-  m_LocalPosition: {x: -12332.42, y: 1.57, z: -253}
+  m_LocalPosition: {x: -12332.42, y: 1.57, z: 435}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -997040,6 +997052,75 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1467436808}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &969543538
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 969543539}
+  - component: {fileID: 969543540}
+  - component: {fileID: 969543541}
+  m_Layer: 21
+  m_Name: "\u7B49\u7D05\u71C8\u6771\u9580\u4E00\u4E8C"
+  m_TagString: waitRed
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &969543539
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 969543538}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 375.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1256838183}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &969543540
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 969543538}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 7.9208984, y: 4.0823336, z: 38.858}
+  m_Center: {x: -3.9711914, y: 1.5411668, z: 10.412827}
+--- !u!114 &969543541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 969543538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09159e7f88e80c44597f52a545fa2a9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  redlighton: {fileID: 534894744}
+  isRedlight: 0
+  runRedlight: 0
 --- !u!1 &969989912
 GameObject:
   m_ObjectHideFlags: 0
@@ -1154040,6 +1154121,38 @@ Mesh:
     offset: 0
     size: 0
     path: 
+--- !u!1 &1256838182
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1256838183}
+  m_Layer: 0
+  m_Name: "\u7B49\u7D05\u71C8"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1256838183
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1256838182}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 969543539}
+  m_Father: {fileID: 1809727653}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1257075155
 GameObject:
   m_ObjectHideFlags: 0
@@ -1325527,7 +1325640,7 @@ ConfigurableJoint:
   m_Anchor: {x: 0, y: 0, z: 0.7}
   m_Axis: {x: 0, y: 1, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: -0.78601104, y: 0.12201798, z: 0.83691376}
+  m_ConnectedAnchor: {x: -0.78613055, y: 0.12201798, z: 0.83699244}
   serializedVersion: 3
   m_SecondaryAxis: {x: 0, y: 1, z: 0}
   m_XMotion: 0
@@ -1403112,7 +1403225,7 @@ ConfigurableJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 0, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: -0.3640136, y: 0.5170001, z: -0.20996106}
+  m_ConnectedAnchor: {x: -0.36425838, y: 0.5170001, z: -0.20995995}
   serializedVersion: 3
   m_SecondaryAxis: {x: 0, y: 0, z: 0}
   m_XMotion: 1
@@ -1485683,8 +1485796,9 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1696944861}
-  - {fileID: 443360062}
   - {fileID: 1576804077}
+  - {fileID: 1256838183}
+  - {fileID: 443360062}
   - {fileID: 492879333}
   - {fileID: 1952217921}
   - {fileID: 1203328304}
@@ -1698535,7 +1698649,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2711242680297541251, guid: a412827732a5c17478805e529a5962c0, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2711242680297794899, guid: a412827732a5c17478805e529a5962c0, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1702086,7 +1702200,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4298326055383067809
 Transform:
   m_ObjectHideFlags: 0
@@ -1727252,7 +1727366,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!108 &5269083708656919272
 Light:
   m_ObjectHideFlags: 0

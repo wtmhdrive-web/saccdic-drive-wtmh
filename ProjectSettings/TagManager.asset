@@ -29,6 +29,7 @@ TagManager:
   - Incident
   - Memorize
   - Audio
+  - waitRed
   layers:
   - Default
   - TransparentFX

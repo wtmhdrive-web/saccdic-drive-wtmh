@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2234906071317140810}
   - component: {fileID: 2930753390570363631}
   - component: {fileID: 1101367499169410597}
+  - component: {fileID: 710727005908226832}
   m_Layer: 0
   m_Name: road-sign-single 1
   m_TagString: Untagged
@@ -88,6 +89,28 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &710727005908226832
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1461466008996319216}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 7276431199700986709, guid: 790776b712c434523b711946403a7b62, type: 3}
 --- !u!1001 &6927235220972661769
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -96,6 +119,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2234906071317140810}
     m_Modifications:
+    - target: {fileID: 223553662922817579, guid: 81c0fc99c60770241b3efc3f75eb9e3d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 223553662922817579, guid: 81c0fc99c60770241b3efc3f75eb9e3d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 223553662922817579, guid: 81c0fc99c60770241b3efc3f75eb9e3d, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 502673257782336291, guid: 81c0fc99c60770241b3efc3f75eb9e3d, type: 3}
       propertyPath: m_Name
       value: Quad (1)
@@ -208,6 +243,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4985992425924741161, guid: 81c0fc99c60770241b3efc3f75eb9e3d, type: 3}
+      propertyPath: m_text
+      value: 
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -270,9 +309,21 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2966013626441894746, guid: 55de28ae1c7d28f468b2c748c996f551, type: 3}
+      propertyPath: m_fontSize
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 2966013626441894746, guid: 55de28ae1c7d28f468b2c748c996f551, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 24
+      objectReference: {fileID: 0}
     - target: {fileID: 4311307820186031966, guid: 55de28ae1c7d28f468b2c748c996f551, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4415911698783218015, guid: 55de28ae1c7d28f468b2c748c996f551, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4673163841857747196, guid: 55de28ae1c7d28f468b2c748c996f551, type: 3}
       propertyPath: m_Name
@@ -334,6 +385,14 @@ PrefabInstance:
       propertyPath: m_PresetInfoIsWorld
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7258497017647800431, guid: 55de28ae1c7d28f468b2c748c996f551, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7258497017647800431, guid: 55de28ae1c7d28f468b2c748c996f551, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -1.4
+      objectReference: {fileID: 0}
     - target: {fileID: 7299961734374076720, guid: 55de28ae1c7d28f468b2c748c996f551, type: 3}
       propertyPath: m_RenderMode
       value: 2
@@ -345,6 +404,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 3260649051117326094, guid: 55de28ae1c7d28f468b2c748c996f551, type: 3}
+    - {fileID: 4415911698783218015, guid: 55de28ae1c7d28f468b2c748c996f551, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 55de28ae1c7d28f468b2c748c996f551, type: 3}

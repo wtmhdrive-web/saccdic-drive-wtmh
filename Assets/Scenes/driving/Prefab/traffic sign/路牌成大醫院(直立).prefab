@@ -221,6 +221,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: "\u8DEF\u724C\u6210\u5927\u91AB\u9662(\u76F4\u7ACB)"
       objectReference: {fileID: 0}
+    - target: {fileID: 1461466008996319216, guid: ccc3bf0150ae70e40b97fba961943d68, type: 3}
+      propertyPath: m_Layer
+      value: 26
+      objectReference: {fileID: 0}
     - target: {fileID: 1844445719145134225, guid: ccc3bf0150ae70e40b97fba961943d68, type: 3}
       propertyPath: m_Sprite
       value: 

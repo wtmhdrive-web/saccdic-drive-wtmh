@@ -5,8 +5,10 @@ using UnityEngine;
 public class WaitForRedlight : MonoBehaviour
 {
     public GameObject redlighton;
+    public Transform frontWheel;
+    public Transform stoplineposition;
     public bool isRedlight = false;
-    public bool runRedlight = false;
+    public bool Violate = false;
 
     private void OnTriggerStay(Collider other)
     {
@@ -20,8 +22,18 @@ public class WaitForRedlight : MonoBehaviour
             {
                 isRedlight = false;
             }
+
+            Vector3 localWheelPos = stoplineposition.InverseTransformPoint(frontWheel.position);
+            Debug.Log("Local Wheel Position: " + localWheelPos);
+
+            if (isRedlight == true && localWheelPos.z > 0f)
+            {
+                Violate = true;
+                Debug.Log("Redlight Violation!");
+            }
         }
     }
+
 
     // Start is called before the first frame update
     void Start()
@@ -30,8 +42,5 @@ public class WaitForRedlight : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
-    {
-        
-    }
+
 }

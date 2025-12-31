@@ -4474,7 +4474,7 @@ GameObject:
   - component: {fileID: 618051214730023796}
   - component: {fileID: 632445621966031674}
   - component: {fileID: 2181737628765014935}
-  m_Layer: 0
+  m_Layer: 26
   m_Name: StreetLampPost
   m_TagString: Untagged
   m_Icon: {fileID: 0}

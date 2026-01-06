@@ -4,14 +4,15 @@ using UnityEngine;
 
 public class StopAndGo : MonoBehaviour
 {
-    public bool Violate = true;
-    public bool Exit=false;
+     bool Violate = true;
+     bool Exit=false;
     public Transform frontWheel;
     public Transform stoplineposition;
     public RCC_CarControllerV4 carController;
     float curspeed;
+    bool hasReported = false;
 
-    void FixedUpdate()
+    void Update()
     {
         curspeed = carController.speed;
     }
@@ -33,7 +34,14 @@ public class StopAndGo : MonoBehaviour
             else
             {
                 Exit= true;
+                if(Violate == true && hasReported == false)
+            {
+                    ViolateRecord.Recorder.AddViolationRecord("未停車再開", gameObject.name);
+                    hasReported = true;
+                }
             }
+
+           
         }
     }
 
@@ -44,9 +52,5 @@ public class StopAndGo : MonoBehaviour
         
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+
 }

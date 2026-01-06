@@ -8,7 +8,8 @@ public class WaitForRedlight : MonoBehaviour
     public Transform frontWheel;
     public Transform stoplineposition;
     public bool isRedlight = false;
-    public bool Violate = false;
+    bool Violate = false;
+    bool hasReported = false; // ★ 新增：這個變數專門用來「防止重複回報
 
     private void OnTriggerStay(Collider other)
     {
@@ -29,7 +30,15 @@ public class WaitForRedlight : MonoBehaviour
             if (isRedlight == true && localWheelPos.z > 0f)
             {
                 Violate = true;
-                Debug.Log("Redlight Violation!");
+                Debug.Log("違規闖紅燈");
+
+                // ★ 重點在這裡：如果違規了，而且還沒回報過
+                if (!hasReported)
+                {
+                    ViolateRecord.Recorder.AddViolationRecord("闖紅燈",gameObject.name);
+                    // 鎖起來，避免每一幀都重複傳
+                    hasReported = true;
+                }
             }
         }
     }

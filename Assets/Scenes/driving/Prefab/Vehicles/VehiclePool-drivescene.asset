@@ -14,5 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   trafficCars:
   - vehiclePrefab: {fileID: 4317718773136227266, guid: ba7145b08e9aa8f47af7a556f66df8bf, type: 3}
-    percent: 0
+    percent: 10
+    ignore: 0
+  - vehiclePrefab: {fileID: 1033658064688278160, guid: 15e0dd4848da9c44fab83515d589ea19, type: 3}
+    percent: 10
+    ignore: 0
+  - vehiclePrefab: {fileID: 326106351095460085, guid: 2a6e9670692720d428a9d043f83b26cd, type: 3}
+    percent: 10
+    ignore: 0
+  - vehiclePrefab: {fileID: 633129539556540692, guid: ad7ede316cd25834dbc308d7df0f23ae, type: 3}
+    percent: 10
+    ignore: 0
+  - vehiclePrefab: {fileID: 6343337855374322186, guid: 9fd28040a2aa3134995510d46d3fd3d6, type: 3}
+    percent: 10
+    ignore: 0
+  - vehiclePrefab: {fileID: 8304413613763557443, guid: 46b35f0317fb8844baea371f1007a88a, type: 3}
+    percent: 10
+    ignore: 0
+  - vehiclePrefab: {fileID: 4375778552673598774, guid: 8353eaa4129a8144aa9e50d36f353bf6, type: 3}
+    percent: 10
     ignore: 0

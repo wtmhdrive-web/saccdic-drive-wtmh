@@ -57,7 +57,7 @@ MonoBehaviour:
   ViewRoadWaypoints: 1
   ViewLabels: 0
   PathFindingEnabled: 0
-  WaypointDistance: 2
+  WaypointDistance: 3
   LaneWidth: 2.5
   MoveTool: 1
   GlobalPedestrianList: 00000000

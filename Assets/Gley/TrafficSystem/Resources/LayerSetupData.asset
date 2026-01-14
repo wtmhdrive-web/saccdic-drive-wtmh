@@ -24,7 +24,7 @@ MonoBehaviour:
     m_Bits: 16384
   obstaclesLayers:
     serializedVersion: 2
-    m_Bits: 17039360
+    m_Bits: 84148224
   playerLayers:
     serializedVersion: 2
     m_Bits: 131072

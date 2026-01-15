@@ -45,6 +45,7 @@ public class EventRecord_Script : MonoBehaviour
         else if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && !entrytimes.ContainsKey(other) && other.CompareTag("Memorize"))
         {
             //if (IsColliderHit(front, other))
+            if (nonTriggerCollider.bounds.Intersects(other.bounds))
             {
                 Debug.Log("Enter Audio Event: " + other.gameObject.name);
                 float starttime = Time.time;
@@ -94,7 +95,7 @@ public class EventRecord_Script : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && entrytimes.ContainsKey(other) && other.tag!= "Memorize")
+        if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && entrytimes.ContainsKey(other) && other.tag!= "Memorize" && other.tag != "waitRed")
         {
             //if (IsColliderHit(back, other))
 

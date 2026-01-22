@@ -427,8 +427,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2703968143281363482}
   - component: {fileID: 3770386433555611852}
-  m_Layer: 0
-  m_Name: Collider
+  m_Layer: 15
+  m_Name: "\u6A39"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -8,17 +8,15 @@ using System.IO;
 
 public class hitHeatmap : MonoBehaviour
 {
-    public Camera eyeCamera;
-    float Raydistance = 2f; // 射線距離
-    [SerializeField] private LayerMask layersToInclude; // 射線檢測的圖層
-                                                        //[SerializeField] private FileLogger fileLogger; // 連結 FileLogger 腳本
-                                                        //List<string> StartEntries = new List<string>();
-                                                        //private List<(float time, string objectName, string layer, float startFixation, float duration)> DurationEntries = new();
-    private List<(float time, Vector3 position)> fixationloc = new List<(float, Vector3)>();
-    //private List<EyeInteractable> eyeInteractables = new List<EyeInteractable>(); // 被注視的互動物件
-    Vector3 lookPosition;
-
-    TwoMingleEyeSample mingle;
+    public GameObject headposition;
+    public GameObject eyeinteractor;
+    
+    float Raydistance = 1f; 
+    [SerializeField] private LayerMask layersToInclude;
+    public GameObject mapposition;
+    private List<(float time, Vector3 mapposition, Vector3 eyegazeposition)> eyegazeList = new List<(float, Vector3, Vector3)>();
+    Vector3 eyegazeposition;
+    Vector3 originposition;
 
     // 用來記錄物體和注視開始的時間
     private Dictionary<Transform, (float startTime, string layerName)> gazeStartTimes = new Dictionary<Transform, (float, string)>();
@@ -46,16 +44,10 @@ public class hitHeatmap : MonoBehaviour
     {
         //Ray ray = new Ray(eyeCamera.transform.position, eyeCamera.transform.forward);
         RaycastHit hit;
-        Vector3 raycastdirection = transform.TransformDirection(Vector3.forward) * Raydistance;
-        //Vector3 raycastdirection = transform.forward;
-        //Vector3 raycastdirection = transform.TransformDirection(Vector3.forward);
-        //var mingleposition = mingle.positionFromCamera;
-        //var mingleDirection = mingle.rotationFromCamera; // 眼球的世界方向
-        //Ray ray = new Ray(mingleposition, mingleDirection);
-        float radius = 0.0177f;
-        //float radius = 0.0133f;
-        //if (Physics.Raycast(transform.position, raycastdirection, out hit, Mathf.Infinity, layersToInclude))
-        if (Physics.SphereCast(transform.position, radius, raycastdirection, out hit, Mathf.Infinity, layersToInclude))
+        Vector3 raycastdirection = eyeinteractor.transform.TransformDirection(Vector3.forward) * Raydistance;
+
+        if (Physics.Raycast(headposition.transform.position, raycastdirection, out hit, Mathf.Infinity, layersToInclude))
+        //if (Physics.SphereCast(transform.position, radius, raycastdirection, out hit, Mathf.Infinity, layersToInclude))
         //if (Physics.Raycast(ray, out hit, Mathf.Infinity, layersToInclude))
         //if (Physics.Raycast(transform.position, raycastdirection, out hit, 2, layersToInclude))
         {
@@ -63,16 +55,16 @@ public class hitHeatmap : MonoBehaviour
             //判斷物體是否在 layersToInclude 層級中
             if (((1 << hit.transform.gameObject.layer) & layersToInclude) != 0)
             {
-                lookPosition = hit.point;
 
-                fixationloc.Add((Time.time, lookPosition));
-                Debug.Log($"Start_Fixation: {Time.time},Object: {hit.transform.name}, Layer:{LayerMask.LayerToName(hit.transform.gameObject.layer)},lookposition:{lookPosition},object position:{hit.transform.position}");
+                eyegazeposition = hit.point;
+                eyegazeList.Add((Time.time, mapposition.transform.position, eyegazeposition));
+                //Debug.Log($"Start_Fixation: {Time.time},Object: {hit.transform.name}, Layer:{LayerMask.LayerToName(hit.transform.gameObject.layer)},lookposition:{lookPosition},object position:{hit.transform.position}");
 
             }
             //Debug.DrawRay(mingleposition, raycastdirection * Raydistance, Color.red);
             else
             {
-                Debug.Log("Spherecast hits nothing");
+                Debug.Log("Raycast hits nothing");
             }
         }
     }
@@ -86,7 +78,7 @@ public class hitHeatmap : MonoBehaviour
     {
         //string folderPath = Application.persistentDataPath;
         string folderPath = @"G:\我的雲端硬碟\研究所\WTMH\eyeTrack\drive_scene";
-        string filePath = Path.Combine(folderPath, "heatmap_fixation.csv");
+        string filePath = Path.Combine(folderPath, "eyegazemap.csv");
 
         try
         {
@@ -99,12 +91,12 @@ public class hitHeatmap : MonoBehaviour
             using (StreamWriter writer = new StreamWriter(filePath))
             {
                 //1 開始注視標題行
-                writer.WriteLine("Time,fix_x,fix_y,fix_z");
+                writer.WriteLine("Time,origin_x,origin_y,origin_z,gaze_x,gaze_y,gaze_z");
 
                 //2 寫入開始注視紀錄
-                foreach (var entry in fixationloc)
+                foreach (var entry in eyegazeList)
                 {
-                    writer.WriteLine($"{entry.time},{entry.position.x},{entry.position.y},{entry.position.z}");
+                    writer.WriteLine($"{entry.time},{entry.mapposition.x},{entry.mapposition.y},{entry.mapposition.z},{entry.eyegazeposition.x},{entry.eyegazeposition.y},{entry.eyegazeposition.z}");
                 }
             }
             Debug.Log($"紀錄已匯出至: {filePath}");

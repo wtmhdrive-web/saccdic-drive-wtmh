@@ -61,11 +61,16 @@ float lastSwitchTime = 0f; // ← 記錄最近一次切換的時間
         //float radius = 0.0133f;
         //if (Physics.Raycast(transform.position, raycastdirection, out hit, Mathf.Infinity, layersToInclude))
             if (Physics.SphereCast(headposition.transform.position, radius, raycastdirection, out hit, Mathf.Infinity, layersToInclude))
-            //if (Physics.Raycast(ray, out hit, Mathf.Infinity, layersToInclude))
-            //if (Physics.Raycast(transform.position, raycastdirection, out hit, 2, layersToInclude))
-{
-    // 若打到的物體跟上一幀不同
-    if (hit.transform != currentHit)
+        //if (Physics.Raycast(ray, out hit, Mathf.Infinity, layersToInclude))
+        //if (Physics.Raycast(transform.position, raycastdirection, out hit, 2, layersToInclude))
+        {
+            if (hit.collider.isTrigger)
+            {
+                return; // 直接忽略這一幀的 gaze
+                        // ⚠ 在 FixedUpdate 用 return 是 OK 的
+            }
+            // 若打到的物體跟上一幀不同
+            if (hit.transform != currentHit)
     {
         // 加入延遲判斷：必須距上次切換超過 focusDelay 秒才切換
         if (Time.time - lastSwitchTime > focusDelay)
@@ -78,10 +83,11 @@ float lastSwitchTime = 0f; // ← 記錄最近一次切換的時間
             }
 
             // 開始新的注視
-            currentHit = hit.transform;
+            currentHit = hit.collider.transform;
             currentHitStartTime = Time.time;
-            currentHitLayer = LayerMask.LayerToName(currentHit.gameObject.layer);
-            StartEntries.Add($"Start_Fixation: {Time.time}, Object: {currentHit.name}, Layer: {currentHitLayer}");
+                    //currentHitLayer = LayerMask.LayerToName(currentHit.gameObject.layer);
+                    currentHitLayer = LayerMask.LayerToName(hit.collider.gameObject.layer);
+                    StartEntries.Add($"Start_Fixation: {Time.time}, Object: {currentHit.name}, Layer: {currentHitLayer}");
 
             lastSwitchTime = Time.time; // ← 更新切換時間
         }

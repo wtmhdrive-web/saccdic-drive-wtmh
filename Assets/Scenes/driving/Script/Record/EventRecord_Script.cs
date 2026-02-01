@@ -1,8 +1,9 @@
-﻿using System.Collections;
+﻿using GLTF.Schema;
+using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
-using Unity.VisualScripting;
 using System.IO;
+using Unity.VisualScripting;
+using UnityEngine;
 
 public class EventRecord_Script : MonoBehaviour
 {
@@ -26,12 +27,12 @@ public class EventRecord_Script : MonoBehaviour
 
     void Start()
     {
-        waitForRedlightScript = FindObjectOfType<WaitForRedlight>();
+        //waitForRedlightScript = FindObjectOfType<WaitForRedlight>();
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && !entrytimes.ContainsKey(other) && other.tag != "Memorize" && other.tag != "waitRed")
+        if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && !entrytimes.ContainsKey(other) && other.tag != "Audio" && other.tag != "waitRed")
         {
             //if (IsColliderHit(front, other))
             if (nonTriggerCollider.bounds.Intersects(other.bounds))
@@ -42,7 +43,7 @@ public class EventRecord_Script : MonoBehaviour
                 Debug.Log("Enter Event: " + other.gameObject.name + ",time:" + starttime);
             }
         }
-        else if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && !entrytimes.ContainsKey(other) && other.CompareTag("Memorize"))
+        else if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && !entrytimes.ContainsKey(other) && other.CompareTag("Audio"))
         {
             //if (IsColliderHit(front, other))
             if (nonTriggerCollider.bounds.Intersects(other.bounds))
@@ -72,16 +73,17 @@ public class EventRecord_Script : MonoBehaviour
         //if (!other.CompareTag("waitRed")) return;
 
         //if (!waitForRedlightScript.isRedlight) return;
-
-        if (other.CompareTag("waitRed") && !entrytimes.ContainsKey(other) && waitForRedlightScript.isRedlight)
+        waitForRedlightScript = other.GetComponent<WaitForRedlight>();
+        if (waitForRedlightScript != null)
+            if (other.CompareTag("waitRed") && !entrytimes.ContainsKey(other) && waitForRedlightScript.isRedlight)
         {
-            if (nonTriggerCollider.bounds.Intersects(other.bounds))
-            {
+            //if (nonTriggerCollider.bounds.Intersects(other.bounds))
+            
 
                 float starttime = Time.time;
                 entrytimes[other] = starttime;
                 Debug.Log("Enter Wait Red Event: " + other.name + ", time:" + starttime);
-            }
+            
         }
         if (other.CompareTag("waitRed") && entrytimes.ContainsKey(other) && waitForRedlightScript.isRedlight==false)
         {
@@ -95,7 +97,7 @@ public class EventRecord_Script : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && entrytimes.ContainsKey(other) && other.tag!= "Memorize" && other.tag != "waitRed")
+        if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && entrytimes.ContainsKey(other) && other.tag!= "Audio")
         {
             //if (IsColliderHit(back, other))
 
@@ -124,7 +126,9 @@ public class EventRecord_Script : MonoBehaviour
         float exittime = Time.time;
         DurationEntries.Add((audio.gameObject.name, LayerMask.LayerToName(audio.gameObject.layer), starttime, exittime));
         Debug.Log("Exit Audio Event: " + audio.gameObject.name + ",time:" + exittime);
-        StartCoroutine(AfterMemorizeTask(exittime));
+        if (audio.gameObject.layer == LayerMask.NameToLayer("Memorize"))
+            {
+            StartCoroutine(AfterMemorizeTask(exittime)); }
     }
 
     IEnumerator AfterMemorizeTask(float starttime)

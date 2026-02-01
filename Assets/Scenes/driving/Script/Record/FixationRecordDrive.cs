@@ -61,8 +61,7 @@ float lastSwitchTime = 0f; // ← 記錄最近一次切換的時間
         //float radius = 0.0133f;
         //if (Physics.Raycast(transform.position, raycastdirection, out hit, Mathf.Infinity, layersToInclude))
             if (Physics.SphereCast(headposition.transform.position, radius, raycastdirection, out hit, Mathf.Infinity, layersToInclude))
-        //if (Physics.Raycast(ray, out hit, Mathf.Infinity, layersToInclude))
-        //if (Physics.Raycast(transform.position, raycastdirection, out hit, 2, layersToInclude))
+
         {
             if (hit.collider.isTrigger)
             {

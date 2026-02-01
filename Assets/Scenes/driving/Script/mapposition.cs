@@ -16,7 +16,7 @@ public class mapposition : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.position = carTransform.transform.position + carTransform.transform.forward * 10f;
+        transform.position = carTransform.transform.position + carTransform.transform.forward * 7f;
         transform.rotation = carTransform.transform.rotation;
     }
 }

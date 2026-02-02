@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Profiling;
 
 public class EventRecord_Script : MonoBehaviour
 {
@@ -17,6 +18,8 @@ public class EventRecord_Script : MonoBehaviour
 
     public int afterMemorizingTime = 20; // 記憶任務結束後追蹤時間(秒)
 
+    //public static EventRecord_Script TurnEvent_Recorder;
+
     string eventName;
     float exittime;
     List<(float time, string objectName)> StartEntries = new();
@@ -24,6 +27,8 @@ public class EventRecord_Script : MonoBehaviour
     Dictionary<Collider, float> entrytimes = new Dictionary<Collider, float>();
 
     WaitForRedlight waitForRedlightScript;
+
+
 
     void Start()
     {
@@ -194,4 +199,26 @@ public class EventRecord_Script : MonoBehaviour
             Debug.LogError($"無法存檔: {e.Message}");
         }
     }
+    //void Awake()
+
+    //{
+    //    if (TurnEvent_Recorder == null)
+
+    //    {
+    //        TurnEvent_Recorder = this;
+    //    }
+
+    //    else
+    //    {
+    //        Destroy(gameObject);
+    //    }
+    //}
+
+    //public void AddTurnEvent_Record(string turnevent, string turnlayer, float entrytime, float exittime)
+    //{
+
+    //    DurationEntries.Add((turnevent, turnlayer, entrytime, exittime));
+
+    //    //Debug.Log($"<color=red>已紀錄違規：{eventobjName} - {violationType}</color>");
+    //}
 }

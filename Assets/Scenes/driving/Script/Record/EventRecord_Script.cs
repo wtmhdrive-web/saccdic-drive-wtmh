@@ -27,6 +27,8 @@ public class EventRecord_Script : MonoBehaviour
     Dictionary<Collider, float> entrytimes = new Dictionary<Collider, float>();
 
     WaitForRedlight waitForRedlightScript;
+    HashSet<Collider> eventcollider = new HashSet<Collider>();
+
 
 
 
@@ -37,22 +39,24 @@ public class EventRecord_Script : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && !entrytimes.ContainsKey(other) && other.tag != "Audio" && other.tag != "waitRed")
+        if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && !entrytimes.ContainsKey(other) && other.tag != "Audio" && other.tag != "waitRed" && !eventcollider.Contains(other))
         {
             //if (IsColliderHit(front, other))
-            if (nonTriggerCollider.bounds.Intersects(other.bounds))
+            //if (nonTriggerCollider.bounds.Intersects(other.bounds))
             {
+                eventcollider.Add(other);
                 float starttime = Time.time;
                 entrytimes[other] = starttime;
                 //StartEntries.Add((starttime, other.gameObject.name));
                 Debug.Log("Enter Event: " + other.gameObject.name + ",time:" + starttime);
             }
         }
-        else if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && !entrytimes.ContainsKey(other) && other.CompareTag("Audio"))
+        else if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && !entrytimes.ContainsKey(other) && other.CompareTag("Audio") && !eventcollider.Contains(other))
         {
             //if (IsColliderHit(front, other))
-            if (nonTriggerCollider.bounds.Intersects(other.bounds))
+            //if (nonTriggerCollider.bounds.Intersects(other.bounds))
             {
+                eventcollider.Add(other);
                 Debug.Log("Enter Audio Event: " + other.gameObject.name);
                 float starttime = Time.time;
                 StartCoroutine(TrackAudioEvent(starttime, other));

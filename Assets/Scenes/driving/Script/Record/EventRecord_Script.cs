@@ -114,6 +114,7 @@ public class EventRecord_Script : MonoBehaviour
             exittime = Time.time;
             DurationEntries.Add((other.gameObject.name, LayerMask.LayerToName(other.gameObject.layer), entrytimes[other], exittime));
             entrytimes.Remove(other);
+            eventcollider.Remove(other);
             Debug.Log("Exit Event: " + other.gameObject.name + ",time:" + exittime);
 
         }
@@ -135,6 +136,7 @@ public class EventRecord_Script : MonoBehaviour
         float exittime = Time.time;
         DurationEntries.Add((audio.gameObject.name, LayerMask.LayerToName(audio.gameObject.layer), starttime, exittime));
         Debug.Log("Exit Audio Event: " + audio.gameObject.name + ",time:" + exittime);
+        eventcollider.Remove(audio);
         if (audio.gameObject.layer == LayerMask.NameToLayer("Memorize"))
             {
             StartCoroutine(AfterMemorizeTask(exittime)); }

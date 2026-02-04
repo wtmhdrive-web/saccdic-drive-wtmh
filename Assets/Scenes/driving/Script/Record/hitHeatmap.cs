@@ -14,7 +14,8 @@ public class hitHeatmap : MonoBehaviour
     float Raydistance = 1f; 
     [SerializeField] private LayerMask layersToInclude;
     public GameObject mapposition;
-    private List<(float time, Vector3 mapposition, Vector3 eyegazeposition)> eyegazeList = new List<(float, Vector3, Vector3)>();
+    //private List<(float time, Vector3 mapposition, Vector3 eyegazeposition)> eyegazeList = new List<(float, Vector3, Vector3)>();
+    private List<(float time, Vector3 eyegazeposition)> eyegazeList = new List<(float, Vector3)>();
     Vector3 eyegazeposition;
     Vector3 originposition;
 
@@ -56,8 +57,8 @@ public class hitHeatmap : MonoBehaviour
             if (((1 << hit.transform.gameObject.layer) & layersToInclude) != 0)
             {
 
-                eyegazeposition = hit.point;
-                eyegazeList.Add((Time.time, mapposition.transform.position, eyegazeposition));
+                eyegazeposition = mapposition.transform.InverseTransformPoint(hit.point);
+                eyegazeList.Add((Time.time,  eyegazeposition));
                 //Debug.Log($"Start_Fixation: {Time.time},Object: {hit.transform.name}, Layer:{LayerMask.LayerToName(hit.transform.gameObject.layer)},lookposition:{lookPosition},object position:{hit.transform.position}");
 
             }
@@ -91,12 +92,14 @@ public class hitHeatmap : MonoBehaviour
             using (StreamWriter writer = new StreamWriter(filePath))
             {
                 //1 開始注視標題行
-                writer.WriteLine("Time,origin_x,origin_y,origin_z,gaze_x,gaze_y,gaze_z");
+                //writer.WriteLine("Time,origin_x,origin_y,origin_z,gaze_x,gaze_y,gaze_z");
+                writer.WriteLine("Time,gaze_x,gaze_y,gaze_z");
 
                 //2 寫入開始注視紀錄
                 foreach (var entry in eyegazeList)
                 {
-                    writer.WriteLine($"{entry.time},{entry.mapposition.x},{entry.mapposition.y},{entry.mapposition.z},{entry.eyegazeposition.x},{entry.eyegazeposition.y},{entry.eyegazeposition.z}");
+                    //writer.WriteLine($"{entry.time},{entry.mapposition.x},{entry.mapposition.y},{entry.mapposition.z},{entry.eyegazeposition.x},{entry.eyegazeposition.y},{entry.eyegazeposition.z}");
+                    writer.WriteLine($"{entry.time},{entry.eyegazeposition.x},{entry.eyegazeposition.y},{entry.eyegazeposition.z}");
                 }
             }
             Debug.Log($"紀錄已匯出至: {filePath}");

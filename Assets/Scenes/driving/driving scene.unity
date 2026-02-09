@@ -683418,7 +683418,7 @@ GameObject:
   m_Component:
   - component: {fileID: 414913335}
   m_Layer: 0
-  m_Name: Scene
+  m_Name: Scenery
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

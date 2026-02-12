@@ -17,14 +17,16 @@ public class SpawnAndOvertakeAI : MonoBehaviour
     [Header("Overtake Settings")]
     public float overtakeDuration = 15f; // 超車持續時間 (秒)
 
+    int vehicleIndex=1;
+
     private void OnTriggerEnter(Collider other)
     {
         //Debug.Log($"碰撞物件: {other.name}, Layer: {LayerMask.LayerToName(other.gameObject.layer)}");
         if (other.CompareTag("Player") && hastriggered==false)
         {
             Debug.Log("Player entered the trigger zone. Spawning AI vehicle to overtake.");
-            API.InstantiateVehicle(spawnPoint.position, vehicleType, SpawnAndOvertake);
-            //API.InstantiateIgnoredVehicle(newVehicleIndex, spawnPoint.position);
+            //API.InstantiateVehicle(spawnPoint.position, vehicleType, SpawnAndOvertake);
+            API.InstantiateIgnoredVehicle(vehicleIndex, spawnPoint.position, SpawnAndOvertake);
             //SpawnAndOvertake(newVehicleIndex);
 
             if (triggeronce)
@@ -42,7 +44,7 @@ public class SpawnAndOvertakeAI : MonoBehaviour
     {
         if (vehicle != null)
         {
-            int vehicleIndex = API.GetVehicleIndex(vehicle.gameObject);
+            //int vehicleIndex = API.GetVehicleIndex(vehicle.gameObject);
             if (vehicleIndex >= 0)
             {
                 Debug.Log($"✅ 車輛生成成功！Index = {vehicleIndex}，開始執行超車行為。");

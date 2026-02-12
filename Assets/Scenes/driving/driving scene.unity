@@ -457271,7 +457271,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &326797820
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -731535,7 +731535,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &489666144
 Transform:
   m_ObjectHideFlags: 0
@@ -1055143,7 +1055143,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &983593145
 Transform:
   m_ObjectHideFlags: 0
@@ -1202607,43 +1202607,43 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6139743324820915372, guid: b49f12a005bb56141a03ced3180aeb23, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 99.9541
+      value: -351.66
       objectReference: {fileID: 0}
     - target: {fileID: 6139743324820915372, guid: b49f12a005bb56141a03ced3180aeb23, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.0990431
+      value: -1.2
       objectReference: {fileID: 0}
     - target: {fileID: 6139743324820915372, guid: b49f12a005bb56141a03ced3180aeb23, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1097.1207
+      value: -1134.54
       objectReference: {fileID: 0}
     - target: {fileID: 6139743324820915372, guid: b49f12a005bb56141a03ced3180aeb23, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.009434286
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 6139743324820915372, guid: b49f12a005bb56141a03ced3180aeb23, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.09706741
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6139743324820915372, guid: b49f12a005bb56141a03ced3180aeb23, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.994797
+      value: -0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 6139743324820915372, guid: b49f12a005bb56141a03ced3180aeb23, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.029459955
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6139743324820915372, guid: b49f12a005bb56141a03ced3180aeb23, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: -3.255
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6139743324820915372, guid: b49f12a005bb56141a03ced3180aeb23, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -181.406
+      value: -90
       objectReference: {fileID: 0}
     - target: {fileID: 6139743324820915372, guid: b49f12a005bb56141a03ced3180aeb23, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 11.186
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6139743324820915373, guid: b49f12a005bb56141a03ced3180aeb23, type: 3}
       propertyPath: m_Name
@@ -1202651,7 +1202651,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6139743324820915373, guid: b49f12a005bb56141a03ced3180aeb23, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6139743324820915373, guid: b49f12a005bb56141a03ced3180aeb23, type: 3}
       propertyPath: m_TagString
@@ -1210250,7 +1210250,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1438625703292091595, guid: 7c4f363c5734df440bf3be5973cb4b29, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9141603699020541274, guid: 7c4f363c5734df440bf3be5973cb4b29, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1500879,7 +1500879,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1644709440
 Transform:
   m_ObjectHideFlags: 0
@@ -1603808,7 +1603808,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1807802154
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1859476,7 +1859476,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!108 &5269083708656919272
 Light:
   m_ObjectHideFlags: 0
@@ -1875675,7 +1875675,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1616548881650217903, guid: 3c49455ff7757444fa4b466c3250f423, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -31.873962
+      value: -31.874023
       objectReference: {fileID: 0}
     - target: {fileID: 5550848646052395982, guid: 3c49455ff7757444fa4b466c3250f423, type: 3}
       propertyPath: m_AnchoredPosition.x

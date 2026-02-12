@@ -17,7 +17,7 @@ public class RunRedlightAI : MonoBehaviour
     public VehicleTypes vehicleType;
 
     public bool vehicleInside = false;
-
+    int vehicleIndex=1;
 
     // Start is called before the first frame update
     void Start()
@@ -88,7 +88,8 @@ public class RunRedlightAI : MonoBehaviour
         {
             Debug.Log("沒有車在區域內 → 自動產生一台來闖紅燈");
 
-            API.InstantiateVehicle(spawnPoint.position, vehicleType, SpawnAndRunThough);
+            //API.InstantiateVehicle(spawnPoint.position, vehicleType, SpawnAndRunThough);
+            API.InstantiateIgnoredVehicle(vehicleIndex, spawnPoint.position, SpawnAndRunThough);
             HasViolate = true;
         }
     }
@@ -96,7 +97,7 @@ public class RunRedlightAI : MonoBehaviour
     {
         if (vehicle != null)
         {
-            int vehicleIndex = API.GetVehicleIndex(vehicle.gameObject);
+            //vehicleIndex = API.GetVehicleIndex(vehicle.gameObject);
             Debug.Log("產生車成功，開始讓他闖紅燈 Index = " + vehicleIndex);
 
             API.StartVehicleBehaviour<IgnoreTrafficRules>(vehicleIndex);

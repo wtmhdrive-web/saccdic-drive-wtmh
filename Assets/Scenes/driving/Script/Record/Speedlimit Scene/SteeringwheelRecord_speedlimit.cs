@@ -1,0 +1,85 @@
+using Rewired;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+
+public class SteeringwheelRecord_speedlimit : MonoBehaviour
+{
+    public int playerId = 0;
+    public RCC_CarControllerV4 targetCar;
+    Player player;
+    List<(float time, float steerangle)> steeranglelist = new List<(float, float)>();
+
+
+    void Awake()
+    {
+        player = ReInput.players.GetPlayer(playerId);
+
+        //嘗試判斷是否是T150方向盤
+        bool hasT150 = false;
+        foreach (var joystick in player.controllers.Joysticks)
+        {
+            if (joystick.name.ToLower().Contains("t150"))
+            {
+                hasT150 = true;
+                break;
+            }
+        }
+
+        if (targetCar != null)
+        {
+            targetCar.overrideInputs = hasT150;
+            //Debug.Log($"T150 Detected: {hasT150}, overrideInputs = {targetCar.overrideInputs}");
+        }
+    }
+
+
+    void FixedUpdate()
+    {
+
+        float steer = player.GetAxis("steering");
+        float steerangle= steer * 540;
+        //Debug.Log($"Steer: {steer}, Steerangle:{steerangle}");
+        steeranglelist.Add((Time.time, steerangle));
+
+    }
+
+    void OnDisable()
+    {
+        ExportToFile(); // 遊戲結束時自動匯出
+    }
+
+    void ExportToFile()
+    {
+        //string folderPath = Application.persistentDataPath;
+        string folderPath = @"G:\我的雲端硬碟\研究所\WTMH\eyeTrack\drive_scene";
+        string filePath = Path.Combine(folderPath, "SteerAngle_speedlimit.csv");
+
+        try
+        {
+            //確保資料夾存在
+            if (!Directory.Exists(folderPath))
+            {
+                Debug.Log("該資料夾不存在!");
+            }
+
+            using (StreamWriter writer = new StreamWriter(filePath))
+            {
+                //1 開始注視標題行
+                writer.WriteLine("Time,SteerAngle");
+
+                //2 寫入開始注視紀錄
+                foreach (var entry in steeranglelist)
+                {
+                    writer.WriteLine($"{entry.time},{entry.steerangle}");
+                }
+            }
+            Debug.Log($"紀錄已匯出至: {filePath}");
+        }
+        catch (IOException e)
+        {
+            Debug.LogError($"寫入檔案失敗: {e.Message}");
+        }
+    }
+}

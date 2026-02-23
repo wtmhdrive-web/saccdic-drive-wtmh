@@ -15,7 +15,7 @@ public class SpawnAndOvertakeAI : MonoBehaviour
     public bool hastriggered = false;
 
     [Header("Overtake Settings")]
-    public float overtakeDuration = 15f; // 超車持續時間 (秒)
+    public float overtakeDuration = 20f; // 超車持續時間 (秒)
 
     int vehicleIndex=1;
 

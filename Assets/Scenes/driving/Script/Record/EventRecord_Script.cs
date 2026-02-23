@@ -28,6 +28,7 @@ public class EventRecord_Script : MonoBehaviour
 
     WaitForRedlight waitForRedlightScript;
     HashSet<Collider> eventcollider = new HashSet<Collider>();
+    SpawnAndOvertakeAI SpawnAndOvertakeAIscript;
 
 
 
@@ -35,11 +36,12 @@ public class EventRecord_Script : MonoBehaviour
     void Start()
     {
         //waitForRedlightScript = FindObjectOfType<WaitForRedlight>();
+        SpawnAndOvertakeAIscript= FindObjectOfType<SpawnAndOvertakeAI>();
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && !entrytimes.ContainsKey(other) && other.tag != "Audio" && other.tag != "waitRed" && !eventcollider.Contains(other))
+        if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && !entrytimes.ContainsKey(other) && other.tag != "Audio" && other.tag != "waitRed" && other.tag != "Overtake" && !eventcollider.Contains(other))
         {
             //if (IsColliderHit(front, other))
             //if (nonTriggerCollider.bounds.Intersects(other.bounds))
@@ -60,6 +62,17 @@ public class EventRecord_Script : MonoBehaviour
                 Debug.Log("Enter Audio Event: " + other.gameObject.name);
                 float starttime = Time.time;
                 StartCoroutine(TrackAudioEvent(starttime, other));
+            }
+        }
+        else if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && !entrytimes.ContainsKey(other) && other.CompareTag("Overtake") && !eventcollider.Contains(other))
+        {
+            //if (IsColliderHit(front, other))
+            //if (nonTriggerCollider.bounds.Intersects(other.bounds))
+            {
+                eventcollider.Add(other);
+                Debug.Log("Enter Overtake Event: " + other.gameObject.name);
+                float starttime = Time.time;
+                StartCoroutine(TrackOvertakeEvent(starttime, other));
             }
         }
         //else if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && !entrytimes.ContainsKey(other) && other.CompareTag("waitRed"))
@@ -85,16 +98,16 @@ public class EventRecord_Script : MonoBehaviour
         waitForRedlightScript = other.GetComponent<WaitForRedlight>();
         if (waitForRedlightScript != null)
             if (other.CompareTag("waitRed") && !entrytimes.ContainsKey(other) && waitForRedlightScript.isRedlight)
-        {
-            //if (nonTriggerCollider.bounds.Intersects(other.bounds))
-            
+            {
+                //if (nonTriggerCollider.bounds.Intersects(other.bounds))
+
 
                 float starttime = Time.time;
                 entrytimes[other] = starttime;
                 Debug.Log("Enter Wait Red Event: " + other.name + ", time:" + starttime);
-            
-        }
-        if (other.CompareTag("waitRed") && entrytimes.ContainsKey(other) && waitForRedlightScript.isRedlight==false)
+
+            }
+        if (other.CompareTag("waitRed") && entrytimes.ContainsKey(other) && waitForRedlightScript.isRedlight == false)
         {
             exittime = Time.time;
             DurationEntries.Add((other.gameObject.name, LayerMask.LayerToName(other.gameObject.layer), entrytimes[other], exittime));
@@ -106,7 +119,7 @@ public class EventRecord_Script : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && entrytimes.ContainsKey(other) && other.tag!= "Audio")
+        if ((layersToInclude.value & (1 << other.gameObject.layer)) != 0 && entrytimes.ContainsKey(other) && other.tag != "Audio")
         {
             //if (IsColliderHit(back, other))
 
@@ -118,7 +131,7 @@ public class EventRecord_Script : MonoBehaviour
             Debug.Log("Exit Event: " + other.gameObject.name + ",time:" + exittime);
 
         }
-    }
+    }    
 
     IEnumerator TrackAudioEvent(float starttime, Collider audio)
     {
@@ -132,13 +145,13 @@ public class EventRecord_Script : MonoBehaviour
                 yield return null;
             }
         }
-        
+
         float exittime = Time.time;
         DurationEntries.Add((audio.gameObject.name, LayerMask.LayerToName(audio.gameObject.layer), starttime, exittime));
         Debug.Log("Exit Audio Event: " + audio.gameObject.name + ",time:" + exittime);
         eventcollider.Remove(audio);
         if (audio.gameObject.layer == LayerMask.NameToLayer("Memorize"))
-            {
+        {
             StartCoroutine(AfterMemorizeTask(exittime)); }
     }
 
@@ -149,10 +162,23 @@ public class EventRecord_Script : MonoBehaviour
         DurationEntries.Add(("記憶任務後追蹤", "Memorize", starttime, exittime));
         Debug.Log("Exit Event: 記憶任務追蹤結束 ,time:" + exittime);
     }
+    IEnumerator TrackOvertakeEvent(float starttime, Collider overtake)
+    {
+        float overtakeduration = SpawnAndOvertakeAIscript.overtakeDuration;
+        //yield return new WaitForSeconds(0.5f);
+        Debug.Log("Coroutine started, duration: " + overtakeduration);
+        yield return new WaitForSeconds(overtakeduration);
 
 
+        float exittime = Time.time;
+        DurationEntries.Add((overtake.gameObject.name, LayerMask.LayerToName(overtake.gameObject.layer), starttime, exittime));
+        Debug.Log("Exit Overtake Event: " + overtake.gameObject.name + ",time:" + exittime);
+        eventcollider.Remove(overtake);
 
-    private bool IsColliderHit(Transform pos, Collider col)
+    }
+
+
+private bool IsColliderHit(Transform pos, Collider col)
     {
         return Vector3.Distance(col.ClosestPoint(pos.position), pos.position) < 0.01f;
     }
@@ -164,7 +190,7 @@ public class EventRecord_Script : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
- 
+
     }
 
     void OnDisable()
@@ -204,7 +230,7 @@ public class EventRecord_Script : MonoBehaviour
         {
             Debug.LogError($"無法存檔: {e.Message}");
         }
-    }
+    } }
     //void Awake()
 
     //{
@@ -227,4 +253,4 @@ public class EventRecord_Script : MonoBehaviour
 
     //    //Debug.Log($"<color=red>已紀錄違規：{eventobjName} - {violationType}</color>");
     //}
-}
+

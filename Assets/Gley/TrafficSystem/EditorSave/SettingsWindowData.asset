@@ -60,7 +60,7 @@ MonoBehaviour:
   ViewRoadWaypoints: 1
   ViewLabels: 1
   PathFindingEnabled: 0
-  WaypointDistance: 3
+  WaypointDistance: 2
   LaneWidth: 4
   MoveTool: 1
   speedRoutes:
@@ -73,7 +73,7 @@ MonoBehaviour:
   viewRoadLaneChanges: 1
   leftSideTraffic: 0
   maxSpeed: 35
-  nrOfLanes: 2
+  nrOfLanes: 4
   otherLaneLinkDistance: 1
   globalCarList: 
   showAllIntersections: 1

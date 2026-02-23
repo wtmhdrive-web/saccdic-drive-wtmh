@@ -17,7 +17,7 @@ public class RunRedlightAI : MonoBehaviour
     public VehicleTypes vehicleType;
 
     public bool vehicleInside = false;
-    int vehicleIndex=1;
+    int vehicleIndex=2;
 
     // Start is called before the first frame update
     void Start()

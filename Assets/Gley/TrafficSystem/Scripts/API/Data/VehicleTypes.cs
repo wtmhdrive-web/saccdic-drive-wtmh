@@ -6,7 +6,8 @@ namespace Gley.TrafficSystem
 	{
 		Car,
 		Truck,
-		TwoWheel
+		TwoWheel,
+		Eventcar,
 	}
 }
 #endif

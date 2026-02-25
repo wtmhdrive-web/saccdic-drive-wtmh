@@ -18,6 +18,8 @@ public class SpawnAndOvertakeAI : MonoBehaviour
     public float overtakeDuration = 20f; // 超車持續時間 (秒)
 
     int vehicleIndex=1;
+    //Dictionary<Collider, float> entrytimes = new Dictionary<Collider, float>();
+    Dictionary<int, float> entrytimes = new Dictionary<int, float>();
 
     private void OnTriggerEnter(Collider other)
     {
@@ -51,6 +53,10 @@ public class SpawnAndOvertakeAI : MonoBehaviour
 
                 // 指令這台車執行超車玩家的行為
                 API.StartVehicleBehaviour<OvertakePlayer>(vehicleIndex);
+
+                float starttime = Time.time;
+                entrytimes[vehicleIndex]= starttime;
+
                 StartCoroutine(StopOvertakeAfterDelay(vehicleIndex, overtakeDuration));
             }
             else
@@ -78,6 +84,8 @@ public class SpawnAndOvertakeAI : MonoBehaviour
     {
         yield return new WaitForSeconds(delay);
         API.StopVehicleBehaviour<OvertakePlayer>(vehicleIndex);
+        float exittime=Time.time;
+        EventRecord_Script.Recorder.AddEventRecord("超車", "Event", entrytimes[vehicleIndex], exittime);
         Debug.Log("AI 車已停止超車行為");
     }
 

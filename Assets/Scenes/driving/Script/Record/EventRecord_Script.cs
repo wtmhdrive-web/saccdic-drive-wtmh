@@ -5,6 +5,7 @@ using System.IO;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Profiling;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class EventRecord_Script : MonoBehaviour
 {
@@ -30,8 +31,28 @@ public class EventRecord_Script : MonoBehaviour
     HashSet<Collider> eventcollider = new HashSet<Collider>();
     SpawnAndOvertakeAI SpawnAndOvertakeAIscript;
 
+    public static EventRecord_Script Recorder;
 
+    void Awake()
 
+    {
+        if (Recorder == null)
+
+        {
+            Recorder = this;
+        }
+
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+    public void AddEventRecord(string eventobjName, string layername, float entrytime, float exittime)
+    {
+        DurationEntries.Add((eventobjName, layername, entrytime, exittime)); 
+
+        Debug.Log($"已紀錄事件：{eventobjName} - {layername}");
+    }
 
     void Start()
     {

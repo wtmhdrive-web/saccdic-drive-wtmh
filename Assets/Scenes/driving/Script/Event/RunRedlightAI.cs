@@ -1,14 +1,17 @@
 ﻿using Gley.TrafficSystem;
+using Oculus.Platform.Models;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class RunRedlightAI : MonoBehaviour
 {
+    public VehicleTypes vehicleTypeevent = VehicleTypes.Eventcar;
     //PlayerComponent playerscript;
     //GameObject playerobject;
-    ReadyRunthroughRedlight runthroughRedlight;
+    ReadyRunthroughRedlight readyrunthroughRedlight;
     public bool HasViolate = false;
 
 
@@ -17,17 +20,23 @@ public class RunRedlightAI : MonoBehaviour
     public VehicleTypes vehicleType;
 
     public bool vehicleInside = false;
-    int vehicleIndex=2;
+    //int spawnvehicleIndex=2;
+    int aivehicleindex;
+    Dictionary<int, float> entrytimes = new Dictionary<int, float>();
+    LeaveRunThroughRedlight leaveRunThroughRedlightscript;
 
     // Start is called before the first frame update
     void Start()
     {
         //playerscript = FindObjectOfType<PlayerComponent>();
         //playerobject= playerscript.gameObject;
-        runthroughRedlight = FindObjectOfType<ReadyRunthroughRedlight>();
+        readyrunthroughRedlight = FindObjectOfType<ReadyRunthroughRedlight>();
+        leaveRunThroughRedlightscript= FindObjectOfType<LeaveRunThroughRedlight>();
 
 
     }
+
+
     private void OnTriggerStay(Collider other)
     {
         
@@ -36,15 +45,19 @@ public class RunRedlightAI : MonoBehaviour
             vehicleInside = true;
             Debug.Log("進入 Trigger 的物件：" + other.name);
             //var rb=other.attachedArticulationBody;
-            Debug.Log("RecordViolate.hastriggered = " + runthroughRedlight.hastriggered);
+            Debug.Log("RecordViolate.hastriggered = " + readyrunthroughRedlight.hastriggered);
             Debug.Log("HasViolate = " + HasViolate);
-            if (runthroughRedlight.hastriggered && !HasViolate)
+            if (readyrunthroughRedlight.hastriggered && !HasViolate)
             {
                 Debug.Log("車輛將闖紅燈");
                 var vehiclecomponent = other.GetComponentInParent<VehicleComponent>();
-                API.StartVehicleBehaviour<IgnoreTrafficRules>(API.GetVehicleIndex(vehiclecomponent.gameObject));
+                aivehicleindex = API.GetVehicleIndex(vehiclecomponent.gameObject);
+                API.StartVehicleBehaviour<IgnoreTrafficRules>(aivehicleindex);
+                Debug.Log("vehicleindex=" + aivehicleindex);
                 HasViolate = true;
-                
+                entrytimes[aivehicleindex]= Time.time;
+
+
             }
         }
     }
@@ -84,27 +97,56 @@ public class RunRedlightAI : MonoBehaviour
     //}
     void Update()
     {
-        if (runthroughRedlight.hastriggered && vehicleInside == false && HasViolate == false)
+        //API.InstantiateVehicleWithPath(new Vector3(-12849.1f, 0f, -337.29f), vehicleTypeevent, new Vector3(-12849.1f,0, -528));
+
+        if (readyrunthroughRedlight.hastriggered && vehicleInside == false && HasViolate == false)
         {
             Debug.Log("沒有車在區域內 → 自動產生一台來闖紅燈");
-
-            //API.InstantiateVehicle(spawnPoint.position, vehicleType, SpawnAndRunThough);
-            API.InstantiateIgnoredVehicle(vehicleIndex, spawnPoint.position, SpawnAndRunThough);
+            aivehicleindex = 2;
+            //API.InstantiateVehicle(spawnPoint.position, vehicleTypeevent, SpawnAndRunThough);
+            //API.InstantiateIgnoredVehicle(spawnvehicleIndex, spawnPoint.position, SpawnAndRunThough);
+            API.InstantiateIgnoredVehicle(aivehicleindex, spawnPoint.position, SpawnAndRunThough);
             HasViolate = true;
         }
+        //    if (leaveRunThroughRedlightscript.hasout)
+        //    {
+        //    EventRecord_Script.Recorder.AddEventRecord("他車闖紅燈", "Event", entrytimes[aivehicleindex], Time.time);
+        //    Debug.Log("他車闖紅燈事件紀錄完成");
+        //}
     }
     private void SpawnAndRunThough(VehicleComponent vehicle, int waypointIndex)
     {
         if (vehicle != null)
         {
-            //vehicleIndex = API.GetVehicleIndex(vehicle.gameObject);
-            Debug.Log("產生車成功，開始讓他闖紅燈 Index = " + vehicleIndex);
+            aivehicleindex = API.GetVehicleIndex(vehicle.gameObject);
+            Debug.Log("產生車成功，開始讓他闖紅燈 Index = " + aivehicleindex);
 
-            API.StartVehicleBehaviour<IgnoreTrafficRules>(vehicleIndex);
+            API.StartVehicleBehaviour<IgnoreTrafficRules>(aivehicleindex);
+            entrytimes[aivehicleindex] = Time.time;
         }
         else
         {
             Debug.LogError("❌ 車輛生成失敗！");
+        }
+    }
+    public void RecordExitTime()
+    {
+        if (entrytimes.ContainsKey(aivehicleindex))
+        {
+            EventRecord_Script.Recorder.AddEventRecord(
+                "他車闖紅燈",
+                "Event",
+                entrytimes[aivehicleindex],
+                Time.time
+            );
+
+            Debug.Log("他車闖紅燈事件紀錄完成");
+
+            entrytimes.Remove(aivehicleindex);
+        }
+        else
+        {
+            Debug.LogWarning("找不到 entrytime！");
         }
     }
 }

@@ -21,7 +21,7 @@ MonoBehaviour:
     ignore: 1
   - vehiclePrefab: {fileID: 326106351095460085, guid: 2a6e9670692720d428a9d043f83b26cd, type: 3}
     percent: 10
-    ignore: 1
+    ignore: 0
   - vehiclePrefab: {fileID: 633129539556540692, guid: ad7ede316cd25834dbc308d7df0f23ae, type: 3}
     percent: 10
     ignore: 0

@@ -101,11 +101,11 @@ public class RunRedlightAI : MonoBehaviour
 
         if (readyrunthroughRedlight.hastriggered && vehicleInside == false && HasViolate == false)
         {
-            Debug.Log("沒有車在區域內 → 自動產生一台來闖紅燈");
-            aivehicleindex = 2;
-            //API.InstantiateVehicle(spawnPoint.position, vehicleTypeevent, SpawnAndRunThough);
-            //API.InstantiateIgnoredVehicle(spawnvehicleIndex, spawnPoint.position, SpawnAndRunThough);
-            API.InstantiateIgnoredVehicle(aivehicleindex, spawnPoint.position, SpawnAndRunThough);
+            Debug.Log("沒有車在區域內 → 自動產生一台來闖紅燈");   
+            API.InstantiateVehicle(spawnPoint.position, vehicleTypeevent, SpawnAndRunThough);
+
+            //aivehicleindex = 2;
+            //API.InstantiateIgnoredVehicle(aivehicleindex, spawnPoint.position, SpawnAndRunThough);
             HasViolate = true;
         }
         //    if (leaveRunThroughRedlightscript.hasout)

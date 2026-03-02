@@ -98,7 +98,6 @@ public class RunRedlightAI : MonoBehaviour
     void Update()
     {
         //API.InstantiateVehicleWithPath(new Vector3(-12849.1f, 0f, -337.29f), vehicleTypeevent, new Vector3(-12849.1f,0, -528));
-
         if (readyrunthroughRedlight.hastriggered && vehicleInside == false && HasViolate == false)
         {
             Debug.Log("沒有車在區域內 → 自動產生一台來闖紅燈");   

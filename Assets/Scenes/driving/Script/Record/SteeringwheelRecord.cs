@@ -9,7 +9,7 @@ public class SteeringwheelRecord : MonoBehaviour
     public int playerId = 0;
     public RCC_CarControllerV4 targetCar;
     Player player;
-    List<(float time, float steerangle)> steeranglelist = new List<(float, float)>();
+    List<(float time, float steerangle, float throttle, float brake)> steerpedallist = new List<(float, float, float, float)>();
 
 
     void Awake()
@@ -41,7 +41,9 @@ public class SteeringwheelRecord : MonoBehaviour
         float steer = player.GetAxis("steering");
         float steerangle= steer * 540;
         //Debug.Log($"Steer: {steer}, Steerangle:{steerangle}");
-        steeranglelist.Add((Time.time, steerangle));
+        float accel = player.GetAxis("acceleration");
+        float brake = player.GetAxis("brake");
+        steerpedallist.Add((Time.time, steerangle, accel, brake));
 
     }
 
@@ -54,7 +56,7 @@ public class SteeringwheelRecord : MonoBehaviour
     {
         //string folderPath = Application.persistentDataPath;
         string folderPath = @"G:\我的雲端硬碟\研究所\WTMH\eyeTrack\drive_scene";
-        string filePath = Path.Combine(folderPath, "SteerAngle_Record.csv");
+        string filePath = Path.Combine(folderPath, "SteerPedle_Record.csv");
 
         try
         {
@@ -67,12 +69,12 @@ public class SteeringwheelRecord : MonoBehaviour
             using (StreamWriter writer = new StreamWriter(filePath))
             {
                 //1 開始注視標題行
-                writer.WriteLine("Time,SteerAngle");
+                writer.WriteLine("Time,SteerAngle,ThrottleInput,BrakeInput");
 
                 //2 寫入開始注視紀錄
-                foreach (var entry in steeranglelist)
+                foreach (var entry in steerpedallist)
                 {
-                    writer.WriteLine($"{entry.time},{entry.steerangle}");
+                    writer.WriteLine($"{entry.time},{entry.steerangle},{entry.throttle},{entry.brake}");
                 }
             }
             Debug.Log($"紀錄已匯出至: {filePath}");

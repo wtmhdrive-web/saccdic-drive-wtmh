@@ -403465,7 +403465,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2371446787270337272, guid: 35c4d23c901d07247abfb45f6727583a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.4400796
+      value: 1.04
       objectReference: {fileID: 0}
     - target: {fileID: 2371446787270337272, guid: 35c4d23c901d07247abfb45f6727583a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -403638,8 +403638,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 0.91436493, z: 0.20629883}
-  m_Center: {x: 0, y: 1.281585, z: 0.03265381}
+  m_Size: {x: 1.1396484, y: 2.115346, z: 0.41674805}
+  m_Center: {x: -0.018066406, y: 0.7570401, z: 0.019073486}
 --- !u!1 &199673761
 GameObject:
   m_ObjectHideFlags: 0
@@ -795725,7 +795725,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2371446787270337272, guid: 1697f30634926a744bad05e244028626, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.35
+      value: 0.94
       objectReference: {fileID: 0}
     - target: {fileID: 2371446787270337272, guid: 1697f30634926a744bad05e244028626, type: 3}
       propertyPath: m_LocalPosition.z
@@ -795851,8 +795851,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 0.9222789, z: 0.19024658}
-  m_Center: {x: 0, y: 1.2250257, z: 0.027191162}
+  m_Size: {x: 1.140625, y: 2.0384226, z: 0.36309814}
+  m_Center: {x: 0.0068359375, y: 0.71842027, z: 0.038116455}
 --- !u!1 &637532128 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8064299930449281418, guid: 1697f30634926a744bad05e244028626, type: 3}
@@ -1178275,6 +1178275,7 @@ MonoBehaviour:
   Greenlighton: {fileID: 1395620827}
   triggeronce: 1
   hastriggered: 0
+  runRedlightAIscrpt: {fileID: 0}
 --- !u!1 &1203397329
 GameObject:
   m_ObjectHideFlags: 0
@@ -1303960,6 +1303961,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9cc0878fd13b23a4993f31b123033666, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  vehicleTypeevent: 3
   HasViolate: 0
   spawnPoint: {fileID: 1302701235}
   vehicleType: 0
@@ -1433289,7 +1433291,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5211929554902548579, guid: 60e81dfa6a4057b45bfea806230e101d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.24
+      value: 1.02
       objectReference: {fileID: 0}
     - target: {fileID: 5211929554902548579, guid: 60e81dfa6a4057b45bfea806230e101d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1433410,8 +1433412,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1.031218, z: 0.22017288}
-  m_Center: {x: 0, y: 1.3454576, z: 0.03278923}
+  m_Size: {x: 1.3310547, y: 2.3805947, z: 0.51833725}
+  m_Center: {x: -0.018066406, y: 0.8543511, z: 0.10622597}
 --- !u!1 &1553240766
 GameObject:
   m_ObjectHideFlags: 0
@@ -1453676,7 +1453678,7 @@ MonoBehaviour:
   eyeinteractor: {fileID: 1372534018}
   layersToInclude:
     serializedVersion: 2
-    m_Bits: 5292032
+    m_Bits: 4194304
 --- !u!1 &1585211072
 GameObject:
   m_ObjectHideFlags: 0
@@ -1718420,11 +1718422,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4941445876388957461, guid: 4277d6cea50072c4db03047b97f5b3b0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.5
+      value: 0.57
       objectReference: {fileID: 0}
     - target: {fileID: 4941445876388957461, guid: 4277d6cea50072c4db03047b97f5b3b0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -248.5
+      value: -247.78
       objectReference: {fileID: 0}
     - target: {fileID: 4941445876388957461, guid: 4277d6cea50072c4db03047b97f5b3b0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1886351,7 +1886353,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1616548881650217903, guid: 3c49455ff7757444fa4b466c3250f423, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -31.87384
+      value: -31.873901
       objectReference: {fileID: 0}
     - target: {fileID: 5550848646052395982, guid: 3c49455ff7757444fa4b466c3250f423, type: 3}
       propertyPath: m_AnchoredPosition.x

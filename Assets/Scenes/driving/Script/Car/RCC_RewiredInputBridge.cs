@@ -71,7 +71,7 @@ public class RCC_RewiredInputBridge : MonoBehaviour
         //float adjustedSteer = Mathf.Clamp(steer * steerSensitivity, -1f, 1f);
         float adjustedSteer = Mathf.Sign(steer) * Mathf.Pow(Mathf.Abs(steer), steerSensitivity);
 
-        //Debug.Log($"Rewired inputs: accel={accel}, brake={brake}, steer={steer}");
+        Debug.Log($"Rewired inputs: accel={accel}, brake={brake}, steer={steer}");
 
         targetCar.inputs.throttleInput = accel;
         //targetCar.inputs.brakeInput = brake;

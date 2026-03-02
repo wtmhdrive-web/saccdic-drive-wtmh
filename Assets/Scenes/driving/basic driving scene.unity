@@ -862059,8 +862059,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.0234375, y: 1.0400634, z: 0.37542725}
-  m_Center: {x: -0.01171875, y: 1.2018566, z: -0.016204834}
+  m_Size: {x: 1.6142578, y: 2.5742514, z: 0.47546387}
+  m_Center: {x: -0.07763672, y: 0.661275, z: -0.0115356445}
 --- !u!1 &784251430
 GameObject:
   m_ObjectHideFlags: 0
@@ -1146046,6 +1146046,7 @@ MonoBehaviour:
   Greenlighton: {fileID: 1395620827}
   triggeronce: 1
   hastriggered: 0
+  runRedlightAIscrpt: {fileID: 0}
 --- !u!1 &1203397329
 GameObject:
   m_ObjectHideFlags: 0
@@ -1270196,6 +1270197,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9cc0878fd13b23a4993f31b123033666, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  vehicleTypeevent: 3
   HasViolate: 0
   spawnPoint: {fileID: 1302701235}
   vehicleType: 0
@@ -1417987,7 +1417989,7 @@ MonoBehaviour:
   eyeinteractor: {fileID: 1372534018}
   layersToInclude:
     serializedVersion: 2
-    m_Bits: 5242880
+    m_Bits: 4194304
 --- !u!114 &1584894109
 MonoBehaviour:
   m_ObjectHideFlags: 0

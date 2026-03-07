@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+[RequireComponent(typeof(AudioSource))]
 
 public class ControllTarget : MonoBehaviour
 {
@@ -11,6 +12,12 @@ public class ControllTarget : MonoBehaviour
     public GameObject antisaccadePrefab;  // Antisaccade 物品
     
     public int poolSize = 2;  // 每種類型的物件池大小
+
+    public AudioClip startaudio;
+    public AudioClip restaudio;
+    public AudioClip endaudio;
+
+    AudioSource audioSource;
     // 物件池
     Dictionary<GameObject, Queue<GameObject>> objectPools = new Dictionary<GameObject, Queue<GameObject>>();
     List<(string targetName, float appear_time, float disappear_time, Vector3 antiTarget_position)> targetappear_list = new();
@@ -49,7 +56,7 @@ public class ControllTarget : MonoBehaviour
         {
             InitializePool(prefab);
         }
-
+        audioSource = GetComponent<AudioSource>();
         // 開始協程
         StartCoroutine(SpawnSequence());
     }
@@ -70,9 +77,35 @@ public class ControllTarget : MonoBehaviour
 
     IEnumerator SpawnSequence()
     {
-        int trialCount = 0; // 計數器
+        
+        int roundCount = 0; // 回合計數器
+        while (roundCount<3) {
+            audioSource.clip = startaudio;
+            audioSource.Play();
+            yield return new WaitForSeconds(2f); // 每回合開始前等待 5 秒
+            int trialCount = 0; // 計數器
 
-        while (trialCount < 90) // 限制最多 90 次
+            List<bool> trialTypes = new List<bool>();
+
+            // 20 saccade
+            for (int i = 0; i < 20; i++)
+                trialTypes.Add(true);
+
+            // 10 antisaccade
+            for (int i = 0; i < 10; i++)
+                trialTypes.Add(false);
+
+            // shuffle
+            for (int i = 0; i < trialTypes.Count; i++)
+            {
+                bool temp = trialTypes[i];
+                int rand = Random.Range(i, trialTypes.Count);
+                trialTypes[i] = trialTypes[rand];
+                trialTypes[rand] = temp;
+            }
+
+
+            while (trialCount < 30) // 限制最多 90 次
         {
             // 1. 顯示十字架 (1–2.5 秒)
             GameObject cross = GetFromPool(crossPrefab);
@@ -81,9 +114,19 @@ public class ControllTarget : MonoBehaviour
             cross.SetActive(false);
             ReturnToPool(crossPrefab, cross);
 
-            // 2. 顯示隨機數字 (cue) 800 毫秒
-            int cueIndex = Random.Range(0, numberPrefabs.Length);
-            GameObject cue = GetFromPool(numberPrefabs[cueIndex]);
+                // 2. 顯示隨機數字 (cue) 800 毫秒
+                //int cueIndex = Random.Range(0, numberPrefabs.Length);
+                int cueIndex;
+
+                if (trialTypes[trialCount])
+                {
+                    cueIndex = Random.Range(0, 5);  // 1–5
+                }
+                else
+                {
+                    cueIndex = Random.Range(5, 10); // 6–10
+                }
+                GameObject cue = GetFromPool(numberPrefabs[cueIndex]);
             cue.SetActive(true);
             yield return new WaitForSeconds(0.8f);
             cue.SetActive(false);
@@ -113,8 +156,17 @@ public class ControllTarget : MonoBehaviour
 
             trialCount++; // 增加試驗計數
         }
-
+            audioSource.clip = restaudio;
+            audioSource.Play();
+            yield return new WaitForSeconds(60f); // 每回合結束後休息一分鐘再開始下一回合
+            roundCount++; // 增加回合計數
+        }
         Debug.Log("試驗完成，共 90 次目標出現");
+        audioSource.clip = endaudio;
+        audioSource.Play();
+
+
+
 
         ExportToFile(); // **先手動匯出檔案**
         isExported = true;
@@ -124,6 +176,137 @@ public class ControllTarget : MonoBehaviour
 
         //Application.Quit(); // **最後才關閉應用程式**
     }
+
+    //IEnumerator SpawnSequence()
+    //{
+
+    //    int roundCount = 0; // 回合計數器
+    //    while (roundCount < 3)
+    //    {
+    //        audioSource.clip = startaudio;
+    //        audioSource.Play();
+    //        yield return new WaitForSeconds(2f); // 每回合開始前等待 5 秒
+    //        int trialCount = 0; // 計數器
+
+    //        while (trialCount < 30) // 限制最多 90 次
+    //        {
+    //            // 1. 顯示十字架 (1–2.5 秒)
+    //            GameObject cross = GetFromPool(crossPrefab);
+    //            cross.SetActive(true);
+    //            yield return new WaitForSeconds(Random.Range(1f, 2.5f));
+    //            cross.SetActive(false);
+    //            ReturnToPool(crossPrefab, cross);
+
+    //            // 2. 顯示隨機數字 (cue) 800 毫秒
+    //            int cueIndex = Random.Range(0, numberPrefabs.Length);
+    //            GameObject cue = GetFromPool(numberPrefabs[cueIndex]);
+    //            cue.SetActive(true);
+    //            yield return new WaitForSeconds(0.8f);
+    //            cue.SetActive(false);
+    //            ReturnToPool(numberPrefabs[cueIndex], cue);
+
+    //            // 3. cue 消失後等 200 毫秒
+    //            yield return new WaitForSeconds(0.2f);
+
+    //            // 4. 根據 cue 決定顯示 Saccade 或 Antisaccade (2 秒)
+    //            GameObject targetPrefab = (cueIndex + 1) <= 5 ? saccadePrefab : antisaccadePrefab;
+    //            GameObject target = GetFromPool(targetPrefab);
+    //            Vector3 targetPosition = positions[Random.Range(0, positions.Length)];
+    //            target.transform.position = targetPosition;
+    //            target.SetActive(true);
+
+    //            float appear_time = Time.time;
+    //            yield return new WaitForSeconds(2f);
+    //            target.SetActive(false);
+    //            ReturnToPool(targetPrefab, target);
+    //            float disappear_time = Time.time;
+
+    //            // 紀錄資料
+    //            targetappear_list.Add((target.name, appear_time, disappear_time, targetPosition));
+
+    //            // 5. 等待 1.2 秒後進行下一次
+    //            yield return new WaitForSeconds(1.2f);
+
+    //            trialCount++; // 增加試驗計數
+    //        }
+    //        audioSource.clip = restaudio;
+    //        audioSource.Play();
+    //        yield return new WaitForSeconds(60f); // 每回合結束後休息一分鐘再開始下一回合
+    //        roundCount++; // 增加回合計數
+    //    }
+    //    Debug.Log("試驗完成，共 90 次目標出現");
+    //    audioSource.clip = endaudio;
+    //    audioSource.Play();
+
+
+
+
+    //    ExportToFile(); // **先手動匯出檔案**
+    //    isExported = true;
+
+    //    //Debug.Log("準備關閉應用程式...");
+    //    //yield return new WaitForSeconds(2f); // **等 2 秒確保檔案寫入完成**
+
+    //    //Application.Quit(); // **最後才關閉應用程式**
+    //}
+
+
+    //IEnumerator SpawnSequence()
+    //{
+    //    int trialCount = 0; // 計數器
+
+    //    while (trialCount < 90) // 限制最多 90 次
+    //    {
+    //        // 1. 顯示十字架 (1–2.5 秒)
+    //        GameObject cross = GetFromPool(crossPrefab);
+    //        cross.SetActive(true);
+    //        yield return new WaitForSeconds(Random.Range(1f, 2.5f));
+    //        cross.SetActive(false);
+    //        ReturnToPool(crossPrefab, cross);
+
+    //        // 2. 顯示隨機數字 (cue) 800 毫秒
+    //        int cueIndex = Random.Range(0, numberPrefabs.Length);
+    //        GameObject cue = GetFromPool(numberPrefabs[cueIndex]);
+    //        cue.SetActive(true);
+    //        yield return new WaitForSeconds(0.8f);
+    //        cue.SetActive(false);
+    //        ReturnToPool(numberPrefabs[cueIndex], cue);
+
+    //        // 3. cue 消失後等 200 毫秒
+    //        yield return new WaitForSeconds(0.2f);
+
+    //        // 4. 根據 cue 決定顯示 Saccade 或 Antisaccade (2 秒)
+    //        GameObject targetPrefab = (cueIndex + 1) <= 5 ? saccadePrefab : antisaccadePrefab;
+    //        GameObject target = GetFromPool(targetPrefab);
+    //        Vector3 targetPosition = positions[Random.Range(0, positions.Length)];
+    //        target.transform.position = targetPosition;
+    //        target.SetActive(true);
+
+    //        float appear_time = Time.time;
+    //        yield return new WaitForSeconds(2f);
+    //        target.SetActive(false);
+    //        ReturnToPool(targetPrefab, target);
+    //        float disappear_time = Time.time;
+
+    //        // 紀錄資料
+    //        targetappear_list.Add((target.name, appear_time, disappear_time, targetPosition));
+
+    //        // 5. 等待 1.2 秒後進行下一次
+    //        yield return new WaitForSeconds(1.2f);
+
+    //        trialCount++; // 增加試驗計數
+    //    }
+
+    //    Debug.Log("試驗完成，共 90 次目標出現");
+
+    //    ExportToFile(); // **先手動匯出檔案**
+    //    isExported = true;
+
+    //    //Debug.Log("準備關閉應用程式...");
+    //    //yield return new WaitForSeconds(2f); // **等 2 秒確保檔案寫入完成**
+
+    //    //Application.Quit(); // **最後才關閉應用程式**
+    //}
 
     void OnDisable()
     {

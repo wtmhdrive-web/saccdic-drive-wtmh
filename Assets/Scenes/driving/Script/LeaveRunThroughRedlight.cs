@@ -5,7 +5,7 @@ using UnityEngine;
 public class LeaveRunThroughRedlight : MonoBehaviour
 {
     public bool hasout=false;
-    
+    public RunRedlightAI runRedlightAIscrpt;
     // Start is called before the first frame update
     void Start()
     {
@@ -17,7 +17,13 @@ public class LeaveRunThroughRedlight : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             hasout = true;
-            Debug.Log("Player has left the redlight  area.");
+            if (hasout == true)
+            {
+                Debug.Log("Player has left the redlight area. hasout = " + hasout);
+                runRedlightAIscrpt.RecordExitTime();
+
+            }
+            
         }
     }
 

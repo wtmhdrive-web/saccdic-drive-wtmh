@@ -26,36 +26,37 @@ public class ReadyRunthroughRedlight: MonoBehaviour
             //API.InstantiateIgnoredVehicle(newVehicleIndex, spawnPoint.position);
             //SpawnAndOvertake(newVehicleIndex);
 
-            if (triggeronce)
+            //if (triggeronce)
             {
                 hastriggered = true;
             }
 
         }
-        //if (other.CompareTag("Player") && hastriggered == true && Greenlighton.activeSelf == false)
-        //{
-        //    //Debug.Log("Player entered the trigger zone. 等等對向車輛將闖紅燈");
-        //    //API.InstantiateVehicle(spawnPoint.position, vehicleType, SpawnAndRunthough);
-        //    //API.InstantiateIgnoredVehicle(newVehicleIndex, spawnPoint.position);
-        //    //SpawnAndOvertake(newVehicleIndex);
-
-        //    //if (triggeronce)
-        //    {
-        //        hastriggered = false;
-        //    }
-
-        //}
-    }
-
-    void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") && hastriggered == true && Greenlighton.activeSelf == false)
         {
-            Debug.Log("Player has left the redlight area.");
+            //Debug.Log("Player entered the trigger zone. 等等對向車輛將闖紅燈");
+            //API.InstantiateVehicle(spawnPoint.position, vehicleType, SpawnAndRunthough);
+            //API.InstantiateIgnoredVehicle(newVehicleIndex, spawnPoint.position);
+            //SpawnAndOvertake(newVehicleIndex);
 
-            runRedlightAIscrpt.RecordExitTime();
+            //if (triggeronce)
+            {
+                hastriggered = false;
+                Debug.Log("重置闖紅燈觸發器");
+            }
+
         }
     }
+
+    //void OnTriggerExit(Collider other)
+    //{
+    //    if (other.CompareTag("Player"))
+    //    {
+    //        Debug.Log("Player has left the redlight area.");
+
+    //        runRedlightAIscrpt.RecordExitTime();
+    //    }
+    //}
 
             //private void SpawnAndRunthough(VehicleComponent vehicle, int waypointIndex)
             ////private void SpawnAndOvertake(int vehicleIndex)
@@ -82,7 +83,7 @@ public class ReadyRunthroughRedlight: MonoBehaviour
             // Start is called before the first frame update
             void Start()
         {
-        runRedlightAIscrpt = FindObjectOfType<RunRedlightAI>();
+        //runRedlightAIscrpt = FindObjectOfType<RunRedlightAI>();
     }
 
         // Update is called once per frame

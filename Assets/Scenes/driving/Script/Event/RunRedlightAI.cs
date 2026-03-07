@@ -11,7 +11,7 @@ public class RunRedlightAI : MonoBehaviour
     public VehicleTypes vehicleTypeevent = VehicleTypes.Eventcar;
     //PlayerComponent playerscript;
     //GameObject playerobject;
-    ReadyRunthroughRedlight readyrunthroughRedlight;
+    public ReadyRunthroughRedlight readyrunthroughRedlight;
     public bool HasViolate = false;
 
 
@@ -30,8 +30,8 @@ public class RunRedlightAI : MonoBehaviour
     {
         //playerscript = FindObjectOfType<PlayerComponent>();
         //playerobject= playerscript.gameObject;
-        readyrunthroughRedlight = FindObjectOfType<ReadyRunthroughRedlight>();
-        leaveRunThroughRedlightscript= FindObjectOfType<LeaveRunThroughRedlight>();
+        //readyrunthroughRedlight = FindObjectOfType<ReadyRunthroughRedlight>();
+        //leaveRunThroughRedlightscript= FindObjectOfType<LeaveRunThroughRedlight>();
 
 
     }
@@ -59,6 +59,11 @@ public class RunRedlightAI : MonoBehaviour
 
 
             }
+            if (readyrunthroughRedlight.hastriggered == false && HasViolate == true)
+            {
+                HasViolate = false;
+                Debug.Log("重置 HasViolate 為 false");
+            }
         }
     }
 
@@ -76,8 +81,10 @@ public class RunRedlightAI : MonoBehaviour
             //if (vehicle.gameObject == this.gameObject) return; // 可選，避免自己碰到
 
             vehicleInside = false;
+            
             Debug.Log("車子出去了: " + other.gameObject.name);
         }
+
     }
 
     //Debug.Log("進入 Trigger 的物件：" + other.name);
@@ -102,11 +109,12 @@ public class RunRedlightAI : MonoBehaviour
         {
             Debug.Log("沒有車在區域內 → 自動產生一台來闖紅燈");   
             API.InstantiateVehicle(spawnPoint.position, vehicleTypeevent, SpawnAndRunThough);
-
+            //HasViolate = true;
             //aivehicleindex = 2;
             //API.InstantiateIgnoredVehicle(aivehicleindex, spawnPoint.position, SpawnAndRunThough);
-            HasViolate = true;
+
         }
+
         //    if (leaveRunThroughRedlightscript.hasout)
         //    {
         //    EventRecord_Script.Recorder.AddEventRecord("他車闖紅燈", "Event", entrytimes[aivehicleindex], Time.time);
@@ -121,6 +129,7 @@ public class RunRedlightAI : MonoBehaviour
             Debug.Log("產生車成功，開始讓他闖紅燈 Index = " + aivehicleindex);
 
             API.StartVehicleBehaviour<IgnoreTrafficRules>(aivehicleindex);
+            HasViolate = true;
             entrytimes[aivehicleindex] = Time.time;
         }
         else

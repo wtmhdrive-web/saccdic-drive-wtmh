@@ -4632,6 +4632,18 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7313696572645600228, guid: 99a841e0b3bbc2b47acdb7e1040d371e, type: 3}
+      propertyPath: endaudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 520465765912e32488c373a123dafa54, type: 3}
+    - target: {fileID: 7313696572645600228, guid: 99a841e0b3bbc2b47acdb7e1040d371e, type: 3}
+      propertyPath: restaudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 95028662ed1affb46952802c1c0f5ab7, type: 3}
+    - target: {fileID: 7313696572645600228, guid: 99a841e0b3bbc2b47acdb7e1040d371e, type: 3}
+      propertyPath: startaudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 92bd3f06efa95294c98feacf5d63a1f2, type: 3}
+    - target: {fileID: 7313696572645600228, guid: 99a841e0b3bbc2b47acdb7e1040d371e, type: 3}
       propertyPath: crossPrefab
       value: 
       objectReference: {fileID: 168440346}

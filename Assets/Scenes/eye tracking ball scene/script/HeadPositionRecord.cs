@@ -6,8 +6,9 @@ using UnityEngine;
 public class HeadPositionRecord : MonoBehaviour
 {
     // Start is called before the first frame update
+    public Transform righteyeinteractor;
     public Camera headCamera;
-    private List<(float time, Vector3 headposition)> HeadPoslist = new();
+    private List<(float time, Vector3 headposition,Vector3 eyeposition)> HeadPoslist = new();
     Vector3 headposition;
     void Start()
     {
@@ -16,8 +17,9 @@ public class HeadPositionRecord : MonoBehaviour
 
     void FixedUpdate()
     {
+        Vector3 righteyeposition =righteyeinteractor.position;
         headposition = headCamera.transform.position;
-        HeadPoslist.Add((Time.time, headposition));
+        HeadPoslist.Add((Time.time, headposition, righteyeposition));
     }
 
     // Update is called once per frame
@@ -43,13 +45,13 @@ public class HeadPositionRecord : MonoBehaviour
             using (StreamWriter writer = new StreamWriter(filePath))
             {
                 //1 開始注視標題行
-                writer.WriteLine("Time,HeadPos_x,HeadPos_y,HeadPos_z");
+                writer.WriteLine("Time,HeadPos_x,HeadPos_y,HeadPos_z,Eyeposition_x,Eyeposition_y,Eyeposition_z");
 
                 //2 寫入開始注視紀錄
                 foreach (var entry in HeadPoslist)
                 {
                     writer.WriteLine($"{entry.time},"+
-                                     $"{entry.headposition.x},{entry.headposition.y},{entry.headposition.z}");
+                                     $"{entry.headposition.x},{entry.headposition.y},{entry.headposition.z},{entry.eyeposition.x},{entry.eyeposition.y},{entry.eyeposition.z}");
                 }
 
             }

@@ -18,10 +18,16 @@ public class practiceControllTarget : MonoBehaviour
 
     //1m
     Vector3[] positions = {
-        new Vector3(0.1970f, 1, 1),
-        new Vector3(-0.1970f, 1, 1),
-        new Vector3(0, 1.1136f, 1),
-        new Vector3(0,0.8864f, 1)
+        new Vector3(0.1970f, 1, 1), //向右10度
+        new Vector3(-0.1970f, 1, 1), //向左10度
+       new Vector3(0.2856f, 1, 1), //向右15度
+        new Vector3(-0.2856f, 1, 1), //向左15度
+       new Vector3(0, 1.1970f, 1),  //向上10度
+        new Vector3(0,0.8030f, 1),  ////向下10度
+        new Vector3(0, 1.2856f, 1),  //向上15度
+        new Vector3(0,0.7144f, 1)   ////向下15度
+        //new Vector3(0, 1.1136f, 1),  //向上5度
+        //new Vector3(0,0.8864f, 1)   ////向下5度
     };
     //Vector3[] positions = {
     //    new Vector3(0.1837f, 1, 1),
@@ -94,7 +100,28 @@ public class practiceControllTarget : MonoBehaviour
             // 4. 根據 cue 決定顯示 Saccade 或 Antisaccade (2 秒)
             GameObject targetPrefab = (cueIndex + 1) <= 5 ? saccadePrefab : antisaccadePrefab;
             GameObject target = GetFromPool(targetPrefab);
-            Vector3 targetPosition = positions[Random.Range(0, positions.Length)];
+            //Vector3 targetPosition = positions[Random.Range(0, positions.Length)];
+
+
+            //改成隨機10-15度，水平或垂直方向
+            // 隨機角度
+            float angle = Random.Range(10f, 15f) * Mathf.Deg2Rad;
+            // 隨機方向
+            float direction = Random.value > 0.5f ? 1f : -1f;
+            // 隨機選水平或垂直
+            bool horizontal = Random.value > 0.5f;
+            Vector3 targetPosition;
+            if (horizontal)
+            {
+                // 水平偏移，Y固定1，Z固定1
+                targetPosition = new Vector3(Mathf.Tan(angle) * 1f * direction, 1f, 1f);
+            }
+            else
+            {
+                // 垂直偏移，X固定0，Z固定1
+                targetPosition = new Vector3(0f, 1f + Mathf.Tan(angle) * 1f * direction, 1f);
+            }
+
             target.transform.position = targetPosition;
             target.SetActive(true);
 

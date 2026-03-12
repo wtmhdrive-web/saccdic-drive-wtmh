@@ -726,6 +726,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f191f4a12f232244b6ddf84a8311f09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  righteyeinteractor: {fileID: 0}
   headCamera: {fileID: 1263162221}
 --- !u!4 &454398014
 Transform:
@@ -3254,6 +3255,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: OVRCameraRigInteraction Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 7845189721577552574, guid: c28559b6f4386a2429027515343c6d5b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8945964593705135934, guid: c28559b6f4386a2429027515343c6d5b, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -4518,7 +4523,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7251484112857450726, guid: 7eb03d8867f2e2e4bb4f7888a4ada439, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7251484112857450727, guid: 7eb03d8867f2e2e4bb4f7888a4ada439, type: 3}
       propertyPath: m_LocalPosition.x

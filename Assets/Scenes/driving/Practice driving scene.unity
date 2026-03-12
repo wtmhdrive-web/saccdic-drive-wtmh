@@ -82974,12 +82974,12 @@ GameObject:
   m_Component:
   - component: {fileID: 144204124}
   m_Layer: 17
-  m_Name: TrackingSpace
+  m_Name: TrackingSpace(old)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &144204124
 Transform:
   m_ObjectHideFlags: 0
@@ -82988,8 +82988,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 144204123}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.14550781}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1022083,7 +1022083,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2350821409457452888, guid: f533e812b3f68dd4abaa39952602c089, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.65
+      value: 2.53
       objectReference: {fileID: 0}
     - target: {fileID: 2350821409457452888, guid: f533e812b3f68dd4abaa39952602c089, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1196603,6 +1196603,7 @@ MonoBehaviour:
   Greenlighton: {fileID: 1395620827}
   triggeronce: 1
   hastriggered: 0
+  runRedlightAIscrpt: {fileID: 0}
 --- !u!1 &1203397329
 GameObject:
   m_ObjectHideFlags: 0
@@ -1322089,6 +1322090,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9cc0878fd13b23a4993f31b123033666, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  vehicleTypeevent: 3
+  readyrunthroughRedlight: {fileID: 0}
   HasViolate: 0
   spawnPoint: {fileID: 1302701235}
   vehicleType: 0
@@ -1554869,9 +1554872,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: OVRCameraRigInteraction Variant
       objectReference: {fileID: 0}
-    - target: {fileID: 8945964593705135934, guid: c28559b6f4386a2429027515343c6d5b, type: 3}
+    - target: {fileID: 7845189721577552574, guid: c28559b6f4386a2429027515343c6d5b, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8945964593705135934, guid: c28559b6f4386a2429027515343c6d5b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8986482728419244887, guid: c28559b6f4386a2429027515343c6d5b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1832772,7 +1832779,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &4298326055383067809
 Transform:
   m_ObjectHideFlags: 0
@@ -1857889,7 +1857896,7 @@ Transform:
   m_GameObject: {fileID: 5269083708614598622}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071069, z: -0, w: -0.7071067}
-  m_LocalPosition: {x: -12452.241, y: 1.57, z: 593.1}
+  m_LocalPosition: {x: -12452.241, y: 1.31, z: 593.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

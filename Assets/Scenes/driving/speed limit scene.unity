@@ -1108091,7 +1108091,8 @@ MonoBehaviour:
   eyeinteractor: {fileID: 180019871}
   layersToInclude:
     serializedVersion: 2
-    m_Bits: 4194304
+    m_Bits: 5292032
+  focusDelay: 0
 --- !u!20 &1101983091
 Camera:
   m_ObjectHideFlags: 0
@@ -1255905,6 +1255906,7 @@ MonoBehaviour:
   layersToInclude:
     serializedVersion: 2
     m_Bits: 4194304
+  focusDelay: 0.02
 --- !u!114 &1336525824
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1450083,6 +1450085,7 @@ MonoBehaviour:
   layersToInclude:
     serializedVersion: 2
     m_Bits: 4194304
+  focusDelay: 0.02
 --- !u!1 &1585211072
 GameObject:
   m_ObjectHideFlags: 0
@@ -1712307,6 +1712310,7 @@ MonoBehaviour:
   layersToInclude:
     serializedVersion: 2
     m_Bits: 39370752
+  focusDelay: 0.02
 --- !u!20 &1982742064
 Camera:
   m_ObjectHideFlags: 0
@@ -1712763,7 +1712767,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4941445876388957461, guid: 4277d6cea50072c4db03047b97f5b3b0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.57
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 4941445876388957461, guid: 4277d6cea50072c4db03047b97f5b3b0, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1821385,7 +1821389,7 @@ ConfigurableJoint:
   m_Anchor: {x: 0, y: 0, z: 0.7}
   m_Axis: {x: 0, y: 1, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: -0.78601104, y: 0.12201798, z: 0.83691376}
+  m_ConnectedAnchor: {x: -0.7861321, y: 0.12201798, z: 0.83697575}
   serializedVersion: 3
   m_SecondaryAxis: {x: 0, y: 1, z: 0}
   m_XMotion: 0
@@ -1821995,7 +1821999,7 @@ ConfigurableJoint:
   m_Anchor: {x: 0, y: 0, z: 0.7}
   m_Axis: {x: 0, y: 1, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 0.78601044, y: 0.12201798, z: 0.83691436}
+  m_ConnectedAnchor: {x: 0.7861335, y: 0.12201798, z: 0.83697444}
   serializedVersion: 3
   m_SecondaryAxis: {x: 0, y: 1, z: 0}
   m_XMotion: 0
@@ -1822595,7 +1822599,7 @@ ConfigurableJoint:
   m_Anchor: {x: 0, y: 0.15, z: -0.65}
   m_Axis: {x: 1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 0.00060999393, y: 0.21504462, z: 0.9638672}
+  m_ConnectedAnchor: {x: 0.0009773666, y: 0.21504462, z: 0.963562}
   serializedVersion: 3
   m_SecondaryAxis: {x: 0, y: 1, z: 0}
   m_XMotion: 0
@@ -1822985,7 +1822989,7 @@ ConfigurableJoint:
   m_Anchor: {x: 0, y: 0.18, z: 0.2}
   m_Axis: {x: 1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 0.00000059604645, y: 0.32773387, z: -1.8261719}
+  m_ConnectedAnchor: {x: -0.0000015238254, y: 0.32773387, z: -1.8261108}
   serializedVersion: 3
   m_SecondaryAxis: {x: 0, y: 1, z: 0}
   m_XMotion: 0
@@ -1825756,7 +1825760,7 @@ ConfigurableJoint:
   m_Anchor: {x: -0.5, y: 0.05, z: 0}
   m_Axis: {x: 1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: -0.5000007, y: -0.28678095, z: 2.1484373}
+  m_ConnectedAnchor: {x: -0.4999982, y: -0.28678095, z: 2.1480107}
   serializedVersion: 3
   m_SecondaryAxis: {x: 0, y: 1, z: 0}
   m_XMotion: 0
@@ -1837934,7 +1837938,7 @@ ConfigurableJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 0, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: -0.3640136, y: 0.5170001, z: -0.20996106}
+  m_ConnectedAnchor: {x: -0.364258, y: 0.5170001, z: -0.20996064}
   serializedVersion: 3
   m_SecondaryAxis: {x: 0, y: 0, z: 0}
   m_XMotion: 1
@@ -1868487,7 +1868491,7 @@ ConfigurableJoint:
   m_Anchor: {x: 0.5, y: 0.05, z: 0}
   m_Axis: {x: 1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 0.5000007, y: -0.26462638, z: -1.9736326}
+  m_ConnectedAnchor: {x: 0.49999836, y: -0.26462638, z: -1.9735111}
   serializedVersion: 3
   m_SecondaryAxis: {x: 0, y: 1, z: 0}
   m_XMotion: 0

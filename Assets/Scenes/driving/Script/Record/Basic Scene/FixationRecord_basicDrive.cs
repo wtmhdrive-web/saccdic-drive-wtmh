@@ -25,7 +25,7 @@ public class FixationRecord_basicDrive : MonoBehaviour
     Transform currentHit = null;
     float currentHitStartTime = 0f;
     string currentHitLayer = "";
-    float focusDelay = 0.02f;  // ← 加這個，延遲確認切換時間
+    public float focusDelay = 0.02f;  // ← 加這個，延遲確認切換時間
 float lastSwitchTime = 0f; // ← 記錄最近一次切換的時間
 
     // Start is called before the first frame update

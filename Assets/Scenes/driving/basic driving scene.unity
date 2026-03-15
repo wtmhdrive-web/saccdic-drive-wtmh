@@ -1184199,6 +1184199,7 @@ MonoBehaviour:
   layersToInclude:
     serializedVersion: 2
     m_Bits: 4194304
+  focusDelay: 0
 --- !u!114 &1266334624
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1420244,6 +1420245,7 @@ MonoBehaviour:
   layersToInclude:
     serializedVersion: 2
     m_Bits: 4194304
+  focusDelay: 0.02
 --- !u!114 &1584894109
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1681350,6 +1681352,7 @@ MonoBehaviour:
   layersToInclude:
     serializedVersion: 2
     m_Bits: 39370752
+  focusDelay: 0.02
 --- !u!20 &1982742064
 Camera:
   m_ObjectHideFlags: 0
@@ -1681810,7 +1681813,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4941445876388957461, guid: 4277d6cea50072c4db03047b97f5b3b0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.5
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 4941445876388957461, guid: 4277d6cea50072c4db03047b97f5b3b0, type: 3}
       propertyPath: m_LocalPosition.z

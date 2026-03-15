@@ -25,7 +25,7 @@ public class StopAndGo : MonoBehaviour
             Debug.Log("Local Wheel Position: " + localWheelPos);
             if (localWheelPos.z <= 0f)
             {
-                if (curspeed ==0)
+                if (curspeed <1)
                 {
                     Violate = false;
                 }

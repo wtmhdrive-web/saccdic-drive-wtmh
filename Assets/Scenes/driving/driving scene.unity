@@ -1084542,7 +1084542,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1031735256
 Transform:
   m_ObjectHideFlags: 0
@@ -1192859,7 +1192859,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1203328304
 Transform:
   m_ObjectHideFlags: 0
@@ -1715506,6 +1715506,7 @@ MonoBehaviour:
   layersToInclude:
     serializedVersion: 2
     m_Bits: 39370752
+  focusDelay: 0.02
 --- !u!20 &1982742064
 Camera:
   m_ObjectHideFlags: 0
@@ -1735419,6 +1735420,7 @@ MonoBehaviour:
   layersToInclude:
     serializedVersion: 2
     m_Bits: 39632896
+  focusDelay: 0
 --- !u!20 &2015610692
 Camera:
   m_ObjectHideFlags: 0
@@ -1824623,6 +1824625,7 @@ MonoBehaviour:
   layersToInclude:
     serializedVersion: 2
     m_Bits: 39632896
+  focusDelay: 0.02
 --- !u!4 &1424552385645715929
 Transform:
   m_ObjectHideFlags: 0

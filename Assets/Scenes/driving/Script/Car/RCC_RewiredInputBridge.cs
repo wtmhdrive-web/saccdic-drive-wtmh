@@ -10,6 +10,7 @@ public class RCC_RewiredInputBridge : MonoBehaviour
     Player player;
     public float brakeSensitivity = 0.5f;
     public float steerSensitivity = 1.5f;
+    //public float steerSensitivity = 0.8f;
 
     void Awake()
     {

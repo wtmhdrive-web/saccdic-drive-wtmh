@@ -5,6 +5,8 @@ using UnityEngine.SceneManagement;
 
 public class sceneSwitcher : MonoBehaviour
 {
+    //public string sceneName; // 要切換到的場景名稱
+
     // Start is called before the first frame update
     public void SwitchToScene(string sceneName)
     {

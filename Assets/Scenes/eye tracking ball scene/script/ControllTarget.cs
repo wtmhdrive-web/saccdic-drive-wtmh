@@ -199,7 +199,8 @@ public class ControllTarget : MonoBehaviour
         Debug.Log("試驗完成，共 90 次目標出現");
         audioSource.clip = endaudio;
         audioSource.Play();
-
+        yield return new WaitForSeconds(5f);
+        UnityEngine.SceneManagement.SceneManager.LoadScene("StartUI menu");
 
 
 

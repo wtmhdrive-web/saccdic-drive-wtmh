@@ -691,6 +691,40 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5107489882575611862, guid: 7a4f6d19a0a141240942d733256b188f, type: 3}
   m_PrefabInstance: {fileID: 1610148292835170043}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &170814088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 170814087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2140d2b457bea84881488302059889b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _collider: {fileID: 170814089}
+--- !u!65 &170814089
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 170814087}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.0302145, y: 1, z: 0.18327245}
+  m_Center: {x: -0.0011701883, y: 0.000000011979145, z: -0.24579768}
 --- !u!1 &187245823
 GameObject:
   m_ObjectHideFlags: 0
@@ -7989,10 +8023,23 @@ PrefabInstance:
       propertyPath: _whenSelect.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1639480350}
+    - target: {fileID: 7698481167401634022, guid: 7a4f6d19a0a141240942d733256b188f, type: 3}
+      propertyPath: _surface
+      value: 
+      objectReference: {fileID: 170814088}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5107489882575611862, guid: 7a4f6d19a0a141240942d733256b188f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 170814089}
+    - targetCorrespondingSourceObject: {fileID: 5107489882575611862, guid: 7a4f6d19a0a141240942d733256b188f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 170814088}
+    - targetCorrespondingSourceObject: {fileID: 4806242963691041496, guid: 7a4f6d19a0a141240942d733256b188f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 7a4f6d19a0a141240942d733256b188f, type: 3}
 --- !u!1 &1620107275494728208
 GameObject:

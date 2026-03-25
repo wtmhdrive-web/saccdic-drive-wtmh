@@ -35,6 +35,8 @@ public class SDLPRecorderScript : MonoBehaviour
 
     // Dictionary 存每個 trigger 的 lateralOffsets
     private Dictionary<Collider, List<float>> segmentOffsets = new();
+    private Collider currentRoad = null;
+    private bool hasReportedWrongLane = false;
 
 
     private void Update()
@@ -50,8 +52,27 @@ public class SDLPRecorderScript : MonoBehaviour
         {
             Vector3 wpForward = GetWaypointForward(wp); // 用這個方法取得道路方向
             float angle = Vector3.Angle(vehicle.forward, wpForward);
-            if (angle > 90f)
-                continue; // 對向車道，跳過
+            //if (angle > 90f)
+            //    continue; // 對向車道，跳過
+            if (angle > 100f)
+            {
+                if (!hasReportedWrongLane)
+                {
+                    ViolateRecord.Recorder.AddViolationRecord(
+                        "超越雙黃線",
+                        "開到對向車道"
+                    );
+
+                    hasReportedWrongLane = true;
+                }
+
+                continue;
+            }
+            else
+            {
+                // ? 回到正確車道 → 重置
+                hasReportedWrongLane = false;
+            }
 
             float dist = Vector3.Distance(vehicle.position, wp.transform.position);
             if (dist < minDist)
@@ -82,6 +103,8 @@ public class SDLPRecorderScript : MonoBehaviour
         if (timer >= sampleInterval)
         {
             timer = 0f;
+            if (carController.speed < moveThreshold)
+                return;
             float offset = ComputeLateralOffset(vehicle.position, currentWaypoint);
 
             foreach (var kvp in segmentOffsets)
@@ -98,8 +121,11 @@ public class SDLPRecorderScript : MonoBehaviour
             return;
         if (other.gameObject.name.Contains("交叉"))
             return;
-        if (carController.speed < moveThreshold)
+        // ? 排除特定道路（衛國街）
+        if (other.gameObject.name.Contains("衛國街"))
             return;
+        //if (carController.speed < moveThreshold)
+        //    return;
 
         if (!segmentOffsets.ContainsKey(other))
         {
@@ -136,6 +162,8 @@ public class SDLPRecorderScript : MonoBehaviour
         segmentOffsets.Remove(other);
         entrytimes.Remove(other);
     }
+
+
 
     Vector3 GetWaypointForward(WaypointSettings wp)
     {
@@ -210,6 +238,149 @@ public class SDLPRecorderScript : MonoBehaviour
             Debug.LogError($"無法存檔: {e.Message}");
         }
     }
+
+    //3/25
+    //private void Update()
+    //{
+    //    if (vehicle == null || waypointManager == null)
+    //        return;
+    //    if (currentRoad == null)
+    //        return;
+
+    //    // 每幀更新最近 waypoint
+    //    WaypointSettings currentWaypoint = null;
+    //    float minDist = float.MaxValue;
+
+    //    foreach (var wp in waypointManager.allWaypoints)
+    //    {
+    //        Vector3 wpForward = GetWaypointForward(wp); // 用這個方法取得道路方向
+    //        float angle = Vector3.Angle(vehicle.forward, wpForward);
+    //        if (angle > 90f)
+    //            continue; // 對向車道，跳過
+    //        //if (angle > 100f)
+    //        //{
+    //        //    if (!hasReportedWrongLane)
+    //        //    {
+    //        //        ViolateRecord.Recorder.AddViolationRecord(
+    //        //            "超越雙黃線",
+    //        //            "開到對向車道"
+    //        //        );
+
+    //        //        hasReportedWrongLane = true;
+    //        //    }
+
+    //        //    continue;
+    //        //}
+    //        //else
+    //        //{
+    //        //    // ? 回到正確車道 → 重置
+    //        //    hasReportedWrongLane = false;
+    //        //}
+
+    //        float dist = Vector3.Distance(vehicle.position, wp.transform.position);
+    //        if (dist < minDist)
+    //        {
+    //            minDist = dist;
+    //            currentWaypoint = wp;
+    //        }
+    //    }
+    //    //if (waypointManager.allWaypoints.Count > 0)
+    //    //{
+    //    //    float minDist = float.MaxValue;
+    //    //    foreach (var wp in waypointManager.allWaypoints)
+    //    //    {
+    //    //        float dist = Vector3.Distance(vehicle.position, wp.transform.position);
+    //    //        if (dist < minDist)
+    //    //        {
+    //    //            minDist = dist;
+    //    //            currentWaypoint = wp;
+    //    //        }
+    //    //    }
+    //    //}
+
+    //    if (currentWaypoint == null || segmentOffsets.Count == 0)
+    //        return;
+
+    //    // 每幀對所有正在錄製的 trigger segment 取樣
+    //    timer += Time.deltaTime;
+    //    if (timer >= sampleInterval)
+    //    {
+    //        timer = 0f;
+    //        if (carController.speed < moveThreshold)
+    //            return;
+    //        float offset = ComputeLateralOffset(vehicle.position, currentWaypoint);
+
+    //        foreach (var kvp in segmentOffsets)
+    //        {
+    //            kvp.Value.Add(offset);
+    //            Debug.Log($"Recording: Segment={kvp.Key.name}, Sample #{kvp.Value.Count}, Offset={offset:F3}");
+    //        }
+    //    }
+    //}
+
+    //private void OnTriggerEnter(Collider other)
+    //{
+    //    if ((layersToInclude.value & (1 << other.gameObject.layer)) == 0)
+    //        return;
+    //    if (other.gameObject.name.Contains("交叉"))
+    //        return;
+    //    // ? 排除特定道路（衛國街）
+    //    if (other.gameObject.name.Contains("衛國街"))
+    //        return;
+    //    //if (carController.speed < moveThreshold)
+    //    //    return;
+    //    // ? 設定目前道路
+    //    currentRoad = other;
+
+    //    if (!segmentOffsets.ContainsKey(other))
+    //    {
+    //        segmentOffsets[other] = new List<float>();
+    //        entrytimes[other] = Time.time;
+    //    }
+    //}
+
+    //private void OnTriggerExit(Collider other)
+    //{
+    //    if ((layersToInclude.value & (1 << other.gameObject.layer)) == 0)
+    //        return;
+
+    //    if (!segmentOffsets.ContainsKey(other))
+    //        return;
+
+    //    // 計算 SDLP
+    //    List<float> offsets = segmentOffsets[other];
+    //    float sdlp = ComputeSDLP(offsets);
+
+    //    SDLPentrieslist.Add(
+    //        (
+    //            other.gameObject.name,
+    //            //LayerMask.LayerToName(other.gameObject.layer),
+    //            sdlp,
+    //            entrytimes[other],
+    //            Time.time
+    //        )
+    //    );
+
+    //    Debug.Log($"Segment Finished: {other.gameObject.name}, SDLP = {sdlp:F3} m, Samples = {offsets.Count}");
+
+    //    // 清理
+    //    segmentOffsets.Remove(other);
+    //    entrytimes.Remove(other);
+    //    if (currentRoad == other)
+    //    {
+    //        currentRoad = null;
+    //        hasReportedWrongLane = false; // 重置狀態
+    //    }
+    //}
+
+
+
+
+
+
+
+
+
 
 
 
@@ -338,127 +509,127 @@ public class SDLPRecorderScript : MonoBehaviour
 
 
 
-    // Update is called once per frame
-    //void Update()
-    //{
-    //    if (vehicle == null || waypointManager == null)
-    //        return;
+// Update is called once per frame
+//void Update()
+//{
+//    if (vehicle == null || waypointManager == null)
+//        return;
 
-    //    // 每幀更新最近 waypoint
-    //    if (waypointManager.allWaypoints.Count > 0)
-    //    {
-    //        float minDist = float.MaxValue;
-    //        WaypointSettings closest = null;
+//    // 每幀更新最近 waypoint
+//    if (waypointManager.allWaypoints.Count > 0)
+//    {
+//        float minDist = float.MaxValue;
+//        WaypointSettings closest = null;
 
-    //        foreach (var wp in waypointManager.allWaypoints)
-    //        {
-    //            float dist = Vector3.Distance(vehicle.position, wp.transform.position);
-    //            if (dist < minDist)
-    //            {
-    //                minDist = dist;
-    //                closest = wp;
-    //            }
-    //        }
+//        foreach (var wp in waypointManager.allWaypoints)
+//        {
+//            float dist = Vector3.Distance(vehicle.position, wp.transform.position);
+//            if (dist < minDist)
+//            {
+//                minDist = dist;
+//                closest = wp;
+//            }
+//        }
 
-    //        currentWaypoint = closest;
-    //    }
-    //    if (currentWaypoint == null)
-    //        return;
+//        currentWaypoint = closest;
+//    }
+//    if (currentWaypoint == null)
+//        return;
 
-    //    // 根據索引設置 previousWaypoint
-    //    int idx = waypointManager.allWaypoints.IndexOf(currentWaypoint);
-    //    if (idx > 0)
-    //    {
-    //        previousWaypoint = waypointManager.allWaypoints[idx - 1];
-    //    }
-    //    else
-    //    {
-    //        previousWaypoint = currentWaypoint; // 第一個 waypoint
-    //    }
-
-
-    //    // 判斷是否開始錄製
-    //    if (!recording && carController.speed >= moveThreshold)
-    //    {
-    //        StartRecording();
-    //        Debug.Log("SDLP Recording Started.");
-    //    }
-
-    //    if (recording)
-    //    {
-    //        timer += Time.deltaTime;
-    //        if (timer >= sampleInterval)
-    //        {
-    //            timer = 0f;
-
-    //            float offset = ComputeLateralOffset(vehicle.position, previousWaypoint, currentWaypoint);
-    //            lateralOffsets.Add(offset);
-    //        }
+//    // 根據索引設置 previousWaypoint
+//    int idx = waypointManager.allWaypoints.IndexOf(currentWaypoint);
+//    if (idx > 0)
+//    {
+//        previousWaypoint = waypointManager.allWaypoints[idx - 1];
+//    }
+//    else
+//    {
+//        previousWaypoint = currentWaypoint; // 第一個 waypoint
+//    }
 
 
-    //        // 路段結束判定
-    //        if (currentWaypoint.neighbors == null || currentWaypoint.neighbors.Count == 0)
-    //        {
-    //            StopAndComputeSDLP();
-    //            previousWaypoint = null;
-    //        }
-    //    }
+//    // 判斷是否開始錄製
+//    if (!recording && carController.speed >= moveThreshold)
+//    {
+//        StartRecording();
+//        Debug.Log("SDLP Recording Started.");
+//    }
 
-    //    lastVehiclePos = vehicle.position;
+//    if (recording)
+//    {
+//        timer += Time.deltaTime;
+//        if (timer >= sampleInterval)
+//        {
+//            timer = 0f;
 
-    //}
-
-    ///* ----------------------------- */
-    ///* Core Computation Methods      */
-    ///* ----------------------------- */
-
-    ////float ComputeLateralOffset(Vector3 carPos, WaypointSettings wp)
-    ////{
-    ////    Vector3 laneCenter = wp.transform.position;
-    ////    Vector3 left = wp.Left.normalized;
-
-    ////    Vector3 diff = carPos - laneCenter;
-    ////    float lateralOffset = Vector3.Dot(diff, left);
-
-    ////    return lateralOffset;   // 正負代表左右偏移
-
-    ////}
-    //float ComputeLateralOffset(Vector3 carPos, WaypointSettings previousWaypoint, WaypointSettings currentWaypoint)
-    //{
-    //    if (previousWaypoint == null || currentWaypoint == null)
-    //        return 0f;
-
-    //    Vector3 wpStart = previousWaypoint.transform.position;
-    //    Vector3 wpEnd = currentWaypoint.transform.position;
-
-    //    // 車子相對線段向量
-    //    Vector3 lineDir = (wpEnd - wpStart).normalized;
-    //    Vector3 carRel = carPos - wpStart;
-    //    Vector3 proj = Vector3.Dot(carRel, lineDir) * lineDir;
-    //    Vector3 lateralVec = carRel - proj;
-
-    //    // lateral 偏移量（正負表示左右）
-    //    float lateralOffset = Vector3.Dot(lateralVec, Vector3.Cross(Vector3.up, lineDir).normalized);
-
-    //    return lateralOffset;
-    //}
+//            float offset = ComputeLateralOffset(vehicle.position, previousWaypoint, currentWaypoint);
+//            lateralOffsets.Add(offset);
+//        }
 
 
-    //float ComputeSDLP()
-    //{
-    //    if (lateralOffsets.Count < 2)
-    //        return 0f;
+//        // 路段結束判定
+//        if (currentWaypoint.neighbors == null || currentWaypoint.neighbors.Count == 0)
+//        {
+//            StopAndComputeSDLP();
+//            previousWaypoint = null;
+//        }
+//    }
 
-    //    float mean = lateralOffsets.Average();
-    //    float sumSq = 0f;
+//    lastVehiclePos = vehicle.position;
 
-    //    foreach (float d in lateralOffsets)
-    //    {
-    //        sumSq += Mathf.Pow(d - mean, 2);
-    //    }
+//}
 
-    //    return Mathf.Sqrt(sumSq / (lateralOffsets.Count - 1)); // 無偏估計
-    //}
+///* ----------------------------- */
+///* Core Computation Methods      */
+///* ----------------------------- */
+
+////float ComputeLateralOffset(Vector3 carPos, WaypointSettings wp)
+////{
+////    Vector3 laneCenter = wp.transform.position;
+////    Vector3 left = wp.Left.normalized;
+
+////    Vector3 diff = carPos - laneCenter;
+////    float lateralOffset = Vector3.Dot(diff, left);
+
+////    return lateralOffset;   // 正負代表左右偏移
+
+////}
+//float ComputeLateralOffset(Vector3 carPos, WaypointSettings previousWaypoint, WaypointSettings currentWaypoint)
+//{
+//    if (previousWaypoint == null || currentWaypoint == null)
+//        return 0f;
+
+//    Vector3 wpStart = previousWaypoint.transform.position;
+//    Vector3 wpEnd = currentWaypoint.transform.position;
+
+//    // 車子相對線段向量
+//    Vector3 lineDir = (wpEnd - wpStart).normalized;
+//    Vector3 carRel = carPos - wpStart;
+//    Vector3 proj = Vector3.Dot(carRel, lineDir) * lineDir;
+//    Vector3 lateralVec = carRel - proj;
+
+//    // lateral 偏移量（正負表示左右）
+//    float lateralOffset = Vector3.Dot(lateralVec, Vector3.Cross(Vector3.up, lineDir).normalized);
+
+//    return lateralOffset;
+//}
+
+
+//float ComputeSDLP()
+//{
+//    if (lateralOffsets.Count < 2)
+//        return 0f;
+
+//    float mean = lateralOffsets.Average();
+//    float sumSq = 0f;
+
+//    foreach (float d in lateralOffsets)
+//    {
+//        sumSq += Mathf.Pow(d - mean, 2);
+//    }
+
+//    return Mathf.Sqrt(sumSq / (lateralOffsets.Count - 1)); // 無偏估計
+//}
 
 
 

@@ -47,13 +47,14 @@ MonoBehaviour:
     - {r: 1, g: 1, b: 1, a: 1}
     Active: 01
   PriorityRoutes:
-    Id: 010000000a000000
+    Id: 01000000050000000a000000
     RoutesColor:
     - {r: 1, g: 1, b: 1, a: 1}
     - {r: 1, g: 1, b: 1, a: 1}
-    Active: 0101
+    - {r: 1, g: 1, b: 1, a: 1}
+    Active: 010101
   ShowConnections: 1
-  ShowPriority: 0
+  ShowPriority: 1
   ShowVehicles: 0
   ViewOtherRoads: 0
   ViewRoadLanes: 0

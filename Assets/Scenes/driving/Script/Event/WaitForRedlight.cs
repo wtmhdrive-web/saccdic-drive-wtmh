@@ -25,7 +25,7 @@ public class WaitForRedlight : MonoBehaviour
             }
 
             Vector3 localWheelPos = stoplineposition.InverseTransformPoint(frontWheel.position);
-            Debug.Log("Local Wheel Position: " + localWheelPos);
+            //Debug.Log("Local Wheel Position: " + localWheelPos);
 
             if (isRedlight == true && localWheelPos.z > 0f)
             {

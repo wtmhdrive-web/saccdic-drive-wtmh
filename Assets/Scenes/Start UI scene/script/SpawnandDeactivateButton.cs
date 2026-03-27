@@ -6,13 +6,25 @@ using UnityEngine;
 public class SpawnandDeactivateButton : MonoBehaviour
 {
     public GameObject speedbutton;
-    
+    PressButtonRecordSpeed pressButtonRecordSpeedscript;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        pressButtonRecordSpeedscript= FindObjectOfType<PressButtonRecordSpeed>();
+        if (pressButtonRecordSpeedscript == null)
+        {
+            Debug.LogError("§ä¤£¨ì PressButtonRecordSpeed ¸}¥»¡I");
+        }
+    }
+
     void OnTriggerEnter(Collider other)
     {
         if(other.CompareTag("Player"))
         {
-            speedbutton.SetActive(true);
-            
+            pressButtonRecordSpeedscript.EnterZone();
+
+
         }
     }
 
@@ -20,15 +32,11 @@ public class SpawnandDeactivateButton : MonoBehaviour
     {
         if(other.CompareTag("Player"))
         {
-            speedbutton.SetActive(false);
+            pressButtonRecordSpeedscript.ExitZone(this.gameObject);
         }
     }
 
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+
 
     // Update is called once per frame
     void Update()

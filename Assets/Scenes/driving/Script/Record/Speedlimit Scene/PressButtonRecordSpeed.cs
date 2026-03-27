@@ -5,16 +5,73 @@ using System.IO;
 
 public class PressButtonRecordSpeed : MonoBehaviour
 {
-    private List<(float time, string speedrecord)> speedrecordList = new List<(float, string)>();
+    public GameObject uiroot;
+    public GameObject speed40;
+    public GameObject speed60;
+    public GameObject speed80;
 
-    public void AddSpeedRecord(GameObject speedbutton)
+    List<GameObject> speedList = new List<GameObject>();
+    int currentIndex = -1;    // -1 = 還沒顯示
+    bool isInZone = false;
+
+    private List<(float time, string speedroute, string speedrecord)> speedrecordList = new List<(float,string,string)>();
+
+
+    // Start is called before the first frame update
+    void Start()
     {
-        float time = Time.time;
-        string speedbuttonName = speedbutton.name; 
-        speedrecordList.Add((time, speedbuttonName));
-
-        Debug.Log($"已紀錄：{speedbuttonName} at {time}");
+        speedList=new List<GameObject>{ speed40, speed60, speed80 };
+        
     }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (!isInZone) return;
+        if (OVRInput.GetDown(OVRInput.RawButton.RHandTrigger))
+        {
+            currentIndex = (currentIndex + 1) % speedList.Count;
+            ShowSpeed(currentIndex);
+
+        }
+    }
+
+    void ShowSpeed(int index) 
+    { 
+        HideAllSpeed();
+        speedList[index].SetActive(true);
+    }
+    
+    void HideAllSpeed() 
+    { 
+    foreach (var speed in speedList)
+        {
+            speed.SetActive(false);
+        }
+    }
+
+    public void EnterZone()
+    {
+        isInZone = true;
+        uiroot.SetActive(true);
+    }
+
+    public void ExitZone(GameObject speedroute)
+    {
+        isInZone = false;
+        uiroot.SetActive(false);
+
+        if (currentIndex != -1)
+            {
+                string speedName = speedList[currentIndex].name; // 取得速限名稱
+                string speedrouteName = speedroute.name; // 取得所在區域名稱
+                speedrecordList.Add((Time.time, speedrouteName, speedName));
+                Debug.Log($"已紀錄：{speedName} at {speedrouteName}at{Time.time}");
+            }
+        currentIndex = -1; // 重置索引
+        HideAllSpeed(); // 隱藏所有速限
+    }
+
 
     void OnDisable()
     {
@@ -39,12 +96,12 @@ public class PressButtonRecordSpeed : MonoBehaviour
             using (StreamWriter writer = new StreamWriter(filePath, false, System.Text.Encoding.UTF8))
             {
                 //1 ?}?l?`?????D??
-                writer.WriteLine("Time,紀錄看到的速限");
+                writer.WriteLine("Time,所在區域,紀錄看到的速限");
 
                 //2 ?g?J?}?l?`??????
                 foreach (var entry in speedrecordList)
                 {
-                    writer.WriteLine($"{entry.time},{entry.speedrecord}");
+                    writer.WriteLine($"{entry.time},{entry.speedroute},{entry.speedrecord}");
                 }
             }
             Debug.Log($"已存至: {filePath}");
@@ -55,15 +112,15 @@ public class PressButtonRecordSpeed : MonoBehaviour
         }
     }
 
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+
+
 }
+//public void AddSpeedRecord(GameObject speedbutton)
+//{
+//    float time = Time.time;
+//    string speedbuttonName = speedbutton.name; 
+//    speedrecordList.Add((time, speedbuttonName));
+
+//    Debug.Log($"已紀錄：{speedbuttonName} at {time}");
+//}

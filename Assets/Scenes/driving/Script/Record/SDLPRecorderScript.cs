@@ -37,12 +37,18 @@ public class SDLPRecorderScript : MonoBehaviour
     private Dictionary<Collider, List<float>> segmentOffsets = new();
     private Collider currentRoad = null;
     private bool hasReportedWrongLane = false;
-
+    float checkTimer = 0f;
+    float checkInterval = 0.2f; // 每0.2秒檢查一次
+    float maxValidDistance = 5f;
+    bool isInIntersection = false;
 
     private void Update()
     {
         if (vehicle == null || waypointManager == null)
             return;
+        checkTimer += Time.deltaTime; 
+        if (checkTimer < checkInterval) return; 
+        checkTimer = 0f;
 
         // 每幀更新最近 waypoint
         WaypointSettings currentWaypoint = null;
@@ -50,29 +56,9 @@ public class SDLPRecorderScript : MonoBehaviour
 
         foreach (var wp in waypointManager.allWaypoints)
         {
-            Vector3 wpForward = GetWaypointForward(wp); // 用這個方法取得道路方向
-            float angle = Vector3.Angle(vehicle.forward, wpForward);
-            //if (angle > 90f)
-            //    continue; // 對向車道，跳過
-            if (angle > 100f)
-            {
-                if (!hasReportedWrongLane)
-                {
-                    ViolateRecord.Recorder.AddViolationRecord(
-                        "超越雙黃線",
-                        "開到對向車道"
-                    );
 
-                    hasReportedWrongLane = true;
-                }
-
+            if (Vector3.Distance(vehicle.position, wp.transform.position) > 30f)
                 continue;
-            }
-            else
-            {
-                // ? 回到正確車道 → 重置
-                hasReportedWrongLane = false;
-            }
 
             float dist = Vector3.Distance(vehicle.position, wp.transform.position);
             if (dist < minDist)
@@ -94,8 +80,49 @@ public class SDLPRecorderScript : MonoBehaviour
         //        }
         //    }
         //}
+        bool isWrongLane = false;
+
+
+
+        if (currentWaypoint == null || minDist > maxValidDistance)
+        {
+            // ?代表不在任何有效道路上（例如衛國街 / alley）
+            return;
+        }
+
+        if (currentWaypoint != null)
+        {
+            Vector3 wpForward = GetWaypointForward(currentWaypoint);
+            float angle = Vector3.Angle(vehicle.forward, wpForward);
+            if (!isInIntersection)   // ? 只在非路口才判斷違規
+            {
+                if (angle > 90f)
+                {
+                    isWrongLane = true;
+
+                    if (!hasReportedWrongLane)
+                    {
+                        ViolateRecord.Recorder.AddViolationRecord(
+                            "違規跨越雙黃線",
+                            "跨越雙黃線"
+                        );
+                        hasReportedWrongLane = true;
+                    }
+                }
+                else
+                {
+                    hasReportedWrongLane = false;
+                }
+            }
+        }
+        
+
 
         if (currentWaypoint == null || segmentOffsets.Count == 0)
+            return;
+
+        // ?只要在對向車道 → 不算 SDLP
+        if (isWrongLane)
             return;
 
         // 每幀對所有正在錄製的 trigger segment 取樣
@@ -110,13 +137,79 @@ public class SDLPRecorderScript : MonoBehaviour
             foreach (var kvp in segmentOffsets)
             {
                 kvp.Value.Add(offset);
-                Debug.Log($"Recording: Segment={kvp.Key.name}, Sample #{kvp.Value.Count}, Offset={offset:F3}");
+                //Debug.Log($"Recording: Segment={kvp.Key.name}, Sample #{kvp.Value.Count}, Offset={offset:F3}");
             }
         }
     }
 
+
+    //private void Update()
+    //{
+    //    if (vehicle == null || waypointManager == null)
+    //        return;
+
+
+    //    // 每幀更新最近 waypoint
+    //    WaypointSettings currentWaypoint = null;
+    //    float minDist = float.MaxValue;
+
+    //    foreach (var wp in waypointManager.allWaypoints)
+    //    {
+    //        Vector3 wpForward = GetWaypointForward(wp); // 用這個方法取得道路方向
+    //        float angle = Vector3.Angle(vehicle.forward, wpForward);
+    //        if (angle > 90f)
+    //            continue; // 對向車道，跳過
+
+
+    //        float dist = Vector3.Distance(vehicle.position, wp.transform.position);
+    //        if (dist < minDist)
+    //        {
+    //            minDist = dist;
+    //            currentWaypoint = wp;
+    //        }
+    //    }
+    //    //if (waypointManager.allWaypoints.Count > 0)
+    //    //{
+    //    //    float minDist = float.MaxValue;
+    //    //    foreach (var wp in waypointManager.allWaypoints)
+    //    //    {
+    //    //        float dist = Vector3.Distance(vehicle.position, wp.transform.position);
+    //    //        if (dist < minDist)
+    //    //        {
+    //    //            minDist = dist;
+    //    //            currentWaypoint = wp;
+    //    //        }
+    //    //    }
+    //    //}
+
+    //    if (currentWaypoint == null || segmentOffsets.Count == 0)
+    //        return;
+
+    //    // 每幀對所有正在錄製的 trigger segment 取樣
+    //    timer += Time.deltaTime;
+    //    if (timer >= sampleInterval)
+    //    {
+    //        timer = 0f;
+    //        if (carController.speed < moveThreshold)
+    //            return;
+    //        float offset = ComputeLateralOffset(vehicle.position, currentWaypoint);
+
+    //        foreach (var kvp in segmentOffsets)
+    //        {
+    //            kvp.Value.Add(offset);
+    //            Debug.Log($"Recording: Segment={kvp.Key.name}, Sample #{kvp.Value.Count}, Offset={offset:F3}");
+    //        }
+    //    }
+    //}
+
+
+
     private void OnTriggerEnter(Collider other)
     {
+        if (other.gameObject.name.Contains("交叉"))
+        {
+            isInIntersection = true;
+        }
         if ((layersToInclude.value & (1 << other.gameObject.layer)) == 0)
             return;
         if (other.gameObject.name.Contains("交叉"))
@@ -136,6 +229,11 @@ public class SDLPRecorderScript : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
+        if (other.gameObject.name.Contains("交叉"))
+        {
+            isInIntersection = false;
+        }
+
         if ((layersToInclude.value & (1 << other.gameObject.layer)) == 0)
             return;
 

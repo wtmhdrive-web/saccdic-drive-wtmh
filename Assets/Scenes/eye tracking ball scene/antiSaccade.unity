@@ -726,7 +726,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f191f4a12f232244b6ddf84a8311f09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  righteyeinteractor: {fileID: 0}
+  righteyeinteractor: {fileID: 1595749077}
   headCamera: {fileID: 1263162221}
 --- !u!4 &454398014
 Transform:
@@ -4014,6 +4014,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1594049536}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &1595749077 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3050381807014378007, guid: 7eb03d8867f2e2e4bb4f7888a4ada439, type: 3}
+  m_PrefabInstance: {fileID: 1354391230185760949}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1677259577
 GameObject:
   m_ObjectHideFlags: 0

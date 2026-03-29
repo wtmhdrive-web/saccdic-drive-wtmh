@@ -1483,7 +1483,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f191f4a12f232244b6ddf84a8311f09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  righteyeinteractor: {fileID: 0}
+  righteyeinteractor: {fileID: 4079946468780642978}
   headCamera: {fileID: 6391706249537105792}
 --- !u!4 &454398014
 Transform:
@@ -7246,6 +7246,7 @@ GameObject:
   - component: {fileID: 4079946468780642978}
   - component: {fileID: 2614290527856330239}
   - component: {fileID: 7000860343703021866}
+  - component: {fileID: 7000860343703021867}
   m_Layer: 0
   m_Name: RightEyeInteractor
   m_TagString: Untagged
@@ -8037,9 +8038,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5107489882575611862, guid: 7a4f6d19a0a141240942d733256b188f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 170814088}
-    - targetCorrespondingSourceObject: {fileID: 4806242963691041496, guid: 7a4f6d19a0a141240942d733256b188f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 7a4f6d19a0a141240942d733256b188f, type: 3}
 --- !u!1 &1620107275494728208
 GameObject:
@@ -20424,6 +20422,22 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9a5dd478d19114e4787b77225d080505, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  eyeCamera: {fileID: 6391706249537105792}
+  layersToInclude:
+    serializedVersion: 2
+    m_Bits: 384
+--- !u!114 &7000860343703021867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1126855334229360702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4a0c8268b642a54ea2246d1c39657f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   eyeCamera: {fileID: 6391706249537105792}

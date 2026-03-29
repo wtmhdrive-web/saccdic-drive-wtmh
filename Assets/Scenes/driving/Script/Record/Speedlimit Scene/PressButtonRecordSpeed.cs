@@ -68,6 +68,12 @@ public class PressButtonRecordSpeed : MonoBehaviour
                 speedrecordList.Add((Time.time, speedrouteName, speedName));
                 Debug.Log($"已紀錄：{speedName} at {speedrouteName}at{Time.time}");
             }
+        if (currentIndex == -1)
+        {
+            string speedrouteName = speedroute.name; // 取得所在區域名稱
+            speedrecordList.Add((Time.time, speedrouteName, "未選擇速限"));
+            Debug.Log($"已紀錄：未選擇速限 at {speedrouteName}at{Time.time}");
+        }  
         currentIndex = -1; // 重置索引
         HideAllSpeed(); // 隱藏所有速限
     }

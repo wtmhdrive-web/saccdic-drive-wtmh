@@ -79307,7 +79307,7 @@ Transform:
   m_GameObject: {fileID: 137470320}
   serializedVersion: 2
   m_LocalRotation: {x: -0.003257269, y: -0, z: -0, w: 0.99999475}
-  m_LocalPosition: {x: 91.359375, y: -0.018240612, z: -316.5878}
+  m_LocalPosition: {x: 91.359375, y: 0, z: -316.5878}
   m_LocalScale: {x: 0.62, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -698405,7 +698405,7 @@ Transform:
   m_GameObject: {fileID: 433837703}
   serializedVersion: 2
   m_LocalRotation: {x: -0.003257269, y: -0, z: -0, w: 0.99999475}
-  m_LocalPosition: {x: 41.92285, y: -0.01693771, z: -316.38782}
+  m_LocalPosition: {x: 41.92285, y: 0, z: -316.38782}
   m_LocalScale: {x: 0.62, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -905040,7 +905040,7 @@ GameObject:
   - component: {fileID: 768308767}
   - component: {fileID: 768308766}
   m_Layer: 23
-  m_Name: "\u8C6C\u8089\u63D0\u9192"
+  m_Name: "\u8C6C\u808960\u63D0\u9192"
   m_TagString: Audio
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -942357,7 +942357,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 41a32752b5ab6a940b195589454b3780, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.3
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 41a32752b5ab6a940b195589454b3780, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1022143,7 +1022143,7 @@ GameObject:
   - component: {fileID: 941716370}
   - component: {fileID: 941716369}
   m_Layer: 23
-  m_Name: "\u9B5A\u8089\u63D0\u9192"
+  m_Name: "\u9B5A\u808990\u63D0\u9192"
   m_TagString: Audio
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1034715,7 +1034715,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6563001787778060016, guid: 034731ef326d5364a9618910b96b1619, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.3
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6563001787778060016, guid: 034731ef326d5364a9618910b96b1619, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1425989,7 +1425989,7 @@ Transform:
   m_GameObject: {fileID: 1521796397}
   serializedVersion: 2
   m_LocalRotation: {x: -0.003257269, y: -0, z: -0, w: 0.99999475}
-  m_LocalPosition: {x: 66.45996, y: -0.017589161, z: -316.48782}
+  m_LocalPosition: {x: 66.45996, y: 0, z: -316.48782}
   m_LocalScale: {x: 0.62, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1602682,7 +1602682,7 @@ GameObject:
   - component: {fileID: 1791507320}
   - component: {fileID: 1791507319}
   m_Layer: 23
-  m_Name: "\u96DE\u8089\u63D0\u9192"
+  m_Name: "\u96DE\u808970\u63D0\u9192"
   m_TagString: Audio
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1650929,7 +1650929,7 @@ Transform:
   m_GameObject: {fileID: 1873215237}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -1174.8, y: -0, z: -505.3481}
+  m_LocalPosition: {x: -1174.8, y: 0, z: -505.3481}
   m_LocalScale: {x: 0.7703, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1843469,7 +1843469,7 @@ Transform:
   m_GameObject: {fileID: 3754681535029406384}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071072, z: -0, w: 0.7071064}
-  m_LocalPosition: {x: -108.1929, y: -0, z: 464.066}
+  m_LocalPosition: {x: -108.1929, y: 0, z: 464.066}
   m_LocalScale: {x: 4.811209, y: 1, z: 1.0618}
   m_ConstrainProportionsScale: 0
   m_Children: []

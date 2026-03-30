@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/eye tracking ball scene/practiceSaccade.unity
     guid: b925d9953f7b7904e9a69435e4d97d23
   - enabled: 1
+    path: Assets/Scenes/eye tracking ball scene/antiSaccade new.unity
+    guid: 7a3e3fc4a71033142a2cc00720ece727
+  - enabled: 0
     path: Assets/Scenes/antiSaccade.unity
     guid: f5c2f32d1f14f4c4e86501234a397e44
   - enabled: 1

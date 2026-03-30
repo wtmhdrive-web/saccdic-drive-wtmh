@@ -11,6 +11,12 @@ public class RCC_RewiredInputBridge : MonoBehaviour
     public float brakeSensitivity = 0.5f;
     //public float steerSensitivity = 1.5f;
     public float steerSensitivity = 0.8f;
+    
+    public Transform steeringWheelModel;
+    public float maxPhysicalAngle = 540f; // T150的最大物理?角
+    public float visualSteeringMultiplier = 1f; // 可?整的???向倍?
+
+    Quaternion originalRot;
 
     void Awake()
     {
@@ -37,7 +43,8 @@ public class RCC_RewiredInputBridge : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        if (steeringWheelModel != null)
+            originalRot = steeringWheelModel.localRotation;
     }
 
     // Update is called once per frame
@@ -66,13 +73,14 @@ public class RCC_RewiredInputBridge : MonoBehaviour
 
 
 
-        float adjustedBrake = Mathf.Clamp(brake * brakeSensitivity, 0f, 1f);
+        //float adjustedBrake = Mathf.Clamp(brake * brakeSensitivity, 0f, 1f);
+        float adjustedBrake = Mathf.Pow(brake, 1.2f);
         //float scaledSteer = steer * (360f / 540f); // 縮放到360度是1的2/3
 
         float adjustedSteer = Mathf.Clamp(steer * steerSensitivity, -1f, 1f);
         //float adjustedSteer = Mathf.Sign(steer) * Mathf.Pow(Mathf.Abs(steer), steerSensitivity);
 
-        Debug.Log($"Rewired inputs: accel={accel}, brake={brake}, steer={steer}");
+        //Debug.Log($"Rewired inputs: accel={accel}, brake={brake}, steer={steer}");
 
         targetCar.inputs.throttleInput = accel;
         //targetCar.inputs.brakeInput = brake;
@@ -80,8 +88,14 @@ public class RCC_RewiredInputBridge : MonoBehaviour
         targetCar.inputs.brakeInput = adjustedBrake;
         targetCar.inputs.steerInput = adjustedSteer;
 
-        if (brake > 0.9f)
-            targetCar.inputs.brakeInput = 1f;
+
+        float physicalSteerAngle = steer * maxPhysicalAngle;
+
+        steeringWheelModel.localRotation = originalRot*Quaternion.AngleAxis(-physicalSteerAngle * visualSteeringMultiplier, Vector3.forward);
+
+        //if (brake > 0.9f)
+        //targetCar.inputs.brakeInput = 1f;
+
         //targetCar.inputs.steerInput = Mathf.Clamp(scaledSteer, -1f, 1f);
 
     }

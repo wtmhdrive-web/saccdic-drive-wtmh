@@ -10,6 +10,7 @@ public class practiceControllTarget : MonoBehaviour
     public GameObject saccadePrefab;      // Saccade 物品
     public GameObject antisaccadePrefab;  // Antisaccade 物品
     public GameObject startbutton;
+    public GameObject practicebutton;
     
     public int poolSize = 2;  // 每種類型的物件池大小
     // 物件池
@@ -145,7 +146,7 @@ public class practiceControllTarget : MonoBehaviour
         ExportToFile(); // **先手動匯出檔案**
 
         startbutton.SetActive(true);
-
+        practicebutton.SetActive(true);
         //Debug.Log("準備關閉應用程式...");
         //yield return new WaitForSeconds(2f); // **等 2 秒確保檔案寫入完成**
 

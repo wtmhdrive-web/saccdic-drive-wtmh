@@ -11,6 +11,7 @@ public class practiceControllTarget : MonoBehaviour
     public GameObject antisaccadePrefab;  // Antisaccade 物品
     public GameObject startbutton;
     public GameObject practicebutton;
+    public GameObject explainvideo;
     
     public int poolSize = 2;  // 每種類型的物件池大小
     // 物件池
@@ -57,6 +58,14 @@ public class practiceControllTarget : MonoBehaviour
         }
 
         // 開始協程
+        //StartCoroutine(SpawnSequence());
+    }
+
+    public void StartPractice()
+    {
+        explainvideo.SetActive(false);
+        //startbutton.SetActive(false);
+        //practicebutton.SetActive(false);
         StartCoroutine(SpawnSequence());
     }
 

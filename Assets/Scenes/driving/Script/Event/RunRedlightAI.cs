@@ -37,31 +37,31 @@ public class RunRedlightAI : MonoBehaviour
 
     }
 
-    private void OnTriggerStay(Collider other)
-    {
+    //private void OnTriggerStay(Collider other)
+    //{
 
-        if (!other.isTrigger && LayerMask.LayerToName(other.gameObject.layer) == "Vehicle")
-        {
-            vehicleInside = true;
-            Debug.Log("進入 Trigger 的物件：" + other.name);
-            //var rb=other.attachedArticulationBody;
-            Debug.Log("RecordViolate.hastriggered = " + readyrunthroughRedlight.hastriggered);
-            Debug.Log("HasViolate = " + HasViolate);
-            if (readyrunthroughRedlight.hastriggered && !HasViolate)
-            {
-                Debug.Log("車輛將闖紅燈");
-                var vehiclecomponent = other.GetComponentInParent<VehicleComponent>();
-                aivehicleindex = API.GetVehicleIndex(vehiclecomponent.gameObject);
-                //aivehicleindex = 2;
-                API.StartVehicleBehaviour<IgnoreTrafficRules>(aivehicleindex);
-                Debug.Log("vehicleindex=" + aivehicleindex);
-                HasViolate = true;
-                entrytimes[aivehicleindex] = Time.time;
+    //    if (!other.isTrigger && LayerMask.LayerToName(other.gameObject.layer) == "Vehicle")
+    //    {
+    //        vehicleInside = true;
+    //        Debug.Log("進入 Trigger 的物件：" + other.name);
+    //        //var rb=other.attachedArticulationBody;
+    //        Debug.Log("RecordViolate.hastriggered = " + readyrunthroughRedlight.hastriggered);
+    //        Debug.Log("HasViolate = " + HasViolate);
+    //        if (readyrunthroughRedlight.hastriggered && !HasViolate)
+    //        {
+    //            Debug.Log("車輛將闖紅燈");
+    //            var vehiclecomponent = other.GetComponentInParent<VehicleComponent>();
+    //            aivehicleindex = API.GetVehicleIndex(vehiclecomponent.gameObject);
+    //            //aivehicleindex = 2;
+    //            API.StartVehicleBehaviour<IgnoreTrafficRules>(aivehicleindex);
+    //            Debug.Log("vehicleindex=" + aivehicleindex);
+    //            HasViolate = true;
+    //            entrytimes[aivehicleindex] = Time.time;
 
 
-            }
-        }
-    }
+    //        }
+    //    }
+    //}
 
     private void OnTriggerExit(Collider other)
     {

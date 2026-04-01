@@ -83243,7 +83243,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8260383738819282062}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.04361923, y: -0, z: -0, w: 0.9990483}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.0505, y: 1.36, z: 0.6172}
   m_LocalScale: {x: 0.049999997, y: 0.049999997, z: 0.049999997}
   m_ConstrainProportionsScale: 0
@@ -83253,7 +83253,7 @@ Transform:
   - {fileID: 948577288204651483}
   - {fileID: 1893637381093552090}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: -5, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!82 &8260383738819282064
 AudioSource:
   m_ObjectHideFlags: 0

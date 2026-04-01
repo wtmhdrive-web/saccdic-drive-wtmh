@@ -1917483,6 +1917483,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   vehicleType: 0
   spawnPoint: {fileID: 1304349331}
+  playerfront: {fileID: 0}
   triggeronce: 1
   hastriggered: 0
   overtakeDuration: 25
@@ -2115257,27 +2115258,27 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 800
-      value: 150
-      inSlope: 0.031914894
-      outSlope: 0.031914894
+      value: 225
+      inSlope: 0.047872342
+      outSlope: 0.047872342
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 5500
-      value: 300
-      inSlope: -0.004042553
-      outSlope: -0.004042553
+      value: 450
+      inSlope: -0.0060638282
+      outSlope: -0.0060638282
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 8000
-      value: 200
-      inSlope: -0.04
-      outSlope: -0.04
+      value: 300
+      inSlope: -0.06
+      outSlope: -0.06
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
@@ -2115286,7 +2115287,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   autoGenerateEngineRPMCurve: 1
-  maxEngineTorque: 300
+  maxEngineTorque: 450
   maxEngineTorqueAtRPM: 5500
   minEngineRPM: 800
   maxEngineRPM: 8000

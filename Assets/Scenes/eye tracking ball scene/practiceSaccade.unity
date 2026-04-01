@@ -6087,7 +6087,7 @@ PrefabInstance:
     - target: {fileID: 7369687066167638760, guid: 067161f0aa97a9940bf3fc050e8c6446, type: 3}
       propertyPath: m_text
       value: "\u8ACB\u5148\u51DD\u8996\u5341\u5B57\uFF0C\u770B\u5230\u6578\u5B57
-        \u22645 \u6642\u770B\u5411\u76EE\u6A19\u7269\uFF0C\n>5 \u6642\u770B\u5411\u76EE\u6A19\u7269\u7684\u53CD\u65B9\u5411\u3002"
+        \u2264 5 \u6642\u770B\u5411\u76EE\u6A19\u7269\uFF0C\n\u6578\u5B57 > 5 \u6642\u770B\u5411\u76EE\u6A19\u7269\u7684\u53CD\u65B9\u5411\u3002"
       objectReference: {fileID: 0}
     - target: {fileID: 7369687066167638760, guid: 067161f0aa97a9940bf3fc050e8c6446, type: 3}
       propertyPath: m_fontSize

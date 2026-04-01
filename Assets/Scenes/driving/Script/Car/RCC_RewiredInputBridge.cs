@@ -14,7 +14,7 @@ public class RCC_RewiredInputBridge : MonoBehaviour
     
     public Transform steeringWheelModel;
     public float maxPhysicalAngle = 540f; // T150的最大物理?角
-    public float visualSteeringMultiplier = 1f; // 可?整的???向倍?
+    public float visualSteeringMultiplier = 1f; 
 
     Quaternion originalRot;
 

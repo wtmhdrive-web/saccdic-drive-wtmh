@@ -19,7 +19,7 @@ public class SpawnAndOvertakeAI : MonoBehaviour
     public bool hastriggered = false;
 
     [Header("Overtake Settings")]
-    public float overtakeDuration = 20f; // 超車持續時間 (秒)
+    public float overtakeDuration = 3f; // 超車持續時間 (秒)
 
     int vehicleIndex=1;
     //Dictionary<Collider, float> entrytimes = new Dictionary<Collider, float>();
@@ -55,7 +55,7 @@ public class SpawnAndOvertakeAI : MonoBehaviour
         while (true)
         {
             Vector3 localPos = playerfront.InverseTransformPoint(vehicle.BackPosition.position);
-            if (localPos.z > 3)
+            if (localPos.z > 2)
             {
                 Debug.Log($"✅ 車輛生成成功！Index = {vehicleIndex}，開始執行超車行為。");
                 // 指令這台車執行超車玩家的行為

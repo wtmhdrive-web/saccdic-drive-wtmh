@@ -65,18 +65,19 @@ MonoBehaviour:
   LaneWidth: 4
   MoveTool: 1
   speedRoutes:
-    Id: 32000000
+    Id: 2800000032000000
     RoutesColor:
     - {r: 1, g: 1, b: 1, a: 1}
-    Active: 01
+    - {r: 1, g: 1, b: 1, a: 1}
+    Active: 0000
   showOtherLanes: 1
-  showSpeed: 0
+  showSpeed: 1
   viewRoadLaneChanges: 1
   leftSideTraffic: 0
-  maxSpeed: 0
+  maxSpeed: 80
   nrOfLanes: 4
   otherLaneLinkDistance: 1
-  globalCarList: 
+  globalCarList: 000000000100000002000000
   showAllIntersections: 1
   showExitWaypoints: 1
   showPedestrianWaypoints: 1

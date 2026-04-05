@@ -78,7 +78,7 @@ MonoBehaviour:
   nrOfLanes: 4
   otherLaneLinkDistance: 1
   globalCarList: 000000000100000002000000
-  showAllIntersections: 1
+  showAllIntersections: 0
   showExitWaypoints: 1
   showPedestrianWaypoints: 1
   showDirectionWaypoints: 1

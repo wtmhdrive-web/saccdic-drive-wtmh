@@ -35,12 +35,12 @@ MonoBehaviour:
     StopWaypointsColor: {r: 1, g: 0, b: 0, a: 1}
     ExitWaypointsColor: {r: 0, g: 1, b: 1, a: 1}
   AgentRoutes:
-    Id: ffffffff
+    Id: 00000000
     RoutesColor:
     - {r: 1, g: 1, b: 1, a: 1}
     Active: 01
   PathFindingRoutes:
-    Id: ffffffff
+    Id: 00000000
     RoutesColor:
     - {r: 1, g: 1, b: 1, a: 1}
     Active: 01
@@ -56,7 +56,7 @@ MonoBehaviour:
   ViewRoadLanes: 1
   ViewRoadWaypoints: 1
   ViewLabels: 0
-  PathFindingEnabled: 0
+  PathFindingEnabled: 1
   WaypointDistance: 3
   LaneWidth: 1.5
   MoveTool: 1

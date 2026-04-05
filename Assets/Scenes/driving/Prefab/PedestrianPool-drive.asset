@@ -16,3 +16,6 @@ MonoBehaviour:
   - _pedestrianPrefab: {fileID: 1909001698619046016, guid: cb52bf5a37eb17f4999b470407d2e567, type: 3}
     _percent: 1
     _dontInstantiate: 0
+  - _pedestrianPrefab: {fileID: 1909001698619046016, guid: 5b3d9b5762551f94fb16b474dba14303, type: 3}
+    _percent: 1
+    _dontInstantiate: 0

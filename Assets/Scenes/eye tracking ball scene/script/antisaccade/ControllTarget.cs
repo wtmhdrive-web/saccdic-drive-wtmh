@@ -65,6 +65,11 @@ public class ControllTarget : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
         // 開始協程
         StartCoroutine(SpawnSequence());
+
+        Debug.Log($"向右10度= {(Mathf.Tan(10 * Mathf.Deg2Rad) * 1f , 1f, 1f)}");
+        Debug.Log($"向左10度= {(Mathf.Tan(10 * Mathf.Deg2Rad) * -1f, 1f, 1f)}");
+        Debug.Log($"向上10度= {(0, 1f + Mathf.Tan(10 * Mathf.Deg2Rad) * 1f * 1, 1f)}");
+        Debug.Log($"向下10度= {(0, 1f + Mathf.Tan(10 * Mathf.Deg2Rad) * -1f * 1, 1f)}");
     }
 
     void InitializePool(GameObject prefab)

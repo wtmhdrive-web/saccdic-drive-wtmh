@@ -1463,7 +1463,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 454398014}
-  - component: {fileID: 454398013}
+  - component: {fileID: 454398015}
   m_Layer: 0
   m_Name: HeadPosition
   m_TagString: Untagged
@@ -1471,20 +1471,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &454398013
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 454398012}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f191f4a12f232244b6ddf84a8311f09, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  righteyeinteractor: {fileID: 4079946468780642978}
-  headCamera: {fileID: 6391706249537105792}
 --- !u!4 &454398014
 Transform:
   m_ObjectHideFlags: 0
@@ -1500,6 +1486,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &454398015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454398012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9437abc04ff5914f92250d53e1abbea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  righteyeinteractor: {fileID: 4079946468780642978}
+  headCamera: {fileID: 6391706249537105792}
 --- !u!1 &471815187
 GameObject:
   m_ObjectHideFlags: 0
@@ -5250,11 +5250,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1859260382655668650, guid: 067161f0aa97a9940bf3fc050e8c6446, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1859260382655668650, guid: 067161f0aa97a9940bf3fc050e8c6446, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1859260382655668650, guid: 067161f0aa97a9940bf3fc050e8c6446, type: 3}
       propertyPath: m_SizeDelta.x
@@ -5266,11 +5266,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1859260382655668650, guid: 067161f0aa97a9940bf3fc050e8c6446, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 20
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1859260382655668650, guid: 067161f0aa97a9940bf3fc050e8c6446, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -15
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1917236747862850364, guid: 067161f0aa97a9940bf3fc050e8c6446, type: 3}
       propertyPath: m_AnchorMax.y
@@ -6739,19 +6739,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8907439378785162210, guid: 067161f0aa97a9940bf3fc050e8c6446, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8907439378785162210, guid: 067161f0aa97a9940bf3fc050e8c6446, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8907439378785162210, guid: 067161f0aa97a9940bf3fc050e8c6446, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 154
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8907439378785162210, guid: 067161f0aa97a9940bf3fc050e8c6446, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -12
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8921243413794595862, guid: 067161f0aa97a9940bf3fc050e8c6446, type: 3}
       propertyPath: m_AnchorMax.y
@@ -8972,7 +8972,7 @@ GameObject:
   - component: {fileID: 9101262021871649139}
   - component: {fileID: 5660114035781565008}
   - component: {fileID: 3002295799426346556}
-  - component: {fileID: 9168321558884562576}
+  - component: {fileID: 9101262021871649140}
   m_Layer: 0
   m_Name: Sphere (1)
   m_TagString: Untagged
@@ -9803,7 +9803,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4079946468780642978}
   - component: {fileID: 2614290527856330239}
-  - component: {fileID: 7000860343703021866}
   - component: {fileID: 7000860343703021867}
   m_Layer: 0
   m_Name: RightEyeInteractor
@@ -22985,22 +22984,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &7000860343703021866
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1126855334229360702}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a5dd478d19114e4787b77225d080505, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  eyeCamera: {fileID: 6391706249537105792}
-  layersToInclude:
-    serializedVersion: 2
-    m_Bits: 384
 --- !u!114 &7000860343703021867
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25863,6 +25846,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 388407668438498629}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &9101262021871649140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 388407668438498629}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc2282cfe1b0ce141aa16f759a2f5a2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  eyeinteractor: {fileID: 1126855334229360702}
 --- !u!1 &9104207117620800501
 GameObject:
   m_ObjectHideFlags: 0
@@ -25927,19 +25923,6 @@ Transform:
   - {fileID: 6522967385926421517}
   m_Father: {fileID: 6391706249537632542}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &9168321558884562576
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 388407668438498629}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 625ab02b09b17bb43a35cbfc6f7263cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  eyeinteractor: {fileID: 1126855334229360702}
 --- !u!4 &9180352335825965212
 Transform:
   m_ObjectHideFlags: 0

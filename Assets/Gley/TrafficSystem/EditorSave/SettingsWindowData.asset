@@ -54,7 +54,7 @@ MonoBehaviour:
     - {r: 1, g: 1, b: 1, a: 1}
     Active: 010101
   ShowConnections: 1
-  ShowPriority: 0
+  ShowPriority: 1
   ShowVehicles: 0
   ViewOtherRoads: 0
   ViewRoadLanes: 0
@@ -71,7 +71,7 @@ MonoBehaviour:
     - {r: 1, g: 1, b: 1, a: 1}
     Active: 0000
   showOtherLanes: 1
-  showSpeed: 1
+  showSpeed: 0
   viewRoadLaneChanges: 1
   leftSideTraffic: 0
   maxSpeed: 80

@@ -17,7 +17,7 @@ public class practiceControllTarget : MonoBehaviour
     // 物件池
     Dictionary<GameObject, Queue<GameObject>> objectPools = new Dictionary<GameObject, Queue<GameObject>>();
     List<(string targetName, float appear_time, float disappear_time, Vector3 antiTarget_position)> targetappear_list = new();
-
+    bool isExported = false;
     //1m
     Vector3[] positions = {
         new Vector3(0.1970f, 1, 1), //向右10度
@@ -162,6 +162,15 @@ public class practiceControllTarget : MonoBehaviour
         //Application.Quit(); // **最後才關閉應用程式**
     }
 
+    void OnDisable()
+    {
+        if (!isExported)
+        {
+            ExportToFile();
+            isExported = true;
+        }
+    }
+
     //void OnDisable()
     //{
     //    ExportToFile(); // 遊戲結束時自動匯出
@@ -190,7 +199,21 @@ public class practiceControllTarget : MonoBehaviour
     {
         //string folderPath = Application.persistentDataPath;
         string folderPath = @"G:\我的雲端硬碟\研究所\WTMH\eyeTrack";
-        string filePath = Path.Combine(folderPath, "targetTimePractice.csv");
+        string userName = UserManager.Instance.userName;
+        bool hasName = !string.IsNullOrWhiteSpace(userName);
+
+        string safeUserName = userName;
+        foreach (char c in Path.GetInvalidFileNameChars())
+        {
+            safeUserName = safeUserName.Replace(c, '_');
+        }
+
+        string fileName = (hasName ? safeUserName.Trim() + "_" : "")
+            + "targetTimePractice_"
+            + System.DateTime.Now.ToString("yyyyMMdd_HHmm")
+            + ".csv";
+        string filePath = Path.Combine(folderPath, fileName);
+
 
         try
         {

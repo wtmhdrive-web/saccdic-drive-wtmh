@@ -142,68 +142,6 @@ public class SDLPRecorderScript : MonoBehaviour
         }
     }
 
-
-    //private void Update()
-    //{
-    //    if (vehicle == null || waypointManager == null)
-    //        return;
-
-
-    //    // 每幀更新最近 waypoint
-    //    WaypointSettings currentWaypoint = null;
-    //    float minDist = float.MaxValue;
-
-    //    foreach (var wp in waypointManager.allWaypoints)
-    //    {
-    //        Vector3 wpForward = GetWaypointForward(wp); // 用這個方法取得道路方向
-    //        float angle = Vector3.Angle(vehicle.forward, wpForward);
-    //        if (angle > 90f)
-    //            continue; // 對向車道，跳過
-
-
-    //        float dist = Vector3.Distance(vehicle.position, wp.transform.position);
-    //        if (dist < minDist)
-    //        {
-    //            minDist = dist;
-    //            currentWaypoint = wp;
-    //        }
-    //    }
-    //    //if (waypointManager.allWaypoints.Count > 0)
-    //    //{
-    //    //    float minDist = float.MaxValue;
-    //    //    foreach (var wp in waypointManager.allWaypoints)
-    //    //    {
-    //    //        float dist = Vector3.Distance(vehicle.position, wp.transform.position);
-    //    //        if (dist < minDist)
-    //    //        {
-    //    //            minDist = dist;
-    //    //            currentWaypoint = wp;
-    //    //        }
-    //    //    }
-    //    //}
-
-    //    if (currentWaypoint == null || segmentOffsets.Count == 0)
-    //        return;
-
-    //    // 每幀對所有正在錄製的 trigger segment 取樣
-    //    timer += Time.deltaTime;
-    //    if (timer >= sampleInterval)
-    //    {
-    //        timer = 0f;
-    //        if (carController.speed < moveThreshold)
-    //            return;
-    //        float offset = ComputeLateralOffset(vehicle.position, currentWaypoint);
-
-    //        foreach (var kvp in segmentOffsets)
-    //        {
-    //            kvp.Value.Add(offset);
-    //            Debug.Log($"Recording: Segment={kvp.Key.name}, Sample #{kvp.Value.Count}, Offset={offset:F3}");
-    //        }
-    //    }
-    //}
-
-
-
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.name.Contains("交叉"))
@@ -307,7 +245,27 @@ public class SDLPRecorderScript : MonoBehaviour
     {
         //string folderPath = Application.persistentDataPath;
         string folderPath = @"G:\我的雲端硬碟\研究所\WTMH\eyeTrack\drive_scene";
-        string filePath = Path.Combine(folderPath, "SDLP_record.csv");
+
+        string userName = "";
+        if (UserManager.Instance != null)
+        {
+            userName = UserManager.Instance.userName;
+        }
+        bool hasName = !string.IsNullOrWhiteSpace(userName);
+
+        string safeUserName = userName;
+        foreach (char c in Path.GetInvalidFileNameChars())
+        {
+            safeUserName = safeUserName.Replace(c, '_');
+        }
+
+        string fileName = (hasName ? safeUserName.Trim() + "_" : "")
+            + "SDLPrecordDrive_"
+            + System.DateTime.Now.ToString("yyyyMMdd_HHmm")
+            + ".csv";
+        string filePath = Path.Combine(folderPath, fileName);
+
+        //string filePath = Path.Combine(folderPath, "SDLP_record.csv");
 
         try
         {
@@ -336,6 +294,67 @@ public class SDLPRecorderScript : MonoBehaviour
             Debug.LogError($"無法存檔: {e.Message}");
         }
     }
+
+    //private void Update()
+    //{
+    //    if (vehicle == null || waypointManager == null)
+    //        return;
+
+
+    //    // 每幀更新最近 waypoint
+    //    WaypointSettings currentWaypoint = null;
+    //    float minDist = float.MaxValue;
+
+    //    foreach (var wp in waypointManager.allWaypoints)
+    //    {
+    //        Vector3 wpForward = GetWaypointForward(wp); // 用這個方法取得道路方向
+    //        float angle = Vector3.Angle(vehicle.forward, wpForward);
+    //        if (angle > 90f)
+    //            continue; // 對向車道，跳過
+
+
+    //        float dist = Vector3.Distance(vehicle.position, wp.transform.position);
+    //        if (dist < minDist)
+    //        {
+    //            minDist = dist;
+    //            currentWaypoint = wp;
+    //        }
+    //    }
+    //    //if (waypointManager.allWaypoints.Count > 0)
+    //    //{
+    //    //    float minDist = float.MaxValue;
+    //    //    foreach (var wp in waypointManager.allWaypoints)
+    //    //    {
+    //    //        float dist = Vector3.Distance(vehicle.position, wp.transform.position);
+    //    //        if (dist < minDist)
+    //    //        {
+    //    //            minDist = dist;
+    //    //            currentWaypoint = wp;
+    //    //        }
+    //    //    }
+    //    //}
+
+    //    if (currentWaypoint == null || segmentOffsets.Count == 0)
+    //        return;
+
+    //    // 每幀對所有正在錄製的 trigger segment 取樣
+    //    timer += Time.deltaTime;
+    //    if (timer >= sampleInterval)
+    //    {
+    //        timer = 0f;
+    //        if (carController.speed < moveThreshold)
+    //            return;
+    //        float offset = ComputeLateralOffset(vehicle.position, currentWaypoint);
+
+    //        foreach (var kvp in segmentOffsets)
+    //        {
+    //            kvp.Value.Add(offset);
+    //            Debug.Log($"Recording: Segment={kvp.Key.name}, Sample #{kvp.Value.Count}, Offset={offset:F3}");
+    //        }
+    //    }
+    //}
+
+
 
     //3/25
     //private void Update()

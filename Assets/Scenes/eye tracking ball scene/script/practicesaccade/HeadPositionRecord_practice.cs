@@ -34,7 +34,14 @@ public class HeadPositionRecord_practice : MonoBehaviour
     {
         //string folderPath = Application.persistentDataPath;
         string folderPath = @"G:\我的雲端硬碟\研究所\WTMH\eyeTrack";
-        string userName = UserManager.Instance.userName;
+        string userName = "";
+        if (UserManager.Instance != null)
+        {
+            userName = UserManager.Instance.userName;
+        }
+
+
+        //string userName = UserManager.Instance.userName;
         bool hasName = !string.IsNullOrWhiteSpace(userName);
 
         string safeUserName = userName;

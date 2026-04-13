@@ -60,7 +60,7 @@ float lastSwitchTime = 0f; // ← 記錄最近一次切換的時間
         float radius = 0.0177f;
         //float radius = 0.0133f;
         //if (Physics.Raycast(transform.position, raycastdirection, out hit, Mathf.Infinity, layersToInclude))
-            if (Physics.SphereCast(headposition.transform.position, radius, raycastdirection, out hit, Mathf.Infinity, layersToInclude))
+        if (Physics.SphereCast(headposition.transform.position, radius, raycastdirection, out hit, Mathf.Infinity, layersToInclude))
 
         {
             if (hit.collider.isTrigger)
@@ -70,39 +70,100 @@ float lastSwitchTime = 0f; // ← 記錄最近一次切換的時間
             }
             // 若打到的物體跟上一幀不同
             if (hit.transform != currentHit)
-    {
-        // 加入延遲判斷：必須距上次切換超過 focusDelay 秒才切換
-        if (Time.time - lastSwitchTime > focusDelay)
-        {
-            // 如果上一幀有東西在看 → 先結算它
-            if (currentHit != null)
             {
-                float duration = Time.time - currentHitStartTime;
-                DurationEntries.Add((Time.time, currentHit.name, currentHitLayer, currentHitStartTime, duration));
-            }
+                // 加入延遲判斷：必須距上次切換超過 focusDelay 秒才切換
+                if (Time.time - lastSwitchTime > focusDelay)
+                {
+                    // 如果上一幀有東西在看 → 先結算它
+                    if (currentHit != null)
+                    {
+                        float duration = Time.time - currentHitStartTime;
+                        DurationEntries.Add((Time.time, currentHit.name, currentHitLayer, currentHitStartTime, duration));
+                    }
 
-            // 開始新的注視
-            currentHit = hit.collider.transform;
-            currentHitStartTime = Time.time;
+                    // 開始新的注視
+                    currentHit = hit.collider.transform;
+                    currentHitStartTime = Time.time;
                     //currentHitLayer = LayerMask.LayerToName(currentHit.gameObject.layer);
                     currentHitLayer = LayerMask.LayerToName(hit.collider.gameObject.layer);
                     StartEntries.Add($"Start_Fixation: {Time.time}, Object: {currentHit.name}, Layer: {currentHitLayer}");
 
-            lastSwitchTime = Time.time; // ← 更新切換時間
+                    lastSwitchTime = Time.time; // ← 更新切換時間
+                }
+            }
+        }
+        else
+        {
+            // 若這幀沒有打到任何物體但上一幀有 → 結算它
+            if (currentHit != null && Time.time - lastSwitchTime > focusDelay) // ← 同樣加延遲
+            {
+                float duration = Time.time - currentHitStartTime;
+                DurationEntries.Add((Time.time, currentHit.name, currentHitLayer, currentHitStartTime, duration));
+                currentHit = null;
+                lastSwitchTime = Time.time; // ← 更新切換時間
+            }
         }
     }
-}
-else
-{
-    // 若這幀沒有打到任何物體但上一幀有 → 結算它
-    if (currentHit != null && Time.time - lastSwitchTime > focusDelay) // ← 同樣加延遲
+
+
+        void OnDisable()
+        {
+            ExportToFile(); // �C�������ɦ۰ʶץX
+        }
+
+    void ExportToFile()
     {
-        float duration = Time.time - currentHitStartTime;
-        DurationEntries.Add((Time.time, currentHit.name, currentHitLayer, currentHitStartTime, duration));
-        currentHit = null;
-        lastSwitchTime = Time.time; // ← 更新切換時間
-    }
-}
+        //string folderPath = Application.persistentDataPath;
+        string folderPath = @"G:\我的雲端硬碟\研究所\WTMH\eyeTrack\drive_scene";
+
+        string userName = "";
+        if (UserManager.Instance != null)
+        {
+            userName = UserManager.Instance.userName;
+        }
+        bool hasName = !string.IsNullOrWhiteSpace(userName);
+
+        string safeUserName = userName;
+        foreach (char c in Path.GetInvalidFileNameChars())
+        {
+            safeUserName = safeUserName.Replace(c, '_');
+        }
+
+        string fileName = (hasName ? safeUserName.Trim() + "_" : "")
+            + "fixationDrive_"
+            + System.DateTime.Now.ToString("yyyyMMdd_HHmm")
+            + ".csv";
+        string filePath = Path.Combine(folderPath, fileName);
+
+        //string filePath = Path.Combine(folderPath, "fixation_drive.csv");
+
+        try
+        {
+            //�T�O��Ƨ��s�b
+            if (!Directory.Exists(folderPath))
+            {
+                Debug.Log("該資料夾不存在!");
+            }
+
+            //using (StreamWriter writer = new StreamWriter(filePath))
+            using (StreamWriter writer = new StreamWriter(filePath, false, System.Text.Encoding.UTF8))
+            {
+                //1 �}�l�`�����D��
+                writer.WriteLine("Time,Object,Layer,Start_Fixation,Fixation_Duration(sec)");
+
+                //2 �g�J�}�l�`������
+                foreach (var entry in DurationEntries)
+                {
+                    writer.WriteLine($"{entry.time},{entry.objectName},{entry.layer},{entry.startFixation},{entry.duration}");
+                }
+            }
+            Debug.Log($"已存至: {filePath}");
+        }
+        catch (IOException e)
+        {
+            Debug.LogError($"無法存檔: {e.Message}");
+        }
+    
 
         //     {
 
@@ -177,47 +238,6 @@ else
 
 
     }
-
-    void OnDisable()
-    {
-        ExportToFile(); // �C�������ɦ۰ʶץX
-    }
-
-    void ExportToFile()
-    {
-        //string folderPath = Application.persistentDataPath;
-        string folderPath = @"G:\我的雲端硬碟\研究所\WTMH\eyeTrack\drive_scene";
-        string filePath = Path.Combine(folderPath, "fixation_drive.csv");
-
-        try
-        {
-            //�T�O��Ƨ��s�b
-            if (!Directory.Exists(folderPath))
-            {
-                Debug.Log("該資料夾不存在!");
-            }
-
-            //using (StreamWriter writer = new StreamWriter(filePath))
-            using (StreamWriter writer = new StreamWriter(filePath, false, System.Text.Encoding.UTF8))
-            {
-                //1 �}�l�`�����D��
-                writer.WriteLine("Time,Object,Layer,Start_Fixation,Fixation_Duration(sec)");
-
-                //2 �g�J�}�l�`������
-                foreach (var entry in DurationEntries)
-                {
-                    writer.WriteLine($"{entry.time},{entry.objectName},{entry.layer},{entry.startFixation},{entry.duration}");
-                }
-            }
-            Debug.Log($"已存至: {filePath}");
-        }
-        catch (IOException e)
-        {
-            Debug.LogError($"無法存檔: {e.Message}");
-        }
-    }
-
-
     //void ExportToFile()
     //{
     //    string folderPath = Application.persistentDataPath;

@@ -88,7 +88,26 @@ public class PressButtonRecordSpeed : MonoBehaviour
     {
         //string folderPath = Application.persistentDataPath;
         string folderPath = @"G:\我的雲端硬碟\研究所\WTMH\eyeTrack\drive_scene";
-        string filePath = Path.Combine(folderPath, "buttonRecordSpeed_speedlimit.csv");
+
+        string userName = "";
+        if (UserManager.Instance != null)
+        {
+            userName = UserManager.Instance.userName;
+        }
+        bool hasName = !string.IsNullOrWhiteSpace(userName);
+
+        string safeUserName = userName;
+        foreach (char c in Path.GetInvalidFileNameChars())
+        {
+            safeUserName = safeUserName.Replace(c, '_');
+        }
+
+        string fileName = (hasName ? safeUserName.Trim() + "_" : "")
+            + "buttonRecordSpeedlimit_"
+            + System.DateTime.Now.ToString("yyyyMMdd_HHmm")
+            + ".csv";
+        string filePath = Path.Combine(folderPath, fileName);
+        //string filePath = Path.Combine(folderPath, "buttonRecordSpeed_speedlimit.csv");
 
         try
         {

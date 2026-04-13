@@ -9,7 +9,8 @@ public class SteeringwheelRecord_speedlimit : MonoBehaviour
     public int playerId = 0;
     public RCC_CarControllerV4 targetCar;
     Player player;
-    List<(float time, float steerangle)> steeranglelist = new List<(float, float)>();
+    //List<(float time, float steerangle)> steeranglelist = new List<(float, float)>();
+    List<(float time, float steerangle, float throttle, float brake)> steerpedallist = new List<(float, float, float, float)>();
 
 
     void Awake()
@@ -41,7 +42,9 @@ public class SteeringwheelRecord_speedlimit : MonoBehaviour
         float steer = player.GetAxis("steering");
         float steerangle= steer * 540;
         //Debug.Log($"Steer: {steer}, Steerangle:{steerangle}");
-        steeranglelist.Add((Time.time, steerangle));
+        float accel = player.GetAxis("acceleration");
+        float brake = player.GetAxis("brake");
+        steerpedallist.Add((Time.time, steerangle, accel, brake));
 
     }
 
@@ -54,7 +57,27 @@ public class SteeringwheelRecord_speedlimit : MonoBehaviour
     {
         //string folderPath = Application.persistentDataPath;
         string folderPath = @"G:\我的雲端硬碟\研究所\WTMH\eyeTrack\drive_scene";
-        string filePath = Path.Combine(folderPath, "SteerAngle_speedlimit.csv");
+
+        string userName = "";
+        if (UserManager.Instance != null)
+        {
+            userName = UserManager.Instance.userName;
+        }
+        bool hasName = !string.IsNullOrWhiteSpace(userName);
+
+        string safeUserName = userName;
+        foreach (char c in Path.GetInvalidFileNameChars())
+        {
+            safeUserName = safeUserName.Replace(c, '_');
+        }
+
+        string fileName = (hasName ? safeUserName.Trim() + "_" : "")
+            + "SteerPedleRecordSpeedlimit_"
+            + System.DateTime.Now.ToString("yyyyMMdd_HHmm")
+            + ".csv";
+        string filePath = Path.Combine(folderPath, fileName);
+
+        //string filePath = Path.Combine(folderPath, "SteerAngle_speedlimit.csv");
 
         try
         {
@@ -67,12 +90,12 @@ public class SteeringwheelRecord_speedlimit : MonoBehaviour
             using (StreamWriter writer = new StreamWriter(filePath))
             {
                 //1 開始注視標題行
-                writer.WriteLine("Time,SteerAngle");
+                writer.WriteLine("Time,SteerAngle,ThrottleInput,BrakeInput");
 
                 //2 寫入開始注視紀錄
-                foreach (var entry in steeranglelist)
+                foreach (var entry in steerpedallist)
                 {
-                    writer.WriteLine($"{entry.time},{entry.steerangle}");
+                    writer.WriteLine($"{entry.time},{entry.steerangle},{entry.throttle},{entry.brake}");
                 }
             }
             Debug.Log($"紀錄已匯出至: {filePath}");

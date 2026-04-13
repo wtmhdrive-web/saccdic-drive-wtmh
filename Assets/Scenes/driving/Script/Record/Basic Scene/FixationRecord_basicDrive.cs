@@ -104,78 +104,6 @@ else
     }
 }
 
-        //     {
-
-        //     if (hit.transform != currentHit)
-        //     {
-        //         // �p�G�W�@�V���F��b�� �� �����⥦
-        //         if (currentHit != null)
-        //         {
-        //             float duration = Time.time - currentHitStartTime;
-        //             DurationEntries.Add((Time.time, currentHit.name, currentHitLayer, currentHitStartTime, duration));
-        //         }
-
-        //         // �}�l�s���`��
-        //         currentHit = hit.transform;
-        //         currentHitStartTime = Time.time;
-        //         currentHitLayer = LayerMask.LayerToName(currentHit.gameObject.layer);
-
-        //         StartEntries.Add($"Start_Fixation: {Time.time}, Object: {currentHit.name}, Layer: {currentHitLayer}");
-        //     }
-        // }
-        // else
-        // {
-        //     // �Y�o�V�S�������������W�@�V�� �� ���⥦
-        //     if (currentHit != null)
-        //     {
-        //         float duration = Time.time - currentHitStartTime;
-        //         DurationEntries.Add((Time.time, currentHit.name, currentHitLayer, currentHitStartTime, duration));
-        //         currentHit = null; // �M��
-        //     }
-        // }
-
-        // �P�_����O�_�b layersToInclude �h�Ť�
-        //    if (((1 << hit.transform.gameObject.layer) & layersToInclude) != 0)
-        //    {
-        //        // �����}�l�`�����ɶ�
-        //        if (!gazeStartTimes.ContainsKey(hit.transform))
-        //        {
-        //            string layerName = LayerMask.LayerToName(hit.transform.gameObject.layer);
-        //            gazeStartTimes[hit.transform] = (Time.time, layerName);
-        //            string logEntry = $"Start_Fixation: {Time.time},Object: {hit.transform.name}, Layer:{layerName}";
-        //            StartEntries.Add(logEntry);
-        //            //Debug.Log(logEntry);
-        //        }
-
-        //        //string logEntry = $"����: {hit.transform.name}, �ɶ�: {Time.time}";
-        //        //logEntries.Add(logEntry);
-        //        //Debug.Log(logEntry);
-        //    }
-        //}
-        //else
-        //{
-        //    // ���S������Q�`���ɡA�p����u���d�ɶ�
-        //    if (gazeStartTimes.Count > 0)
-        //    {
-        //        foreach (var kvp in gazeStartTimes)
-        //        {
-        //            Transform obj = kvp.Key;
-        //            float startTime = kvp.Value.startTime;
-        //            string layerName = kvp.Value.layerName;
-        //            float duration = Time.time - startTime; // �p�ⰱ�d�ɪ�
-
-        //            //Debug.Log($"�ɶ�:{Time.time},����`������: {obj.name}, �h��: {layerName},���d�ɪ�: {duration} ��");
-        //            DurationEntries.Add((Time.time, obj.name, layerName, startTime, duration));
-
-        //        }
-
-        //        // �M�Ū`�����O��
-        //        gazeStartTimes.Clear();
-        //    }
-        //}
-        //Debug.DrawRay(mingleposition, raycastdirection * Raydistance, Color.red);
-
-
     }
 
     void OnDisable()
@@ -187,7 +115,27 @@ else
     {
         //string folderPath = Application.persistentDataPath;
         string folderPath = @"G:\我的雲端硬碟\研究所\WTMH\eyeTrack\drive_scene";
-        string filePath = Path.Combine(folderPath, "fixation_basicdrive.csv");
+
+        string userName = "";
+        if (UserManager.Instance != null)
+        {
+            userName = UserManager.Instance.userName;
+        }
+        bool hasName = !string.IsNullOrWhiteSpace(userName);
+
+        string safeUserName = userName;
+        foreach (char c in Path.GetInvalidFileNameChars())
+        {
+            safeUserName = safeUserName.Replace(c, '_');
+        }
+
+        string fileName = (hasName ? safeUserName.Trim() + "_" : "")
+            + "fixationBasicDrive_"
+            + System.DateTime.Now.ToString("yyyyMMdd_HHmm")
+            + ".csv";
+        string filePath = Path.Combine(folderPath, fileName);
+
+        //string filePath = Path.Combine(folderPath, "fixation_basicdrive.csv");
 
         try
         {
@@ -216,6 +164,77 @@ else
             Debug.LogError($"無法存檔: {e.Message}");
         }
     }
+
+    //     {
+
+    //     if (hit.transform != currentHit)
+    //     {
+    //         // �p�G�W�@�V���F��b�� �� �����⥦
+    //         if (currentHit != null)
+    //         {
+    //             float duration = Time.time - currentHitStartTime;
+    //             DurationEntries.Add((Time.time, currentHit.name, currentHitLayer, currentHitStartTime, duration));
+    //         }
+
+    //         // �}�l�s���`��
+    //         currentHit = hit.transform;
+    //         currentHitStartTime = Time.time;
+    //         currentHitLayer = LayerMask.LayerToName(currentHit.gameObject.layer);
+
+    //         StartEntries.Add($"Start_Fixation: {Time.time}, Object: {currentHit.name}, Layer: {currentHitLayer}");
+    //     }
+    // }
+    // else
+    // {
+    //     // �Y�o�V�S�������������W�@�V�� �� ���⥦
+    //     if (currentHit != null)
+    //     {
+    //         float duration = Time.time - currentHitStartTime;
+    //         DurationEntries.Add((Time.time, currentHit.name, currentHitLayer, currentHitStartTime, duration));
+    //         currentHit = null; // �M��
+    //     }
+    // }
+
+    // �P�_����O�_�b layersToInclude �h�Ť�
+    //    if (((1 << hit.transform.gameObject.layer) & layersToInclude) != 0)
+    //    {
+    //        // �����}�l�`�����ɶ�
+    //        if (!gazeStartTimes.ContainsKey(hit.transform))
+    //        {
+    //            string layerName = LayerMask.LayerToName(hit.transform.gameObject.layer);
+    //            gazeStartTimes[hit.transform] = (Time.time, layerName);
+    //            string logEntry = $"Start_Fixation: {Time.time},Object: {hit.transform.name}, Layer:{layerName}";
+    //            StartEntries.Add(logEntry);
+    //            //Debug.Log(logEntry);
+    //        }
+
+    //        //string logEntry = $"����: {hit.transform.name}, �ɶ�: {Time.time}";
+    //        //logEntries.Add(logEntry);
+    //        //Debug.Log(logEntry);
+    //    }
+    //}
+    //else
+    //{
+    //    // ���S������Q�`���ɡA�p����u���d�ɶ�
+    //    if (gazeStartTimes.Count > 0)
+    //    {
+    //        foreach (var kvp in gazeStartTimes)
+    //        {
+    //            Transform obj = kvp.Key;
+    //            float startTime = kvp.Value.startTime;
+    //            string layerName = kvp.Value.layerName;
+    //            float duration = Time.time - startTime; // �p�ⰱ�d�ɪ�
+
+    //            //Debug.Log($"�ɶ�:{Time.time},����`������: {obj.name}, �h��: {layerName},���d�ɪ�: {duration} ��");
+    //            DurationEntries.Add((Time.time, obj.name, layerName, startTime, duration));
+
+    //        }
+
+    //        // �M�Ū`�����O��
+    //        gazeStartTimes.Clear();
+    //    }
+    //}
+    //Debug.DrawRay(mingleposition, raycastdirection * Raydistance, Color.red);
 
 
     //void ExportToFile()

@@ -218,6 +218,91 @@ public class ControllTarget : MonoBehaviour
         //Application.Quit(); // **最後才關閉應用程式**
     }
 
+
+    void OnDisable()
+    {
+        if (!isExported)
+        {
+            ExportToFile();
+            isExported = true;
+        }
+    }
+
+
+
+    GameObject GetFromPool(GameObject prefab)
+    {
+        if (objectPools.ContainsKey(prefab) && objectPools[prefab].Count > 0)
+        {
+            return objectPools[prefab].Dequeue();
+        }
+        return null;
+    }
+
+    void ReturnToPool(GameObject prefab, GameObject obj)
+    {
+        obj.SetActive(false);
+        objectPools[prefab].Enqueue(obj);
+    }
+
+
+
+    void ExportToFile()
+    {
+        //string folderPath = Application.persistentDataPath;
+        string folderPath = @"G:\我的雲端硬碟\研究所\WTMH\eyeTrack";
+
+        string userName = "";
+        if (UserManager.Instance != null)
+        {
+            userName = UserManager.Instance.userName;
+        }
+        bool hasName = !string.IsNullOrWhiteSpace(userName);
+
+        string safeUserName = userName;
+        foreach (char c in Path.GetInvalidFileNameChars())
+        {
+            safeUserName = safeUserName.Replace(c, '_');
+        }
+
+        string fileName = (hasName ? safeUserName.Trim() + "_" : "")
+            + "targettime_"
+            + System.DateTime.Now.ToString("yyyyMMdd_HHmm")
+            + ".csv";
+        string filePath = Path.Combine(folderPath, fileName);
+
+        //string filePath = Path.Combine(folderPath, "target_time.csv");
+
+        try
+        {
+            //確保資料夾存在
+            if (!Directory.Exists(folderPath))
+            {
+                Debug.Log("該資料夾不存在!");
+            }
+
+            using (StreamWriter writer = new StreamWriter(filePath))
+            {
+                //1 開始注視標題行
+                writer.WriteLine("Target,appear_time,disappear_time,position.x,position.y,position.z");
+
+                //2 寫入開始注視紀錄
+                foreach (var entry in targetappear_list)
+                {
+                    writer.WriteLine($"{entry.targetName},{entry.appear_time},{entry.disappear_time},{entry.antiTarget_position.x},{entry.antiTarget_position.y},{entry.antiTarget_position.z}");
+                }
+            }
+            Debug.Log($"紀錄已匯出至: {filePath}");
+        }
+        catch (IOException e)
+        {
+            Debug.LogError($"寫入檔案失敗: {e.Message}");
+        }
+    }
+
+
+
+
     //IEnumerator SpawnSequence()
     //{
 
@@ -459,68 +544,9 @@ public class ControllTarget : MonoBehaviour
     //    //Application.Quit(); // **最後才關閉應用程式**
     //}
 
-    void OnDisable()
-    {
-        if (!isExported)
-        {
-            ExportToFile();
-            isExported = true;
-        }
-    }
 
 
 
-    GameObject GetFromPool(GameObject prefab)
-    {
-        if (objectPools.ContainsKey(prefab) && objectPools[prefab].Count > 0)
-        {
-            return objectPools[prefab].Dequeue();
-        }
-        return null;
-    }
-
-    void ReturnToPool(GameObject prefab, GameObject obj)
-    {
-        obj.SetActive(false);
-        objectPools[prefab].Enqueue(obj);
-    }
-
-
-
-    void ExportToFile()
-    {
-        //string folderPath = Application.persistentDataPath;
-        string folderPath = @"G:\我的雲端硬碟\研究所\WTMH\eyeTrack";
-        string filePath = Path.Combine(folderPath, "target_time.csv");
-
-        try
-        {
-            //確保資料夾存在
-            if (!Directory.Exists(folderPath))
-            {
-                Debug.Log("該資料夾不存在!");
-            }
-
-            using (StreamWriter writer = new StreamWriter(filePath))
-            {
-                //1 開始注視標題行
-                writer.WriteLine("Target,appear_time,disappear_time,position.x,position.y,position.z");
-
-                //2 寫入開始注視紀錄
-                foreach (var entry in targetappear_list)
-                {
-                    writer.WriteLine($"{entry.targetName},{entry.appear_time},{entry.disappear_time},{entry.antiTarget_position.x},{entry.antiTarget_position.y},{entry.antiTarget_position.z}");
-                }
-            }
-            Debug.Log($"紀錄已匯出至: {filePath}");
-        }
-        catch (IOException e)
-        {
-            Debug.LogError($"寫入檔案失敗: {e.Message}");
-        }
-    }
-
-    
 
 
     ////public GameObject antiTarget;

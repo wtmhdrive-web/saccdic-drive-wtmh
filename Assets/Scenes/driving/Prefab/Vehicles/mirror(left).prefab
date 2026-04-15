@@ -34106,7 +34106,6 @@ GameObject:
   - component: {fileID: 4709412759369509259}
   - component: {fileID: 7418458145225106081}
   - component: {fileID: 5148322583898363976}
-  - component: {fileID: 696121481639939762}
   - component: {fileID: 8226929726705965738}
   m_Layer: 9
   m_Name: Quad
@@ -34181,28 +34180,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &696121481639939762
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3775578800136473277}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
 --- !u!114 &8226929726705965738
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37164,6 +37141,7 @@ GameObject:
   m_Component:
   - component: {fileID: 846376526023362912}
   - component: {fileID: 4291153708103727523}
+  - component: {fileID: 2778314203492051819}
   m_Layer: 9
   m_Name: mirror camera
   m_TagString: Untagged
@@ -37218,25 +37196,40 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.3
-  far clip plane: 1000
-  field of view: 60
+  far clip plane: 100
+  field of view: 50
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 18677760
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 8600000, guid: 8111c1afd92702f42a60424b90dc3550, type: 2}
   m_TargetDisplay: 0
   m_TargetEye: 0
-  m_HDR: 1
-  m_AllowMSAA: 1
+  m_HDR: 0
+  m_AllowMSAA: 0
   m_AllowDynamicResolution: 0
   m_ForceIntoRT: 0
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!114 &2778314203492051819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5906234609290420935}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df3989ab1968f2b44b2c824881942aee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mirrorCamera: {fileID: 0}
+  interval: 3
+  frameOffset: 0
 --- !u!1 &7412158015908546378
 GameObject:
   m_ObjectHideFlags: 0

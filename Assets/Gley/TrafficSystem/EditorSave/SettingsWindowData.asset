@@ -62,7 +62,7 @@ MonoBehaviour:
   ViewRoadWaypoints: 1
   ViewLabels: 1
   PathFindingEnabled: 0
-  WaypointDistance: 2
+  WaypointDistance: 4
   LaneWidth: 4
   MoveTool: 1
   speedRoutes:

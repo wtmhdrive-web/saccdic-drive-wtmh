@@ -54,7 +54,7 @@ public class FixationRecordpractice : MonoBehaviour
         //var mingleDirection = mingle.rotationFromCamera; // 眼球的世界方向
         //Ray ray = new Ray(mingleposition, mingleDirection);
         //float radius = 0.0177f;
-        float radius = 0.03f;  //或是加粗到0.05
+        float radius = 0.035f;  //或是加粗到0.05
 
         //if (Physics.Raycast(transform.position, raycastdirection, out hit, Mathf.Infinity, layersToInclude))
         if (Physics.SphereCast(transform.position, radius, raycastdirection, out hit, Mathf.Infinity, layersToInclude))

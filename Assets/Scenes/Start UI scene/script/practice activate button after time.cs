@@ -15,6 +15,7 @@ public class practiceactivatebuttonaftertime : MonoBehaviour
     {
         yield return new WaitForSeconds(300f);
         menubutton.SetActive(true);
+        Debug.Log("Button activated after 5 minutes.");
     }
 
     // Update is called once per frame

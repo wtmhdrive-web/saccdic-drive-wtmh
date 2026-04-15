@@ -57,8 +57,8 @@ float lastSwitchTime = 0f; // ← 記錄最近一次切換的時間
         //var mingleposition = mingle.positionFromCamera;
         //var mingleDirection = mingle.rotationFromCamera; // ���y���@�ɤ�V
         //Ray ray = new Ray(mingleposition, mingleDirection);
-        float radius = 0.0177f;
-        //float radius = 0.0133f;
+        //float radius = 0.0177f;
+        float radius = 0.03f;  //或是加粗到0.05
         //if (Physics.Raycast(transform.position, raycastdirection, out hit, Mathf.Infinity, layersToInclude))
         if (Physics.SphereCast(headposition.transform.position, radius, raycastdirection, out hit, Mathf.Infinity, layersToInclude))
 

@@ -1501483,6 +1501483,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 9
       objectReference: {fileID: 0}
+    - target: {fileID: 8653053333662035542, guid: 635d0771af7bafc4f901a997200c4d72, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8675354043692831509, guid: 635d0771af7bafc4f901a997200c4d72, type: 3}
       propertyPath: m_Layer
       value: 9

@@ -122,6 +122,24 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &15643468 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1704653220672968176, guid: 7eb03d8867f2e2e4bb4f7888a4ada439, type: 3}
+  m_PrefabInstance: {fileID: 390434995}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &15643473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 15643468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5c59f07b9732944a8b55fe4611dd7a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  eyeinteractor: {fileID: 390434996}
 --- !u!1 &60068946
 GameObject:
   m_ObjectHideFlags: 0
@@ -1035,7 +1053,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2119127591680911499, guid: 7eb03d8867f2e2e4bb4f7888a4ada439, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3930535024602639690, guid: 7eb03d8867f2e2e4bb4f7888a4ada439, type: 3}
+      propertyPath: TrackingMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3930535024602639690, guid: 7eb03d8867f2e2e4bb4f7888a4ada439, type: 3}
+      propertyPath: ReferenceFrame
+      value: 
+      objectReference: {fileID: 489682453}
+    - target: {fileID: 6649283512154591973, guid: 7eb03d8867f2e2e4bb4f7888a4ada439, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7251484112857450726, guid: 7eb03d8867f2e2e4bb4f7888a4ada439, type: 3}
       propertyPath: m_Name
@@ -1081,11 +1111,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 7923987080030379557, guid: 7eb03d8867f2e2e4bb4f7888a4ada439, type: 3}
+    - {fileID: 8350745484254101919, guid: 7eb03d8867f2e2e4bb4f7888a4ada439, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1704653220672968176, guid: 7eb03d8867f2e2e4bb4f7888a4ada439, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 15643473}
   m_SourcePrefab: {fileID: 100100000, guid: 7eb03d8867f2e2e4bb4f7888a4ada439, type: 3}
+--- !u!1 &390434996 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2119127591680911499, guid: 7eb03d8867f2e2e4bb4f7888a4ada439, type: 3}
+  m_PrefabInstance: {fileID: 390434995}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &475002936
 GameObject:
   m_ObjectHideFlags: 0
@@ -1298,6 +1338,11 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!4 &489682453 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5366080040636565743, guid: 7eb03d8867f2e2e4bb4f7888a4ada439, type: 3}
+  m_PrefabInstance: {fileID: 390434995}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &579081259
 GameObject:
   m_ObjectHideFlags: 0
@@ -1595,9 +1640,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1096126314}
-  - {fileID: 1922175382}
   - {fileID: 383692530}
-  - {fileID: 1346120372}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &650970170
@@ -8054,7 +8097,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 609759619}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1348688180
 GameObject:
@@ -9088,7 +9131,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 609759619}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1922175383
 MonoBehaviour:
@@ -11458,4 +11501,6 @@ SceneRoots:
   - {fileID: 1493686090}
   - {fileID: 721310612}
   - {fileID: 60068949}
+  - {fileID: 1346120372}
+  - {fileID: 1922175382}
   - {fileID: 609759619}

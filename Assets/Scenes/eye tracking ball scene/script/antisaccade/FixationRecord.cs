@@ -54,7 +54,9 @@ public class FixationRecord : MonoBehaviour
         //var mingleDirection = mingle.rotationFromCamera; // 眼球的世界方向
         //Ray ray = new Ray(mingleposition, mingleDirection);
         //float radius = 0.0177f;
-        float radius = 0.035f;  //或是加粗到0.05
+        //float radius = 0.0362f;  //或是加粗到0.05
+        float radius = 0.04f;
+
 
         //if (Physics.Raycast(transform.position, raycastdirection, out hit, Mathf.Infinity, layersToInclude))
         if (Physics.SphereCast(transform.position, radius, raycastdirection, out hit, Mathf.Infinity, layersToInclude))
@@ -143,6 +145,26 @@ public class FixationRecord : MonoBehaviour
     {
         //string folderPath = Application.persistentDataPath;
         string folderPath = @"G:\我的雲端硬碟\研究所\WTMH\eyeTrack";
+
+        if (!Directory.Exists(folderPath))
+
+        {
+
+            folderPath = Application.persistentDataPath;
+
+            Debug.LogWarning($"找不到雲端硬碟，已將存檔路徑切換至本機備用路徑: {folderPath}");
+
+        }
+
+        if (!Directory.Exists(folderPath))
+
+        {
+
+            folderPath = Application.persistentDataPath;
+
+            Debug.LogWarning($"找不到雲端硬碟，已將存檔路徑切換至本機備用路徑: {folderPath}");
+
+        }
 
         string userName = "";
         if (UserManager.Instance != null)

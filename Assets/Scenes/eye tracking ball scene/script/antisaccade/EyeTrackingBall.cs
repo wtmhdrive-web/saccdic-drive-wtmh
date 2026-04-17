@@ -64,6 +64,16 @@ public class EyeTrackingBall : MonoBehaviour
         //string folderPath = Application.persistentDataPath;
         string folderPath =  @"G:\我的雲端硬碟\研究所\WTMH\eyeTrack";
 
+        if (!Directory.Exists(folderPath))
+
+        {
+
+            folderPath = Application.persistentDataPath;
+
+            Debug.LogWarning($"找不到雲端硬碟，已將存檔路徑切換至本機備用路徑: {folderPath}");
+
+        }
+
         string userName = "";
         if (UserManager.Instance != null)
         {

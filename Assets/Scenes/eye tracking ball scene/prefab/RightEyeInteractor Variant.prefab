@@ -120,7 +120,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 625ab02b09b17bb43a35cbfc6f7263cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ray: {fileID: 0}
+  eyeinteractor: {fileID: 0}
 --- !u!120 &1162456572437753160
 LineRenderer:
   serializedVersion: 2
@@ -295,6 +295,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6023510857912029371, guid: 81098bb08582fae4592440db238e70ad, type: 3}
       propertyPath: Eye
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6023510857912029371, guid: 81098bb08582fae4592440db238e70ad, type: 3}
+      propertyPath: TrackingMode
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8679413537945900410, guid: 81098bb08582fae4592440db238e70ad, type: 3}

@@ -249,8 +249,27 @@ public class ControllTarget : MonoBehaviour
 
     void ExportToFile()
     {
+        if (UserManager.Instance == null)
+        {
+            Debug.LogError("UserManager 不存在！代表它在換場景時被刪除了，請檢查它是否為 Root 物件。");
+        }
+        else
+        {
+            Debug.Log($"準備匯出，目前 UserManager 內存的名字是: [{UserManager.Instance.userName}]");
+        }
+
         //string folderPath = Application.persistentDataPath;
         string folderPath = @"G:\我的雲端硬碟\研究所\WTMH\eyeTrack";
+
+        if (!Directory.Exists(folderPath))
+
+        {
+
+            folderPath = Application.persistentDataPath;
+
+            Debug.LogWarning($"找不到雲端硬碟，已將存檔路徑切換至本機備用路徑: {folderPath}");
+
+        }
 
         string userName = "";
         if (UserManager.Instance != null)

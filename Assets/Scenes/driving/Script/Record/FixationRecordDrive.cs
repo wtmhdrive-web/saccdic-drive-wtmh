@@ -58,7 +58,9 @@ float lastSwitchTime = 0f; // ← 記錄最近一次切換的時間
         //var mingleDirection = mingle.rotationFromCamera; // ���y���@�ɤ�V
         //Ray ray = new Ray(mingleposition, mingleDirection);
         //float radius = 0.0177f;
-        float radius = 0.035f;  //或是加粗到0.05
+        //float radius = 0.0362f;  //或是加粗到0.05
+        float radius = 0.05f;
+
         //if (Physics.Raycast(transform.position, raycastdirection, out hit, Mathf.Infinity, layersToInclude))
         if (Physics.SphereCast(headposition.transform.position, radius, raycastdirection, out hit, Mathf.Infinity, layersToInclude))
 
@@ -115,6 +117,16 @@ float lastSwitchTime = 0f; // ← 記錄最近一次切換的時間
     {
         //string folderPath = Application.persistentDataPath;
         string folderPath = @"G:\我的雲端硬碟\研究所\WTMH\eyeTrack\drive_scene";
+
+        if (!Directory.Exists(folderPath))
+
+        {
+
+            folderPath = Application.persistentDataPath;
+
+            Debug.LogWarning($"找不到雲端硬碟，已將存檔路徑切換至本機備用路徑: {folderPath}");
+
+        }
 
         string userName = "";
         if (UserManager.Instance != null)

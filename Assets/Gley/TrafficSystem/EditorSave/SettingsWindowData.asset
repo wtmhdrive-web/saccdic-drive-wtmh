@@ -48,21 +48,20 @@ MonoBehaviour:
     - {r: 1, g: 1, b: 1, a: 1}
     Active: 01
   PriorityRoutes:
-    Id: 01000000050000000a000000
+    Id: 010000000a000000
     RoutesColor:
     - {r: 1, g: 1, b: 1, a: 1}
     - {r: 1, g: 1, b: 1, a: 1}
-    - {r: 1, g: 1, b: 1, a: 1}
-    Active: 010101
+    Active: 0101
   ShowConnections: 1
-  ShowPriority: 1
+  ShowPriority: 0
   ShowVehicles: 0
   ViewOtherRoads: 0
   ViewRoadLanes: 0
   ViewRoadWaypoints: 1
   ViewLabels: 1
   PathFindingEnabled: 0
-  WaypointDistance: 4
+  WaypointDistance: 2
   LaneWidth: 4
   MoveTool: 1
   speedRoutes:
@@ -72,11 +71,11 @@ MonoBehaviour:
     - {r: 1, g: 1, b: 1, a: 1}
     Active: 0000
   showOtherLanes: 0
-  showSpeed: 1
+  showSpeed: 0
   viewRoadLaneChanges: 1
   leftSideTraffic: 0
-  maxSpeed: 80
-  nrOfLanes: 4
+  maxSpeed: 40
+  nrOfLanes: 2
   otherLaneLinkDistance: 1
   globalCarList: 000000000100000002000000
   showAllIntersections: 0

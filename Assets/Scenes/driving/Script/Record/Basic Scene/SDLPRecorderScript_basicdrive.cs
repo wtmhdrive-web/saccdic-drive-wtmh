@@ -87,7 +87,7 @@ public class SDLPRecorderScript_basicdrive : MonoBehaviour
             foreach (var kvp in segmentOffsets)
             {
                 kvp.Value.Add(offset);
-                Debug.Log($"Recording: Segment={kvp.Key.name}, Sample #{kvp.Value.Count}, Offset={offset:F3}");
+                //Debug.Log($"Recording: Segment={kvp.Key.name}, Sample #{kvp.Value.Count}, Offset={offset:F3}");
             }
         }
     }

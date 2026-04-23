@@ -15,6 +15,7 @@ public class pedestroianrun : MonoBehaviour
     public GameObject pedestrianPrefab;
     GameObject ped;
     public RCC_CarControllerV4 car;
+    public float maxTime = 4f;
     float curspeed;
     Dictionary<GameObject, float> entrytimes = new Dictionary<GameObject, float>();
 
@@ -56,7 +57,6 @@ public class pedestroianrun : MonoBehaviour
     {
         float speed = 1.8f;
         float timer = 0f;
-        float maxTime = 5f;
         Animator animator = ped.GetComponent<Animator>();
 
         while (true)

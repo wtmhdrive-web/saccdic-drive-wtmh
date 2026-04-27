@@ -1839004,7 +1839004,7 @@ MonoBehaviour:
   steeringWheelAngleMultiplier: 3
   wheelTypeChoise: 1
   externalController: 0
-  steeringType: 1
+  steeringType: 0
   steerAngleCurve:
     serializedVersion: 2
     m_Curve:
@@ -1839101,7 +1839101,7 @@ MonoBehaviour:
   useCounterSteering: 0
   useSteeringSensitivity: 1
   counterSteeringFactor: 0.5
-  steeringSensitivityFactor: 0.4
+  steeringSensitivityFactor: 1
   oldSteeringInput: 0
   steeringDifference: 0
   useFuelConsumption: 1
@@ -1855285,7 +1855285,7 @@ MonoBehaviour:
   playerId: 0
   targetCar: {fileID: 5269083708614598609}
   brakeSensitivity: 0.5
-  steerSensitivity: 0.8
+  steerSensitivity: 1
   steeringWheelModel: {fileID: 5269083707422618802}
   maxPhysicalAngle: 540
   visualSteeringMultiplier: 1

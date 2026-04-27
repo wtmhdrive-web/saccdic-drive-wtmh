@@ -28515,7 +28515,7 @@ Transform:
   m_GameObject: {fileID: 45396071}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -479.2, y: 0.1, z: -992.9}
+  m_LocalPosition: {x: -479.8, y: 0.1, z: -992.9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -683935,7 +683935,7 @@ Transform:
   m_GameObject: {fileID: 410159768}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -829.7197, y: 0, z: -737.69}
+  m_LocalPosition: {x: -829.7197, y: 0, z: -737.3}
   m_LocalScale: {x: 0.62, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -797761,7 +797761,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 6e173fb491d24fe43a2628fe106143b0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 729
+      value: 728.7
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 6e173fb491d24fe43a2628fe106143b0, type: 3}
       propertyPath: m_LocalPosition.y
@@ -797769,7 +797769,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 6e173fb491d24fe43a2628fe106143b0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -636
+      value: -636.9
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 6e173fb491d24fe43a2628fe106143b0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1029914,7 +1029914,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2079628036653469692, guid: 034731ef326d5364a9618910b96b1619, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -33.9
+      value: -33.4
       objectReference: {fileID: 0}
     - target: {fileID: 2080282894423883187, guid: 034731ef326d5364a9618910b96b1619, type: 3}
       propertyPath: m_Layer
@@ -1030126,7 +1030126,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2227211451576249185, guid: 034731ef326d5364a9618910b96b1619, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -33.9
+      value: -33.3
       objectReference: {fileID: 0}
     - target: {fileID: 2227211451576481601, guid: 034731ef326d5364a9618910b96b1619, type: 3}
       propertyPath: m_Layer
@@ -1031854,7 +1031854,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 3c8cc15f78e742d4793d958536910937, type: 2}
     - target: {fileID: 3378740480381578366, guid: 034731ef326d5364a9618910b96b1619, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -34.2
+      value: -34
       objectReference: {fileID: 0}
     - target: {fileID: 3378740480381578366, guid: 034731ef326d5364a9618910b96b1619, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1032222,7 +1032222,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3657895495192160186, guid: 034731ef326d5364a9618910b96b1619, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -33.9
+      value: -33.2
       objectReference: {fileID: 0}
     - target: {fileID: 3659916870316502556, guid: 034731ef326d5364a9618910b96b1619, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1034846,7 +1034846,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5556126551279704317, guid: 034731ef326d5364a9618910b96b1619, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 33.8
+      value: 33.2
       objectReference: {fileID: 0}
     - target: {fileID: 5561698315536038068, guid: 034731ef326d5364a9618910b96b1619, type: 3}
       propertyPath: m_Layer
@@ -1035542,7 +1035542,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6043873926589542210, guid: 034731ef326d5364a9618910b96b1619, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 35
+      value: 34.3
       objectReference: {fileID: 0}
     - target: {fileID: 6043873926591311266, guid: 034731ef326d5364a9618910b96b1619, type: 3}
       propertyPath: m_Materials.Array.data[0]
@@ -1038238,7 +1038238,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7906405013738142785, guid: 034731ef326d5364a9618910b96b1619, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -33.9
+      value: -33.5
       objectReference: {fileID: 0}
     - target: {fileID: 7910809646745365443, guid: 034731ef326d5364a9618910b96b1619, type: 3}
       propertyPath: m_Layer
@@ -1039530,7 +1039530,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8837437597198998007, guid: 034731ef326d5364a9618910b96b1619, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -33.9
+      value: -33.4
       objectReference: {fileID: 0}
     - target: {fileID: 8837437597199222231, guid: 034731ef326d5364a9618910b96b1619, type: 3}
       propertyPath: m_Layer
@@ -1053959,7 +1053959,7 @@ Transform:
   m_GameObject: {fileID: 966330422}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -196.37009, y: 0.1, z: -992.9}
+  m_LocalPosition: {x: -200.5, y: 0.1, z: -992.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1565650,7 +1565650,7 @@ Transform:
   m_GameObject: {fileID: 1717270383}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -155.4, y: 0, z: -34}
+  m_LocalPosition: {x: -155.4, y: 0, z: -33.8}
   m_LocalScale: {x: 1.02, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1893972,7 +1893972,7 @@ MonoBehaviour:
   steeringWheelAngleMultiplier: 3
   wheelTypeChoise: 1
   externalController: 0
-  steeringType: 1
+  steeringType: 0
   steerAngleCurve:
     serializedVersion: 2
     m_Curve:
@@ -1894069,7 +1894069,7 @@ MonoBehaviour:
   useCounterSteering: 0
   useSteeringSensitivity: 1
   counterSteeringFactor: 0.5
-  steeringSensitivityFactor: 0.4
+  steeringSensitivityFactor: 1
   oldSteeringInput: 0
   steeringDifference: 0
   useFuelConsumption: 1
@@ -1910819,7 +1910819,7 @@ MonoBehaviour:
   playerId: 0
   targetCar: {fileID: 5269083708614598609}
   brakeSensitivity: 0.5
-  steerSensitivity: 0.8
+  steerSensitivity: 1
   steeringWheelModel: {fileID: 5269083707422618802}
   maxPhysicalAngle: 540
   visualSteeringMultiplier: 1

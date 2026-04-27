@@ -7396,10 +7396,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff6c391ded04bb742ae1ac101680af99, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  eyeinteractor: {fileID: 1954343586}
-  headposition: {fileID: 2894933283755584647}
-  Raydistance: 1
-  reticle: {fileID: 0}
 --- !u!135 &1268590870
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -13440,7 +13436,7 @@ PrefabInstance:
       objectReference: {fileID: 2894933283755584646}
     - target: {fileID: 7004036182794416981, guid: ed450d437b6ee8c449c630d89c2a8d02, type: 3}
       propertyPath: steerAngle
-      value: 45
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 7004036182794416981, guid: ed450d437b6ee8c449c630d89c2a8d02, type: 3}
       propertyPath: brakeTorque
@@ -13448,7 +13444,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7004036182794416981, guid: ed450d437b6ee8c449c630d89c2a8d02, type: 3}
       propertyPath: steeringType
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004036182794416981, guid: ed450d437b6ee8c449c630d89c2a8d02, type: 3}
+      propertyPath: SteeringWheel
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7004036182794416981, guid: ed450d437b6ee8c449c630d89c2a8d02, type: 3}
       propertyPath: engineInertia
@@ -13457,6 +13457,30 @@ PrefabInstance:
     - target: {fileID: 7004036182794416981, guid: ed450d437b6ee8c449c630d89c2a8d02, type: 3}
       propertyPath: maxEngineTorque
       value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004036182794416981, guid: ed450d437b6ee8c449c630d89c2a8d02, type: 3}
+      propertyPath: maxEngineSoundPitch
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004036182794416981, guid: ed450d437b6ee8c449c630d89c2a8d02, type: 3}
+      propertyPath: minEngineSoundPitch
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004036182794416981, guid: ed450d437b6ee8c449c630d89c2a8d02, type: 3}
+      propertyPath: maxEngineSoundVolume
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004036182794416981, guid: ed450d437b6ee8c449c630d89c2a8d02, type: 3}
+      propertyPath: minEngineSoundVolume
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004036182794416981, guid: ed450d437b6ee8c449c630d89c2a8d02, type: 3}
+      propertyPath: idleEngineSoundVolume
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7004036182794416981, guid: ed450d437b6ee8c449c630d89c2a8d02, type: 3}
+      propertyPath: steeringSensitivityFactor
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 7004036182794416981, guid: ed450d437b6ee8c449c630d89c2a8d02, type: 3}
       propertyPath: engineTorqueCurve.m_Curve.Array.data[0].time
@@ -13548,8 +13572,12 @@ PrefabInstance:
       objectReference: {fileID: 1954343586}
     - target: {fileID: 8578004029038888081, guid: ed450d437b6ee8c449c630d89c2a8d02, type: 3}
       propertyPath: steerSensitivity
-      value: 0.8
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8578004029038888081, guid: ed450d437b6ee8c449c630d89c2a8d02, type: 3}
+      propertyPath: steeringWheelModel
+      value: 
+      objectReference: {fileID: 2894933283755584647}
     m_RemovedComponents:
     - {fileID: 5619130365673075577, guid: ed450d437b6ee8c449c630d89c2a8d02, type: 3}
     - {fileID: 3435261361815915982, guid: ed450d437b6ee8c449c630d89c2a8d02, type: 3}
@@ -13571,9 +13599,9 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4418085666221981741, guid: ed450d437b6ee8c449c630d89c2a8d02, type: 3}
   m_PrefabInstance: {fileID: 2894933283755584644}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &2894933283755584647 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4418085666222480397, guid: ed450d437b6ee8c449c630d89c2a8d02, type: 3}
+--- !u!4 &2894933283755584647 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7004036183811282998, guid: ed450d437b6ee8c449c630d89c2a8d02, type: 3}
   m_PrefabInstance: {fileID: 2894933283755584644}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3354115180421785547
@@ -15499,7 +15527,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1616548881650217903, guid: 3c49455ff7757444fa4b466c3250f423, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -31.875
+      value: -31.875122
       objectReference: {fileID: 0}
     - target: {fileID: 5550848646052395982, guid: 3c49455ff7757444fa4b466c3250f423, type: 3}
       propertyPath: m_AnchoredPosition.x

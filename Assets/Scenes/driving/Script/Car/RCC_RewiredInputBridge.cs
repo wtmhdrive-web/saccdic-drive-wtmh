@@ -75,10 +75,12 @@ public class RCC_RewiredInputBridge : MonoBehaviour
 
         //float adjustedBrake = Mathf.Clamp(brake * brakeSensitivity, 0f, 1f);
         float adjustedBrake = Mathf.Pow(brake, 1.2f);
-        //float scaledSteer = steer * (360f / 540f); // 縮放到360度是1的2/3
 
-        float adjustedSteer = Mathf.Clamp(steer * steerSensitivity, -1f, 1f);
-        //float adjustedSteer = Mathf.Sign(steer) * Mathf.Pow(Mathf.Abs(steer), steerSensitivity);
+
+        //float adjustedSteer = Mathf.Clamp(steer * steerSensitivity, -1f, 1f);
+
+        float adjustedSteer = steer;
+
 
         //Debug.Log($"Rewired inputs: accel={accel}, brake={brake}, steer={steer}");
 
@@ -100,3 +102,5 @@ public class RCC_RewiredInputBridge : MonoBehaviour
 
     }
 }
+//float adjustedSteer = Mathf.Sign(steer) * Mathf.Pow(Mathf.Abs(steer), steerSensitivity);
+//float scaledSteer = steer * (360f / 540f); // 縮放到360度是1的2/3

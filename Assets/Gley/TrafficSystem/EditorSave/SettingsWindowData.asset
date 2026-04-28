@@ -62,7 +62,7 @@ MonoBehaviour:
   ViewLabels: 1
   PathFindingEnabled: 0
   WaypointDistance: 2
-  LaneWidth: 4
+  LaneWidth: 6.5
   MoveTool: 1
   speedRoutes:
     Id: 2800000032000000

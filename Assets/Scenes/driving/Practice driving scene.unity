@@ -1885520,7 +1885520,7 @@ MonoBehaviour:
   steeringWheelAngleMultiplier: 3
   wheelTypeChoise: 1
   externalController: 0
-  steeringType: 0
+  steeringType: 1
   steerAngleCurve:
     serializedVersion: 2
     m_Curve:
@@ -1885554,7 +1885554,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  steerAngle: 45
+  steerAngle: 40
   highspeedsteerAngle: 5
   highspeedsteerAngleAtspeed: 120
   antiRollFrontHorizontal: 1000
@@ -1885617,7 +1885617,7 @@ MonoBehaviour:
   useCounterSteering: 0
   useSteeringSensitivity: 1
   counterSteeringFactor: 0.5
-  steeringSensitivityFactor: 1
+  steeringSensitivityFactor: 0.7
   oldSteeringInput: 0
   steeringDifference: 0
   useFuelConsumption: 1

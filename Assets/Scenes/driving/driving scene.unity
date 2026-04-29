@@ -60827,7 +60827,7 @@ MonoBehaviour:
   selectedSegmentIndex: -1
   draw: 1
   isInsidePrefab: 0
-  inView: 0
+  inView: 1
   startPosition: {x: -12302.347, y: 0.64007974, z: -539.49084}
   endPosition: {x: -12227.929, y: 0.9400801, z: -539.12665}
   skip: 0
@@ -71413,7 +71413,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 39.73535, y: 9.55981, z: 38.985992}
   m_Center: {x: 0.103027344, y: 4.279905, z: -0.6358795}
@@ -75079,7 +75079,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 235.87584, y: 8.723519, z: 15.958979}
   m_Center: {x: 86.07545, y: 3.5682797, z: 0.3383503}
@@ -370601,7 +370601,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 193.39165, y: 1.1634643, z: 15.237299}
   m_Center: {x: 506.4452, y: -1.6610326, z: 0.029353142}
@@ -663647,7 +663647,7 @@ MonoBehaviour:
   selectedSegmentIndex: -1
   draw: 1
   isInsidePrefab: 0
-  inView: 1
+  inView: 0
   startPosition: {x: -12356.2295, y: 0.64007986, z: 63.07611}
   endPosition: {x: -12502.078, y: 0.6400799, z: 64.24835}
   skip: 0
@@ -667302,7 +667302,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 350.19138, y: 2.893745, z: 16.840828}
   m_Center: {x: 65.019104, y: -2.836747, z: -0.23534012}
@@ -675239,7 +675239,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 38.373047, y: 8.411462, z: 38.183365}
   m_Center: {x: -0.16601562, y: 3.7057576, z: -2.8202038}
@@ -780272,7 +780272,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 235.87584, y: 1.7837052, z: 15.958979}
   m_Center: {x: 86.07545, y: -1.4477468, z: 0.3383503}
@@ -827374,7 +827374,7 @@ MonoBehaviour:
   selectedSegmentIndex: -1
   draw: 1
   isInsidePrefab: 0
-  inView: 1
+  inView: 0
   startPosition: {x: -12355.727, y: 0.64007986, z: 82.35132}
   endPosition: {x: -12497.194, y: 0.6400799, z: 82.871284}
   skip: 0
@@ -1082510,7 +1082510,7 @@ MonoBehaviour:
   selectedSegmentIndex: -1
   draw: 1
   isInsidePrefab: 0
-  inView: 0
+  inView: 1
   startPosition: {x: -12354.818, y: 0.64007974, z: -539.37366}
   endPosition: {x: -12620.342, y: 0.64008, z: -539.47473}
   skip: 0
@@ -1123596,7 +1123596,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 38.20706, y: 8.411462, z: 27.559143}
   m_Center: {x: -0.08302307, y: 3.7057576, z: -3.1284466}
@@ -1137036,7 +1137036,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 193.39168, y: 15.95151, z: 15.237299}
   m_Center: {x: 506.4452, y: 5.7329907, z: 0.029353142}
@@ -1141156,7 +1141156,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 15.541992, y: 8.718324, z: 305.29736}
   m_Center: {x: 0.4321289, y: -8.336451, z: 519.3296}
@@ -1361980,7 +1361980,7 @@ MonoBehaviour:
   selectedSegmentIndex: -1
   draw: 1
   isInsidePrefab: 0
-  inView: 1
+  inView: 0
   startPosition: {x: -12301.436, y: 0.64007986, z: 82.72388}
   endPosition: {x: -12209.322, y: 0.6400801, z: 81.958145}
   skip: 0
@@ -1396825,7 +1396825,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 15.541992, y: 17.065777, z: 305.2973}
   m_Center: {x: 0.4321289, y: -4.1627235, z: 519.3296}
@@ -1415045,7 +1415045,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 350.19138, y: 6.4176826, z: 16.840828}
   m_Center: {x: 65.019104, y: 1.3286448, z: -0.23534012}
@@ -1453399,7 +1453399,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 38.37793, y: 6.1313567, z: 38.1487}
   m_Center: {x: -0.017089844, y: 2.5656784, z: 0.0032863617}
@@ -1454790,7 +1454790,7 @@ MonoBehaviour:
   selectedSegmentIndex: -1
   draw: 1
   isInsidePrefab: 0
-  inView: 1
+  inView: 0
   startPosition: {x: -12300.384, y: 0.6400799, z: 63.064026}
   endPosition: {x: -12211.428, y: 0.6400801, z: 62.8693}
   skip: 0

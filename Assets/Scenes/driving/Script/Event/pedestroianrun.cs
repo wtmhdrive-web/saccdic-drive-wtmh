@@ -15,8 +15,9 @@ public class pedestroianrun : MonoBehaviour
     public GameObject pedestrianPrefab;
     GameObject ped;
     public RCC_CarControllerV4 car;
-    public float maxTime = 4f;
+    public float maxTime = 5f;
     float curspeed;
+    public float speed = 1.5f;
     Dictionary<GameObject, float> entrytimes = new Dictionary<GameObject, float>();
 
     // Start is called before the first frame update
@@ -55,7 +56,7 @@ public class pedestroianrun : MonoBehaviour
 
     IEnumerator RunAcross(GameObject ped)
     {
-        float speed = 1.8f;
+        //float speed = 1.8f;
         float timer = 0f;
         Animator animator = ped.GetComponent<Animator>();
 

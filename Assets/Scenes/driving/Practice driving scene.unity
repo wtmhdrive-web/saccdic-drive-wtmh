@@ -463831,7 +463831,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 5269083708614598611}
-  nrOfVehicles: 20
+  nrOfVehicles: 15
   vehiclePool: {fileID: 11400000, guid: 3a9f1ccba357512479379a11c3283b7f, type: 2}
   activeSquareLevels: 1
   minDistanceToAdd: -1

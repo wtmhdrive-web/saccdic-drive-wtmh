@@ -466599,8 +466599,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.1396484, y: 2.115346, z: 0.41674805}
-  m_Center: {x: -0.018066406, y: 0.7570401, z: 0.019073486}
+  m_Size: {x: 1.390625, y: 2.256203, z: 0.41674805}
+  m_Center: {x: 0.015625, y: 0.8274685, z: 0.019073486}
 --- !u!1 &199673761
 GameObject:
   m_ObjectHideFlags: 0
@@ -913260,8 +913260,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.140625, y: 2.0384226, z: 0.36309814}
-  m_Center: {x: 0.0068359375, y: 0.71842027, z: 0.038116455}
+  m_Size: {x: 1.4677734, y: 2.155237, z: 0.36309814}
+  m_Center: {x: 0.03955078, y: 0.77682745, z: 0.038116455}
 --- !u!1 &637532128 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8064299930449281418, guid: 1697f30634926a744bad05e244028626, type: 3}
@@ -1287583,7 +1287583,7 @@ MonoBehaviour:
   eyeinteractor: {fileID: 180019871}
   layersToInclude:
     serializedVersion: 2
-    m_Bits: 5292032
+    m_Bits: 4243456
   focusDelay: 0
 --- !u!20 &1101983091
 Camera:
@@ -1669851,8 +1669851,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.3310547, y: 2.3805947, z: 0.51833725}
-  m_Center: {x: -0.018066406, y: 0.8543511, z: 0.10622597}
+  m_Size: {x: 1.4443359, y: 2.3805947, z: 0.51833725}
+  m_Center: {x: -0.015136719, y: 0.85435104, z: 0.10622597}
 --- !u!1 &1553240766
 GameObject:
   m_ObjectHideFlags: 0

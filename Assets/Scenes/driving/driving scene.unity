@@ -451066,7 +451066,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 5269083708614598611}
-  nrOfVehicles: 15
+  nrOfVehicles: 20
   vehiclePool: {fileID: 11400000, guid: 3a9f1ccba357512479379a11c3283b7f, type: 2}
   activeSquareLevels: 1
   minDistanceToAdd: -1
@@ -1102910,6 +1102910,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2717861043505990215, guid: 72701946361e8b44c928e013ba3c5f92, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.1701
+      objectReference: {fileID: 0}
+    - target: {fileID: 2717861043505990215, guid: 72701946361e8b44c928e013ba3c5f92, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.136
+      objectReference: {fileID: 0}
+    - target: {fileID: 3088487079103248523, guid: 72701946361e8b44c928e013ba3c5f92, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3088487079103248523, guid: 72701946361e8b44c928e013ba3c5f92, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3088487079103248523, guid: 72701946361e8b44c928e013ba3c5f92, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.92
+      objectReference: {fileID: 0}
     - target: {fileID: 6831005992323398403, guid: 72701946361e8b44c928e013ba3c5f92, type: 3}
       propertyPath: m_Name
       value: "\u901F\u965030\u865F\u8A8C"
@@ -1102993,8 +1103013,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.7299705, y: 0.028857004, z: 0.7313606}
-  m_Center: {x: -0.0045707477, y: 0.004027809, z: 0.011360109}
+  m_Size: {x: 1.0081196, y: 0.21309732, z: 1.3724827}
+  m_Center: {x: 0.006428553, y: -0.006850569, z: 0.18864971}
 --- !u!1 &1110468053
 GameObject:
   m_ObjectHideFlags: 0

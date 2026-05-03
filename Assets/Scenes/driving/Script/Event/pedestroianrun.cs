@@ -15,7 +15,7 @@ public class pedestroianrun : MonoBehaviour
     public GameObject pedestrianPrefab;
     GameObject ped;
     public RCC_CarControllerV4 car;
-    public float maxTime = 5f;
+    public float maxTime = 6f;
     float curspeed;
     public float speed = 1.5f;
     Dictionary<GameObject, float> entrytimes = new Dictionary<GameObject, float>();

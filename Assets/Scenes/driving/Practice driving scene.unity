@@ -200611,6 +200611,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a379f34d4f4f2e408d34f14bfb753ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &212677490 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8892177000834970921, guid: 684278cd14948564597d76497db2de7f, type: 3}
+  m_PrefabInstance: {fileID: 212677487}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &213112065
 GameObject:
   m_ObjectHideFlags: 0
@@ -1140905,7 +1140910,7 @@ PrefabInstance:
     - target: {fileID: 7307262480588692026, guid: ca54e0c2f709abd4fb675fca19b76ad2, type: 3}
       propertyPath: playerposition
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 212677490}
     - target: {fileID: 8219721381518086450, guid: ca54e0c2f709abd4fb675fca19b76ad2, type: 3}
       propertyPath: _whenUnselect.m_PersistentCalls.m_Calls.Array.size
       value: 0

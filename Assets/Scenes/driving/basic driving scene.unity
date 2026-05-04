@@ -1805155,6 +1805155,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: E46_New
       objectReference: {fileID: 0}
+    - target: {fileID: 5134758330080014206, guid: 684278cd14948564597d76497db2de7f, type: 3}
+      propertyPath: steerSensitivity
+      value: 0.9
+      objectReference: {fileID: 0}
     - target: {fileID: 6620381487867303974, guid: 684278cd14948564597d76497db2de7f, type: 3}
       propertyPath: waypointManager
       value: 

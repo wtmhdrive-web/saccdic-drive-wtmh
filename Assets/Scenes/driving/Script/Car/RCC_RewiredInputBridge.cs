@@ -10,7 +10,7 @@ public class RCC_RewiredInputBridge : MonoBehaviour
     Player player;
     public float brakeSensitivity = 0.5f;
     //public float steerSensitivity = 1.5f;
-    public float steerSensitivity = 0.8f;
+    public float steerSensitivity = 0.9f;
     
     public Transform steeringWheelModel;
     public float maxPhysicalAngle = 540f; // T150的最大物理?角
@@ -77,9 +77,9 @@ public class RCC_RewiredInputBridge : MonoBehaviour
         float adjustedBrake = Mathf.Pow(brake, 1.2f);
 
 
-        //float adjustedSteer = Mathf.Clamp(steer * steerSensitivity, -1f, 1f);
+        float adjustedSteer = Mathf.Clamp(steer * steerSensitivity, -1f, 1f);
 
-        float adjustedSteer = steer;
+        //float adjustedSteer = steer;
 
 
         //Debug.Log($"Rewired inputs: accel={accel}, brake={brake}, steer={steer}");

@@ -2202276,7 +2202276,7 @@ MonoBehaviour:
   playerId: 0
   targetCar: {fileID: 5269083708614598609}
   brakeSensitivity: 0.5
-  steerSensitivity: 1
+  steerSensitivity: 0.9
   steeringWheelModel: {fileID: 5269083707422618802}
   maxPhysicalAngle: 540
   visualSteeringMultiplier: 1

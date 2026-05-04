@@ -200526,7 +200526,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5134758330080014206, guid: 684278cd14948564597d76497db2de7f, type: 3}
       propertyPath: steerSensitivity
-      value: 0.9
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 5198536285029503358, guid: 684278cd14948564597d76497db2de7f, type: 3}
       propertyPath: m_IsActive
@@ -200556,6 +200556,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1393882928}
+    - target: {fileID: 8470151374784515089, guid: 684278cd14948564597d76497db2de7f, type: 3}
+      propertyPath: steerAngle
+      value: 45
+      objectReference: {fileID: 0}
     - target: {fileID: 8470151374784515089, guid: 684278cd14948564597d76497db2de7f, type: 3}
       propertyPath: steeringSensitivityFactor
       value: 0.4

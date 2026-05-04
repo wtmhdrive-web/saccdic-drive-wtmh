@@ -1840990,7 +1840990,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  steerAngle: 40
+  steerAngle: 45
   highspeedsteerAngle: 5
   highspeedsteerAngleAtspeed: 120
   antiRollFrontHorizontal: 1000
@@ -1857803,7 +1857803,7 @@ MonoBehaviour:
   playerId: 0
   targetCar: {fileID: 5269083708614598609}
   brakeSensitivity: 0.5
-  steerSensitivity: 0.9
+  steerSensitivity: 0.8
   steeringWheelModel: {fileID: 5269083707422618802}
   maxPhysicalAngle: 540
   visualSteeringMultiplier: 1

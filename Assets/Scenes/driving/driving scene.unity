@@ -1841053,7 +1841053,7 @@ MonoBehaviour:
   useCounterSteering: 0
   useSteeringSensitivity: 1
   counterSteeringFactor: 0.5
-  steeringSensitivityFactor: 0.4
+  steeringSensitivityFactor: 0.5
   oldSteeringInput: 0
   steeringDifference: 0
   useFuelConsumption: 1

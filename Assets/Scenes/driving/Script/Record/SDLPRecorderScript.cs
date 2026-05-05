@@ -56,6 +56,8 @@ public class SDLPRecorderScript : MonoBehaviour
 
         foreach (var wp in waypointManager.allWaypoints)
         {
+            if (wp.neighbors == null || wp.neighbors.Count == 0)
+                continue;   // ? 跳過沒有方向的 waypoint
 
             if (Vector3.Distance(vehicle.position, wp.transform.position) > 30f)
                 continue;

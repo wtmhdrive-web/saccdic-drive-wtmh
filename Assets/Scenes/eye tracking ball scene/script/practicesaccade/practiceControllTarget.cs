@@ -153,7 +153,7 @@ public class practiceControllTarget : MonoBehaviour
         Debug.Log("試驗完成，共5 次目標出現");
 
         ExportToFile(); // **先手動匯出檔案**
-
+        isExported = true;
         startbutton.SetActive(true);
         practicebutton.SetActive(true);
         //Debug.Log("準備關閉應用程式...");

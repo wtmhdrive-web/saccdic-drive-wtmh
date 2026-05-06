@@ -252275,7 +252275,7 @@ MonoBehaviour:
   minDistanceToAdd: -1
   distanceToRemove: -1
   yellowLightTime: -1
-  greenLightTime: 10
+  greenLightTime: 15
   initialActiveVehicles: -1
   useWaypointPriority: 0
   lightsOn: 0

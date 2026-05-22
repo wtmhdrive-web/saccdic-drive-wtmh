@@ -74,7 +74,10 @@ public class RCC_RewiredInputBridge : MonoBehaviour
 
 
         //float adjustedBrake = Mathf.Clamp(brake * brakeSensitivity, 0f, 1f);
-        float adjustedBrake = Mathf.Pow(brake, 1.2f);
+        //float adjustedBrake = Mathf.Pow(brake, 1.2f);
+        float adjustedBrake = brake * 0.7f;
+
+        adjustedBrake = Mathf.Lerp(adjustedBrake, 1f, Mathf.InverseLerp(0.9f, 1f, brake));
 
 
         float adjustedSteer = Mathf.Clamp(steer * steerSensitivity, -1f, 1f);

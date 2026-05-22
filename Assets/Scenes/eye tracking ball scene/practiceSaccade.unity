@@ -2953,9 +2953,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5107489882575611862, guid: 7a4f6d19a0a141240942d733256b188f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1134068669}
-    - targetCorrespondingSourceObject: {fileID: 4806242963691041496, guid: 7a4f6d19a0a141240942d733256b188f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 7a4f6d19a0a141240942d733256b188f, type: 3}
 --- !u!4 &1134068667 stripped
 Transform:
@@ -8571,6 +8568,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: InteractionRigOVR-FullSynthetic
       objectReference: {fileID: 0}
+    - target: {fileID: 8040713421093634669, guid: d0464108d6548e140ac05a94a9bf6166, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 22fa9c54c3cd4a540818fda5bf61011d, type: 2}
     - target: {fileID: 8076503330543565620, guid: d0464108d6548e140ac05a94a9bf6166, type: 3}
       propertyPath: _playerOrigin
       value: 

@@ -46316,6 +46316,7 @@ MonoBehaviour:
   pedestrianPrefab: {fileID: 1909001698619046016, guid: 5b3d9b5762551f94fb16b474dba14303, type: 3}
   car: {fileID: 5269083708614598609}
   maxTime: 4
+  speed: 1.5
 --- !u!65 &77694023
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1765505,7 +1765506,7 @@ MonoBehaviour:
   eyeinteractor: {fileID: 1052433739}
   layersToInclude:
     serializedVersion: 2
-    m_Bits: 39632896
+    m_Bits: 56410112
   focusDelay: 0
 --- !u!20 &2015610692
 Camera:

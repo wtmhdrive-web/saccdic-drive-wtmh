@@ -70,6 +70,8 @@ float lastSwitchTime = 0f; // ← 記錄最近一次切換的時間
                 return; // 直接忽略這一幀的 gaze
                         // ⚠ 在 FixedUpdate 用 return 是 OK 的
             }
+            if (hit.collider.transform.name.Contains("Foot")) return;
+           
             // 若打到的物體跟上一幀不同
             if (hit.transform != currentHit)
             {

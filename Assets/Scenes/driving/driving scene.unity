@@ -800445,7 +800445,7 @@ GameObject:
   - component: {fileID: 630745180}
   - component: {fileID: 630745181}
   m_Layer: 21
-  m_Name: "\u672A\u8B8A\u63DB\u8ECA\u9053"
+  m_Name: "\u8ECA\u798D\u672A\u8B8A\u63DB\u8ECA\u9053"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1416827,8 +1416827,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 15.541992, y: 17.065777, z: 305.2973}
-  m_Center: {x: 0.4321289, y: -4.1627235, z: 519.3296}
+  m_Size: {x: 16.189949, y: 17.065777, z: 305.29736}
+  m_Center: {x: 0.10814848, y: -4.1627235, z: 519.3296}
 --- !u!1 &1549092209
 GameObject:
   m_ObjectHideFlags: 0

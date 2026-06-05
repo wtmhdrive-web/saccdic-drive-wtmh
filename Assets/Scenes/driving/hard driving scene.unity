@@ -1781841,7 +1781841,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2040169535}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 47bef65eeed8c1c48a9fc6668607390d, type: 3}
   m_Name: 
@@ -1894086,7 +1894086,7 @@ MonoBehaviour:
   useCounterSteering: 0
   useSteeringSensitivity: 1
   counterSteeringFactor: 0.5
-  steeringSensitivityFactor: 0.7
+  steeringSensitivityFactor: 0.5
   oldSteeringInput: 0
   steeringDifference: 0
   useFuelConsumption: 1

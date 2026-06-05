@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: Assets/Scenes/antiSaccade.unity
     guid: f5c2f32d1f14f4c4e86501234a397e44
   - enabled: 1
+    path: Assets/Scenes/driving/hard driving scene.unity
+    guid: a8b2c79f498a455479c70a2cd85ca0da
+  - enabled: 1
     path: Assets/Scenes/Start UI scene/StartUI menu.unity
     guid: 827c6c2cfaf5c70429785adf80ed607e
   - enabled: 1

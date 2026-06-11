@@ -454220,7 +454220,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 415615801}
+    m_TransformParent: {fileID: 944522280}
     m_Modifications:
     - target: {fileID: 100000, guid: 19d89b52492d07846bbdd9ea9b3b9a9d, type: 3}
       propertyPath: m_Name
@@ -454240,19 +454240,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 19d89b52492d07846bbdd9ea9b3b9a9d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 492
+      value: 50.950195
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 19d89b52492d07846bbdd9ea9b3b9a9d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.05
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 19d89b52492d07846bbdd9ea9b3b9a9d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 50.9
+      value: -549.2001
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 19d89b52492d07846bbdd9ea9b3b9a9d, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.70710784
+      value: 0.0000014305114
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 19d89b52492d07846bbdd9ea9b3b9a9d, type: 3}
       propertyPath: m_LocalRotation.x
@@ -454260,7 +454260,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 19d89b52492d07846bbdd9ea9b3b9a9d, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.7071058
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 19d89b52492d07846bbdd9ea9b3b9a9d, type: 3}
       propertyPath: m_LocalRotation.z
@@ -686662,7 +686662,6 @@ Transform:
   - {fileID: 518738921}
   - {fileID: 176528784}
   - {fileID: 262925219}
-  - {fileID: 319945506}
   - {fileID: 6242474}
   - {fileID: 1394046851}
   m_Father: {fileID: 554796425}
@@ -1039895,6 +1039894,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6039206274822664332, guid: 034731ef326d5364a9618910b96b1619, type: 3}
       insertIndex: -1
       addedObject: {fileID: 255386085}
+    - targetCorrespondingSourceObject: {fileID: 6039206274822664332, guid: 034731ef326d5364a9618910b96b1619, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 319945506}
     - targetCorrespondingSourceObject: {fileID: 4547347707131614897, guid: 034731ef326d5364a9618910b96b1619, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1825346993}

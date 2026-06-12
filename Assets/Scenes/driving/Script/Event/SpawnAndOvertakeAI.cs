@@ -75,7 +75,7 @@ public class SpawnAndOvertakeAI : MonoBehaviour
         yield return new WaitForSeconds(delay);
         API.StopVehicleBehaviour<OvertakePlayer>(vehicleIndex);
         float exittime=Time.time;
-        EventRecord_Script.Recorder.AddEventRecord("超車", "Event", entrytimes[vehicleIndex], exittime);
+        EventRecord_Script_hard.Recorder.AddEventRecord("超車", "Event", entrytimes[vehicleIndex], exittime);
         Debug.Log("AI 車已停止超車行為");
     }
 

@@ -115,7 +115,7 @@ public class RunRedlightAI : MonoBehaviour
     {
         if (entrytimes.ContainsKey(aivehicleindex))
         {
-            EventRecord_Script.Recorder.AddEventRecord(
+            EventRecord_Script_hard.Recorder.AddEventRecord(
                 "他車闖紅燈",
                 "Event",
                 entrytimes[aivehicleindex],

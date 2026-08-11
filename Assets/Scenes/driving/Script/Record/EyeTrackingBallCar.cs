@@ -13,9 +13,10 @@ public class EyeTrackingBallCar : MonoBehaviour
     public GameObject eyeinteractor;
     public GameObject headposition;
     Vector3 avatarposition;
+    Quaternion headrotation;
     //public Camera CentralPosition;
     Vector3 EyeBallPosition;
-    private List<(float time, Vector3 carposition, Vector3 eyeballposition)> eyeBallList = new List<(float, Vector3, Vector3)>();
+    private List<(float time, Vector3 carposition, Vector3 eyeballposition, Quaternion headrotation)> eyeBallList = new List<(float, Vector3, Vector3, Quaternion)>();
     public float Raydistance = 1.0f;
     TwoMingleEyeSample mingle;
     public Transform reticle;
@@ -38,12 +39,13 @@ public class EyeTrackingBallCar : MonoBehaviour
         UpdateReticlePosition();
         EyeBallPosition = reticle.position;
         avatarposition = headposition.transform.position;
+        headrotation = headposition.transform.rotation;
         //Debug.Log($"Eye Ball Position:{EyeBallPosition}");
         //if (ray != null)
         //{
         //    UpdateReticlePosition();
         //}
-        eyeBallList.Add((Time.time, avatarposition, EyeBallPosition));
+        eyeBallList.Add((Time.time, avatarposition, EyeBallPosition, headrotation));
         //Debug.Log($"頭部位置:{avatarposition}");
         //Debug.Log($"注視位置:{EyeBallPosition}");
 
@@ -125,11 +127,11 @@ public class EyeTrackingBallCar : MonoBehaviour
             using (StreamWriter writer = new StreamWriter(filePath))
             {
                 //1 開始注視標題行
-                writer.WriteLine("Time,PlayerPos_x,PlayerPos_y,PlayerPos_z,EyeBallPos_x,EyeBallPos_y,EyeBallPos_z");
+                writer.WriteLine("Time,PlayerPos_x,PlayerPos_y,PlayerPos_z,EyeBallPos_x,EyeBallPos_y,EyeBallPos_z,Headrot_x,Headrot_y,Headrot_z,Headrot_w");
 
                 foreach (var entry in eyeBallList)
                 {
-                    writer.WriteLine($"{entry.time},{entry.carposition.x},{entry.carposition.y},{entry.carposition.z},{entry.eyeballposition.x},{entry.eyeballposition.y},{entry.eyeballposition.z}");
+                    writer.WriteLine($"{entry.time},{entry.carposition.x},{entry.carposition.y},{entry.carposition.z},{entry.eyeballposition.x},{entry.eyeballposition.y},{entry.eyeballposition.z},{entry.headrotation.x},{entry.headrotation.y},{entry.headrotation.z},{entry.headrotation.w}");
                 }
 
             }

@@ -259,7 +259,7 @@ public class ControllTarget : MonoBehaviour
         }
 
         //string folderPath = Application.persistentDataPath;
-        string folderPath = @"G:\我的雲端硬碟\研究所\WTMH\eyeTrack";
+        string folderPath = @"H:\我的雲端硬碟\眼動任務測驗系統\saccade antisaccade";
 
         if (!Directory.Exists(folderPath))
 

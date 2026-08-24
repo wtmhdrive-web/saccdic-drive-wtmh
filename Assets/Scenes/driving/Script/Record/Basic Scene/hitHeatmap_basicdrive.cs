@@ -78,7 +78,7 @@ public class hitHeatmap_basicdrive : MonoBehaviour
     void ExportToFile()
     {
         //string folderPath = Application.persistentDataPath;
-        string folderPath = @"G:\我的雲端硬碟\研究所\WTMH\eyeTrack\drive_scene";
+        string folderPath = @"H:\我的雲端硬碟\眼動任務測驗系統\drive";
 
         if (!Directory.Exists(folderPath))
 

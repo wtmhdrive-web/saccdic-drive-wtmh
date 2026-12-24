@@ -16,7 +16,9 @@ public class EyeTrackingBallCar : MonoBehaviour
     Quaternion headrotation;
     //public Camera CentralPosition;
     Vector3 EyeBallPosition;
-    private List<(float time, Vector3 carposition, Vector3 eyeballposition, Quaternion headrotation)> eyeBallList = new List<(float, Vector3, Vector3, Quaternion)>();
+    public GameObject vehicle; // 車輛最上層物件 (E46_New)
+    Vector3 gazeDirTS; // 注視方向 (tracking space)
+    private List<(float time, Vector3 carposition, Quaternion carrotation, Vector3 playerposition, Quaternion headrotation, Vector3 eyeballposition, Vector3 gazedirection)> eyeBallList = new();
     public float Raydistance = 1.0f;
     TwoMingleEyeSample mingle;
     public Transform reticle;
@@ -31,6 +33,10 @@ public class EyeTrackingBallCar : MonoBehaviour
         ////eyeinteractor = GetComponent<eyeinteractor>();
         //UpdateReticlePosition();
 
+        if (vehicle == null)
+        {
+            Debug.LogError("EyeTrackingBallCar: 尚未在 Inspector 指定 vehicle，車輛位姿會全部記成 0");
+        }
     }
 
     // Update is called once per frame
@@ -45,7 +51,9 @@ public class EyeTrackingBallCar : MonoBehaviour
         //{
         //    UpdateReticlePosition();
         //}
-        eyeBallList.Add((Time.time, avatarposition, EyeBallPosition, headrotation));
+        Vector3 carPosition = vehicle != null ? vehicle.transform.position : Vector3.zero;
+        Quaternion carRotation = vehicle != null ? vehicle.transform.rotation : default;
+        eyeBallList.Add((Time.time, carPosition, carRotation, avatarposition, headrotation, EyeBallPosition, gazeDirTS));
         //Debug.Log($"頭部位置:{avatarposition}");
         //Debug.Log($"注視位置:{EyeBallPosition}");
 
@@ -59,7 +67,10 @@ public class EyeTrackingBallCar : MonoBehaviour
         // 计算射线的结束位置
         //Vector3 endPosition = CentralPosition.transform.position + CentralPosition.transform.TransformDirection(Vector3.forward) * Raydistance;
         //Vector3 endPosition = eyeinteractor.transform.position + eyeinteractor.transform.TransformDirection(Vector3.forward) * Raydistance;
-        Vector3 endPosition = headposition.transform.position + eyeinteractor.transform.TransformDirection(Vector3.forward) * Raydistance;
+        Vector3 worldDir = eyeinteractor.transform.TransformDirection(Vector3.forward);
+        // 世界方向 → tracking space (CenterEyeAnchor 的上一層就是 TrackingSpace)
+        gazeDirTS = headposition.transform.parent.InverseTransformDirection(worldDir);
+        Vector3 endPosition = headposition.transform.position + worldDir * Raydistance;
         //gameObject.transform.position = endPosition; // 设置Sphere的位置到射线末端
         reticle.position = endPosition; // 设置Sphere的位置到射线末端
     }
@@ -127,11 +138,22 @@ public class EyeTrackingBallCar : MonoBehaviour
             using (StreamWriter writer = new StreamWriter(filePath))
             {
                 //1 開始注視標題行
-                writer.WriteLine("Time,PlayerPos_x,PlayerPos_y,PlayerPos_z,EyeBallPos_x,EyeBallPos_y,EyeBallPos_z,Headrot_x,Headrot_y,Headrot_z,Headrot_w");
+                writer.WriteLine("Time,CarPos_x,CarPos_y,CarPos_z,CarRot_x,CarRot_y,CarRot_z,CarRot_w,PlayerPos_x,PlayerPos_y,PlayerPos_z,Headrot_x,Headrot_y,Headrot_z,Headrot_w,EyeBallPos_x,EyeBallPos_y,EyeBallPos_z,GazeDirTS_x,GazeDirTS_y,GazeDirTS_z");
 
-                foreach (var entry in eyeBallList)
+                foreach (var e in eyeBallList)
                 {
-                    writer.WriteLine($"{entry.time},{entry.carposition.x},{entry.carposition.y},{entry.carposition.z},{entry.eyeballposition.x},{entry.eyeballposition.y},{entry.eyeballposition.z},{entry.headrotation.x},{entry.headrotation.y},{entry.headrotation.z},{entry.headrotation.w}");
+                    // 先轉 double 再用 F6：float 直接格式化只會取約 7 位有效數字，座標很大時小數會被捨掉
+                    double[] values =
+                    {
+                        e.time,
+                        e.carposition.x, e.carposition.y, e.carposition.z,
+                        e.carrotation.x, e.carrotation.y, e.carrotation.z, e.carrotation.w,
+                        e.playerposition.x, e.playerposition.y, e.playerposition.z,
+                        e.headrotation.x, e.headrotation.y, e.headrotation.z, e.headrotation.w,
+                        e.eyeballposition.x, e.eyeballposition.y, e.eyeballposition.z,
+                        e.gazedirection.x, e.gazedirection.y, e.gazedirection.z
+                    };
+                    writer.WriteLine(string.Join(",", System.Array.ConvertAll(values, v => v.ToString("F6"))));
                 }
 
             }

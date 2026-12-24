@@ -138,7 +138,7 @@ public class EyeTrackingBallCar : MonoBehaviour
             using (StreamWriter writer = new StreamWriter(filePath))
             {
                 //1 開始注視標題行
-                writer.WriteLine("Time,CarPos_x,CarPos_y,CarPos_z,CarRot_x,CarRot_y,CarRot_z,CarRot_w,PlayerPos_x,PlayerPos_y,PlayerPos_z,Headrot_x,Headrot_y,Headrot_z,Headrot_w,EyeBallPos_x,EyeBallPos_y,EyeBallPos_z,GazeDirTS_x,GazeDirTS_y,GazeDirTS_z");
+                writer.WriteLine("Time,PlayerPos_x,PlayerPos_y,PlayerPos_z,EyeBallPos_x,EyeBallPos_y,EyeBallPos_z,Headrot_x,Headrot_y,Headrot_z,Headrot_w,CarPos_x,CarPos_y,CarPos_z,CarRot_x,CarRot_y,CarRot_z,CarRot_w,GazeDirTS_x,GazeDirTS_y,GazeDirTS_z");
 
                 foreach (var e in eyeBallList)
                 {
@@ -146,11 +146,11 @@ public class EyeTrackingBallCar : MonoBehaviour
                     double[] values =
                     {
                         e.time,
+                        e.playerposition.x, e.playerposition.y, e.playerposition.z,
+                        e.eyeballposition.x, e.eyeballposition.y, e.eyeballposition.z,
+                        e.headrotation.x, e.headrotation.y, e.headrotation.z, e.headrotation.w,
                         e.carposition.x, e.carposition.y, e.carposition.z,
                         e.carrotation.x, e.carrotation.y, e.carrotation.z, e.carrotation.w,
-                        e.playerposition.x, e.playerposition.y, e.playerposition.z,
-                        e.headrotation.x, e.headrotation.y, e.headrotation.z, e.headrotation.w,
-                        e.eyeballposition.x, e.eyeballposition.y, e.eyeballposition.z,
                         e.gazedirection.x, e.gazedirection.y, e.gazedirection.z
                     };
                     writer.WriteLine(string.Join(",", System.Array.ConvertAll(values, v => v.ToString("F6"))));
